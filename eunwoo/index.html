@@ -4394,6 +4394,7 @@ main{flex:1 1 auto;min-height:0;display:block;padding:2px 12px 12px;position:rel
     <button class="tab on" data-tab="dash" aria-pressed="true"><span class="ico">🏠</span>대시보드</button>
     <button class="tab" data-tab="study" aria-pressed="false"><span class="ico">📖</span>공부</button>
     <button class="tab" data-tab="game" aria-pressed="false"><span class="ico">🎮</span>게임</button>
+<button class="tab" data-tab="car" aria-pressed="false"><span class="ico">🚗</span>자동차</button>
   </nav>
   <div class="topbar-right">
     <span class="batt" id="batteryBadge" hidden title="배터리"><span class="batt-ico" id="battIco" aria-hidden="true">🔋</span><span class="batt-lv" id="battLv">--%</span></span>
@@ -4593,6 +4594,9 @@ main{flex:1 1 auto;min-height:0;display:block;padding:2px 12px 12px;position:rel
         </div>
       </div>
     </div>
+  </section>
+  <section class="panel" id="panel-car" aria-label="자동차">
+    <div class="game"><div class="game-frame" id="carFrame"></div></div>
   </section>
 </main>
 
@@ -5321,6 +5325,8 @@ main{flex:1 1 auto;min-height:0;display:block;padding:2px 12px 12px;position:rel
               <div class="search-wrap"><input type="text" id="mbGiftSearch" class="search-input" placeholder="🔍 이름 또는 번호 검색" aria-label="선물로 붙일 포켓몬 찾기" autocomplete="off"></div>
               <div class="m-gift-grid" id="mbGiftGrid"></div>
               <div id="mbGiftPick"></div>
+              <div class="m-tool-head" style="margin-top:10px"><b>🔩 볼트 선물</b><span>자동차 탭에서 써요</span></div>
+              <div id="mbBoltRow" style="display:flex;gap:6px;flex-wrap:wrap;padding:6px 0"><button type="button" data-mbolt="0" style="padding:8px 14px;border-radius:12px;border:2px solid #cbd5e1;background:#fff;font-weight:700;font-size:14px">안 보내요</button><button type="button" data-mbolt="1" style="padding:8px 14px;border-radius:12px;border:2px solid #cbd5e1;background:#fff;font-weight:700;font-size:14px">🔩 1</button><button type="button" data-mbolt="3" style="padding:8px 14px;border-radius:12px;border:2px solid #cbd5e1;background:#fff;font-weight:700;font-size:14px">🔩 3</button><button type="button" data-mbolt="5" style="padding:8px 14px;border-radius:12px;border:2px solid #cbd5e1;background:#fff;font-weight:700;font-size:14px">🔩 5</button><button type="button" data-mbolt="10" style="padding:8px 14px;border-radius:12px;border:2px solid #cbd5e1;background:#fff;font-weight:700;font-size:14px">🔩 10</button></div>
             </div>
             <div class="m-help">✏️ 그리거나 ⌨️ 글씨로 써요 · 붙인 스티커는 콕 누르면 ✕로 지워져요</div>
           </aside>
@@ -6844,7 +6850,7 @@ main{flex:1 1 auto;min-height:0;display:block;padding:2px 12px 12px;position:rel
   var GAME_URL = 'https://edugame.restyart.com/';
 
   function showTab(name) {
-    if (['dash', 'poke', 'study', 'game'].indexOf(name) < 0) name = 'dash';
+    if (['dash', 'poke', 'study', 'game', 'car'].indexOf(name) < 0) name = 'dash';
     curTab = name;
     $$('#tabBar .tab').forEach(function (b) {
       var on = b.getAttribute('data-tab') === name;
@@ -6855,6 +6861,7 @@ main{flex:1 1 auto;min-height:0;display:block;padding:2px 12px 12px;position:rel
       p.classList.toggle('on', p.id === 'panel-' + name);
     });
     if (name === 'game') loadGame();
+    if (name === 'car') loadCar();
     if (name === 'study') { paintStudy(); studyOpenPending(); }
     if (name === 'poke' || name === 'dash') paintKid(KID);
     /* 마을에 들어오면 우편함부터 확인한다 (새 편지 배지) */
@@ -7199,6 +7206,36 @@ main{flex:1 1 auto;min-height:0;display:block;padding:2px 12px 12px;position:rel
     },
     enumerable: false
   });
+
+  /* ---------- 🚗 자동차 탭 (car.html 을 iframe 으로) · 🔩 볼트 ---------- */
+  function loadCar() {
+    var frame = $('#carFrame'); if (!frame) return;
+    var f = frame.querySelector('iframe');
+    if (!f) {
+      f = document.createElement('iframe');
+      f.src = '../car.html?kid=' + encodeURIComponent(KID);
+      f.title = '자동차 정비소';
+      frame.appendChild(f);
+      return;
+    }
+    try { f.contentWindow.postMessage('car-refresh', '*'); } catch (e) {}
+  }
+  function carKey() { return 'fpw2:car:' + KID; }
+  function carLoadData() {
+    try {
+      var d = JSON.parse(localStorage.getItem(carKey()) || 'null') || {};
+      return { bolts: Math.max(0, parseInt(d.bolts, 10) || 0), claimed: Array.isArray(d.claimed) ? d.claimed : [], owned: Array.isArray(d.owned) ? d.owned : [] };
+    } catch (e) { return { bolts: 0, claimed: [], owned: [] }; }
+  }
+  function carAddBolts(n, key) {
+    var d = carLoadData();
+    if (key && d.claimed.indexOf(key) >= 0) return false;
+    d.bolts += n;
+    if (key) d.claimed.push(key);
+    d.claimed = d.claimed.slice(-300);
+    try { localStorage.setItem(carKey(), JSON.stringify(d)); } catch (e) { return false; }
+    return true;
+  }
 
   /* ---------- 🎮 게임 탭 ---------- */
   function loadGame() {
@@ -15446,6 +15483,8 @@ main{flex:1 1 auto;min-height:0;display:block;padding:2px 12px 12px;position:rel
         };
       }
     }
+    var bn = parseInt(v.bolts, 10) || 0;
+    if (bn > 0 && bn <= 50) { L.bolts = bn; L.boltsClaimed = !!v.boltsClaimed; }
     return L;
   }
 
@@ -15690,7 +15729,7 @@ main{flex:1 1 auto;min-height:0;display:block;padding:2px 12px 12px;position:rel
         stk +
       '</div>' +
     '</div>' +
-    mbGiftBand(L);
+    mbGiftBand(L) + mbBoltBand(L);
   }
   function mbPaintRead(which) {
     var inbox = which === 'inbox';
@@ -15730,6 +15769,31 @@ main{flex:1 1 auto;min-height:0;display:block;padding:2px 12px 12px;position:rel
   }
 
   /* ---------- 선물 받기 ---------- */
+  function mbBoltDone(L) { return !!L.boltsClaimed || carLoadData().claimed.indexOf(L._k) >= 0; }
+  function mbBoltBand(L) {
+    if (!L.bolts) return '';
+    var art = '<div class="mg-art" style="font-size:54px;display:flex;align-items:center;justify-content:center">🔩</div>';
+    var done = mbBoltDone(L);
+    if (L.to === KID && !done) {
+      return '<div class="mr-gift">' + art + '<div class="mg-copy"><div class="mg-big">🔩 <b>볼트 ' + L.bolts + '개</b>가 들어 있어요</div>' +
+        '<div class="mg-line">' + esc(mbPerson(L.from).name) + '가 보낸 자동차 부품 선물 · 자동차 탭에서 써요</div></div>' +
+        '<div class="mg-cta"><button type="button" class="mg-btn" data-mboltclaim="' + esc(L._k) + '">🔩 볼트 ' + L.bolts + '개 받기!</button></div></div>';
+    }
+    return '<div class="mr-gift">' + art + '<div class="mg-copy"><div class="mg-big">🔩 볼트 <b>' + L.bolts + '개</b></div>' +
+      '<div class="mg-line">' + (done ? '볼트를 받았어요!' : esc(mbPerson(L.to).name) + '가 아직 받지 않았어요.') + '</div></div>' +
+      '<div class="mg-cta"><span class="mg-done">' + (done ? '🔩 받았어요' : '⏳ 기다리는 중') + '</span></div></div>';
+  }
+  function mbClaimBolts(key) {
+    var L = MB.letters[key];
+    if (!L || !L.bolts || L.to !== KID || mbBoltDone(L)) return;
+    if (!carAddBolts(L.bolts, key)) { toast('볼트를 저장하지 못했어요'); return; }
+    L.boltsClaimed = true;
+    celebrate('🔩', '볼트를 받았어요!', L.bolts + '개 · 자동차 탭에서 써요');
+    mbPatch('/letters/' + encodeURIComponent(key) + '.json', { boltsClaimed: true }).then(function () {}, function () {});
+    mbPaintList('inbox');
+    mbPaintRead(MB.tab === 'sent' ? 'sent' : 'inbox');
+    mbPaintBadge();
+  }
   function mbClaim(key) {
     var L = MB.letters[key];
     if (!L || !L.gift || L.gift.claimed || L.to !== KID) return;
@@ -15920,6 +15984,7 @@ main{flex:1 1 auto;min-height:0;display:block;padding:2px 12px 12px;position:rel
     if (!sec) return;
     sec.hidden = !MASTER;
     if (!MASTER) return;
+    $$('#mbBoltRow [data-mbolt]').forEach(function (x) { var on = (parseInt(x.getAttribute('data-mbolt'), 10) || 0) === (MB.compose.bolts || 0); x.style.borderColor = on ? '#7c3aed' : '#cbd5e1'; x.style.background = on ? '#ede9fe' : '#fff'; });
     var grid = $('#mbGiftGrid');
     if (grid) {
       var ids = mbGiftIds(MB.giftQ);
@@ -16218,7 +16283,7 @@ main{flex:1 1 auto;min-height:0;display:block;padding:2px 12px 12px;position:rel
     if (!MB_PEOPLE[to] || to === KID) { toast('받는 사람을 골라 주세요'); return; }
     var text = String(C.text || '').trim();
     var draw = mbExport();
-    if (!text && !draw && !C.stickers.length && !C.envStickers.length && !C.gift) {
+    if (!text && !draw && !C.stickers.length && !C.envStickers.length && !C.gift && !(MASTER && C.bolts)) {
       toast('편지에 글씨나 그림을 남겨 주세요');
       return;
     }
@@ -16237,6 +16302,7 @@ main{flex:1 1 auto;min-height:0;display:block;padding:2px 12px 12px;position:rel
     };
     if (draw) L.draw = draw;
     if (MASTER && C.gift) L.gift = { id: C.gift.id, name: gname, shiny: !!C.gift.shiny, claimed: false };
+    if (MASTER && C.bolts > 0) { L.bolts = C.bolts; if (!text && !C.gift) L.title = '🔩 볼트 ' + C.bolts + '개 선물'; }
     mbPost('/letters.json', L).then(function (res) {
       if (res && res.name) {
         var L2 = mbNorm(res.name, L);
@@ -16356,6 +16422,10 @@ main{flex:1 1 auto;min-height:0;display:block;padding:2px 12px 12px;position:rel
       if (t.closest('#mbStkClear')) { mbStkClear(); return; }
       if (t.closest('#mbSend')) { mbSendLetter(); return; }
       if (t.closest('#mbDraft')) { mbDraftSave(false); return; }
+      var bb = t.closest('[data-mbolt]');
+      if (bb) { MB.compose.bolts = parseInt(bb.getAttribute('data-mbolt'), 10) || 0; mbPaintGift(); return; }
+      var bc = t.closest('[data-mboltclaim]');
+      if (bc) { mbClaimBolts(bc.getAttribute('data-mboltclaim')); return; }
       var gp = t.closest('[data-mgiftpick]');
       if (gp) {
         var pid = parseInt(gp.getAttribute('data-mgiftpick'), 10) || 0;
