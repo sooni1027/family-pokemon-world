@@ -163,7 +163,7 @@ function prep(gl_,T){
  root.traverse(o=>{if(!o.isMesh)return;const m=o.material,nm=m.name||'',wh=/^wheel/i.test(o.name)||(o.parent&&/^wheel/i.test(o.parent.name));
   if(/glass/i.test(nm)){const m2=m.clone();m2.transparent=true;m2.opacity=/Glass_Gray/.test(nm)?.28:.7;m2.depthWrite=false;o.material=m2;o.userData.nopick=1;return}
   if(nm=='Body_Color'){o.material=bodyM;return}
-  if(wh&&o.parent&&/^wheel/i.test(o.parent.name)){if(o.name=='tire')o.material=tireM;else if(o.name=='wheel'||/^rim/.test(o.name))o.material=rimM;return}
+  if(wh&&o.parent&&/^wheel/i.test(o.parent.name)){const bn=(o.userData.name||o.name).replace(/_\d+$/,'');if(bn=='tire')o.material=tireM;else if(bn=='wheel'||/^rim/.test(bn))o.material=rimM;return}
   if(m.map&&m.map.image&&o.geometry.index){if(!px){const im=m.map.image,c=cv(im.width,im.height),x=c.getContext('2d');x.drawImage(im,0,0);PW=c.width;PH=c.height;px=x.getImageData(0,0,PW,PH).data}splitKen(o,wh,px,PW,PH)}});
  wr.updateMatrixWorld(true);
  const piv=ws.map(o=>{const p=new THREE.Group();p.position.copy(ctr(o));wr.add(p);p.updateMatrixWorld(true);p.attach(o);p.userData.wheel=1;return p});
