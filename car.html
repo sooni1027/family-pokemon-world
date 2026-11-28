@@ -49,15 +49,17 @@ h4{margin:6px 0;font-size:12px;color:#aab4c0;font-weight:500}
  <div id="panel"><div id="tabs"></div><div id="body"></div></div>
 </div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/loaders/DRACOLoader.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/loaders/GLTFLoader.js"></script>
 <script>
 const $=s=>document.querySelector(s),cv=(w,h)=>{const c=document.createElement('canvas');c.width=w;c.height=h;return c};
 const PALS=[['비비드',['#e53935','#fb8c00','#fdd835','#43a047','#00acc1','#1e88e5','#8e24aa','#ec407a']],['파스텔',['#ffb3ba','#ffdfba','#fff7a8','#b8f0c8','#b8e0ff','#dcc2ff','#e8cdb8','#d5dde3']],['형광',['#ff2bd6','#39ff14','#f6ff00','#00f0ff','#ff6a00']],['기본',['#ffffff','#9e9e9e','#212121','#795548']]];
 const METAL=[['#ffc933','금색'],['#d5d9de','은색'],['#c9733c','구리색'],['#e8a598','로즈골드'],['#7d848c','티타늄']];
 const TY=[
-{n:'스포츠카',e:'🏎️',L:4.4,W:1.8,wr:.34,hh:.5,cl:1.5,cx:-.15,ch:.5,rows:1},
-{n:'승용차',e:'🚗',L:4.6,W:1.8,wr:.36,hh:.62,cl:1.9,cx:-.1,ch:.62,rows:2},
-{n:'SUV',e:'🚙',L:4.5,W:1.9,wr:.46,hh:.85,cl:2.5,cx:-.2,ch:.75,rows:2},
-{n:'트럭',e:'🛻',L:5.2,W:1.9,wr:.5,hh:.9,cl:1.5,cx:.4,ch:.7,rows:1,bed:1},
+{n:'스포츠카',f:'sports.glb',tl:4.5,e:'🏎️',L:4.4,W:1.8,wr:.34,hh:.5,cl:1.5,cx:-.15,ch:.5,rows:1},
+{n:'승용차',f:'sedan.glb',tl:4.6,e:'🚗',L:4.6,W:1.8,wr:.36,hh:.62,cl:1.9,cx:-.1,ch:.62,rows:2},
+{n:'SUV',f:'suv.glb',tl:4.7,e:'🚙',L:4.5,W:1.9,wr:.46,hh:.85,cl:2.5,cx:-.2,ch:.75,rows:2},
+{n:'트럭',f:'truck.glb',tl:5.2,e:'🛻',L:5.2,W:1.9,wr:.5,hh:.9,cl:1.5,cx:.4,ch:.7,rows:1,bed:1},
 {n:'스쿨버스',e:'🚌',L:6.4,W:2.1,wr:.45,hh:.9,cl:4.8,cx:-.2,ch:1.2,rows:5}];
 const EN=[['⚡','전기모터',55,50],['⛽','가솔린',70,60],['🌀','터보',90,85],['🚀','로켓',100,100]];
 const TT=[['⚫','일반',1,.3],['🏁','레이싱',.95,.46],['⛰️','오프로드',1.2,.4]];
@@ -124,14 +126,75 @@ prop({geo:new THREE.BoxGeometry(1.4,1.6,.7),m:M(0xd32f2f)},3.9,10.3,.8);
 const sg=cv(128,128),sx=sg.getContext('2d'),gr=sx.createRadialGradient(64,64,5,64,64,64);gr.addColorStop(0,'rgba(0,0,0,.6)');gr.addColorStop(1,'rgba(0,0,0,0)');sx.fillStyle=gr;sx.fillRect(0,0,128,128);
 const shT=new THREE.CanvasTexture(sg);
 
-let car=new THREE.Group(),wheels=[],flames=[],roofP=[],decals=[];sc.add(car);
+let car=new THREE.Group(),wheels=[],flames=[],roofP=[],decals=[],CI={hx:0};sc.add(car);
 function bx(g,w,h,d,m,x,y,z){const o=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),m);o.position.set(x,y,z);g.add(o);return o}
 function cyl(g,r1,r2,h,m,x,y,z,ax){const geo=new THREE.CylinderGeometry(r1,r2,h,20);if(ax=='x')geo.rotateZ(Math.PI/2);if(ax=='z')geo.rotateX(Math.PI/2);const o=new THREE.Mesh(geo,m);o.position.set(x,y,z);g.add(o);return o}
 const dk=M(0x1d2024),gy=M(0x777c84,{metalness:.5}),gl=M(0x9fd3ff,{transparent:true,opacity:.22,depthWrite:false});
 
+function reset(){sc.remove(car);car=new THREE.Group();sc.add(car);wheels=[];flames=[];roofP=[];decals=[]}
+const dm=t=>new THREE.MeshBasicMaterial({map:t,transparent:true,depthWrite:false,polygonOffset:true,polygonOffsetFactor:-2});
+const hlm=new THREE.MeshBasicMaterial({color:0xffd400,transparent:true,opacity:.28,depthWrite:false,polygonOffset:true,polygonOffsetFactor:-3});
+function dec(i,w,h,pos,rot){const p=new THREE.Mesh(new THREE.PlaneGeometry(w,h),dm(pads[i].t));p.position.set(...pos);p.rotation.set(...rot);const f=new THREE.Mesh(p.geometry,hlm);f.position.z=.002;p.add(f);p.userData={face:i,fill:f};if(i==3&&!TY[S.type].f)p.visible=!!S.roof;car.add(p);decals.push(p)}
+const inWheel=o=>{for(;o;o=o.parent)if(o.userData&&o.userData.wheel)return true;return false};
+/* ---- 진짜 3D 모델 (.glb) ---- */
+const CACHE={},FAIL={},LD=THREE.GLTFLoader?new THREE.GLTFLoader():null;
+if(LD&&THREE.DRACOLoader){const dl=new THREE.DRACOLoader();dl.setDecoderPath('https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/libs/draco/gltf/');LD.setDRACOLoader(dl)}
+function splitKen(o,wheel,px,W,H){
+ const g=o.geometry,uv=g.attributes.uv,ps=g.attributes.position,ix=g.index.array,cls=[[],[],[],[]],a=new THREE.Vector3(),b=new THREE.Vector3(),d=new THREE.Vector3();
+ let c=new THREE.Vector3(),R=1;if(wheel){g.computeBoundingBox();const bb=g.boundingBox;bb.getCenter(c);R=Math.max(bb.max.y-bb.min.y,bb.max.z-bb.min.z)/2}
+ for(let t=0;t<ix.length;t+=3){const i0=ix[t],i1=ix[t+1],i2=ix[t+2];let k=0;
+  if(wheel){a.fromBufferAttribute(ps,i0);b.fromBufferAttribute(ps,i1).sub(a);d.fromBufferAttribute(ps,i2).sub(a);const n=b.cross(d).normalize();
+   const my=(ps.getY(i0)+ps.getY(i1)+ps.getY(i2))/3-c.y,mz=(ps.getZ(i0)+ps.getZ(i1)+ps.getZ(i2))/3-c.z;k=(Math.abs(n.x)>.7&&Math.hypot(my,mz)<R*.62)?2:3}
+  else{const u=(uv.getX(i0)+uv.getX(i1)+uv.getX(i2))/3,v=(uv.getY(i0)+uv.getY(i1)+uv.getY(i2))/3,q=(Math.min(H-1,Math.floor(v*H))*W+Math.min(W-1,Math.floor(u*W)))*4,r=px[q]/255,gg=px[q+1]/255,bl=px[q+2]/255,mx=Math.max(r,gg,bl),mn=Math.min(r,gg,bl),sat=mx?(mx-mn)/mx:0;
+   let h=0;if(mx>mn){h=mx==r?((gg-bl)/(mx-mn)+6)%6:mx==gg?(bl-r)/(mx-mn)+2:(r-gg)/(mx-mn)+4;h*=60}
+   k=(sat>.4&&mx>.5&&!(h>38&&h<65))?1:0}
+  cls[k].push(i0,i1,i2)}
+ const all=[].concat(...cls);g.setIndex(new THREE.BufferAttribute(new Uint32Array(all),1));g.clearGroups();let off=0;
+ cls.forEach((x,i)=>{if(x.length){g.addGroup(off,x.length,i);off+=x.length}});
+ o.material=[o.material,bodyM,rimM,tireM]}
+function prep(gl_,T){
+ const root=gl_.scene,wr=new THREE.Group();wr.add(root);root.updateMatrixWorld(true);
+ const ws=[];root.traverse(o=>{const n=o.name.toLowerCase();if(/^wheel/.test(n)&&/(left|right|_[fr][lr])$/.test(n))ws.push(o)});
+ const ctr=o=>new THREE.Box3().setFromObject(o).getCenter(new THREE.Vector3());
+ const F=new THREE.Vector3(),B=new THREE.Vector3();let nf=0,nb=0;
+ ws.forEach(o=>{if(/front|_f[lr]$/.test(o.name.toLowerCase())){F.add(ctr(o));nf++}else{B.add(ctr(o));nb++}});
+ F.divideScalar(nf||1);B.divideScalar(nb||1);const v=F.sub(B);root.rotation.y=Math.atan2(v.z,v.x);wr.updateMatrixWorld(true);
+ let px=null,PW=0,PH=0;
+ root.traverse(o=>{if(!o.isMesh)return;const m=o.material,nm=m.name||'',wh=/^wheel/i.test(o.name)||(o.parent&&/^wheel/i.test(o.parent.name));
+  if(/glass/i.test(nm)){const m2=m.clone();m2.transparent=true;m2.opacity=/Glass_Gray/.test(nm)?.28:.7;m2.depthWrite=false;o.material=m2;o.userData.nopick=1;return}
+  if(nm=='Body_Color'){o.material=bodyM;return}
+  if(wh&&o.parent&&/^wheel/i.test(o.parent.name)){if(o.name=='tire')o.material=tireM;else if(o.name=='wheel'||/^rim/.test(o.name))o.material=rimM;return}
+  if(m.map&&m.map.image&&o.geometry.index){if(!px){const im=m.map.image,c=cv(im.width,im.height),x=c.getContext('2d');x.drawImage(im,0,0);PW=c.width;PH=c.height;px=x.getImageData(0,0,PW,PH).data}splitKen(o,wh,px,PW,PH)}});
+ wr.updateMatrixWorld(true);
+ const piv=ws.map(o=>{const p=new THREE.Group();p.position.copy(ctr(o));wr.add(p);p.updateMatrixWorld(true);p.attach(o);p.userData.wheel=1;return p});
+ let bx_=new THREE.Box3().setFromObject(wr);const sz=bx_.getSize(new THREE.Vector3()),s=T.tl/sz.x;wr.scale.setScalar(s);wr.updateMatrixWorld(true);bx_.setFromObject(wr);
+ wr.position.set(-(bx_.min.x+bx_.max.x)/2,-bx_.min.y,-(bx_.min.z+bx_.max.z)/2);wr.userData.pivots=piv;
+ const z=bx_.getSize(new THREE.Vector3());return{wr,L:z.x,W:z.z,H:z.y}}
+function loadModel(T){const h=$('#hint'),old=h.textContent;h.textContent='🚗 자동차를 불러오는 중이에요…';
+ LD.load(T.f,g=>{try{CACHE[T.f]=prep(g,T)}catch(e){console.error(e);FAIL[T.f]=1}h.textContent=old;if(TY[S.type]===T){build();hl()}},null,e=>{console.error(e);FAIL[T.f]=1;h.textContent='모델을 못 불러와서 기본 차로 보여줘요';if(TY[S.type]===T){build();hl()}})}
+function buildGLB(T){
+ const{wr,L,W,H}=CACHE[T.f];car.add(wr);wr.userData.pivots.forEach(p=>p.rotation.z=0);wheels=wr.userData.pivots;CI={hx:L*.12};
+ const sh=new THREE.Mesh(new THREE.PlaneGeometry(L*1.3,W*1.7),new THREE.MeshBasicMaterial({map:shT,transparent:true,depthWrite:false}));sh.rotation.x=-Math.PI/2;sh.position.y=.02;car.add(sh);
+ car.updateMatrixWorld(true);const rc2=new THREE.Raycaster(),A=Math.PI/2,hy=H*.4;
+ const hit=(o,d)=>{rc2.set(new THREE.Vector3(...o),new THREE.Vector3(...d));const h=rc2.intersectObject(wr,true).find(h=>!h.object.userData.nopick&&!inWheel(h.object));return h&&h.point};
+ let p;const sw=L*.4,sh2=sw/3;
+ if(p=hit([0,hy,W*2],[0,0,-1]))dec(1,sw,sh2,[0,hy,p.z+.012],[0,0,0]);
+ if(p=hit([0,hy,-W*2],[0,0,1]))dec(0,sw,sh2,[0,hy,p.z-.012],[0,Math.PI,0]);
+ if(p=hit([L*.3,H*3,0],[0,-1,0]))dec(2,W*.6,L*.2,[L*.3,p.y+.012,0],[-A,0,-A]);
+ if(p=hit([-L*.05,H*3,0],[0,-1,0]))dec(3,W*.6,L*.2,[-L*.05,p.y+.012,0],[-A,0,-A]);
+ if(p=hit([L,H*.35,0],[-1,0,0]))dec(4,W*.6,W*.375,[p.x+.012,H*.35,0],[0,A,0]);
+ if(p=hit([-L,H*.35,0],[1,0,0]))dec(5,W*.6,W*.375,[p.x-.012,H*.35,0],[0,-A,0]);
+ if(p=hit([0,-1,0],[0,1,0]))dec(6,W*.8,L*.7,[0,p.y-.012,0],[A,0,A]);
+ const E=S.eng,gy_=M(0xcfd8dc,{metalness:.9});
+ if(E==0){const u=new THREE.Mesh(new THREE.PlaneGeometry(L*1.1,W*1.3),new THREE.MeshBasicMaterial({map:shT,color:0x00ff90,transparent:true,depthWrite:false,blending:THREE.AdditiveBlending}));u.rotation.x=-Math.PI/2;u.position.y=.04;car.add(u)}
+ if(E==1||E==2)(E==1?[.2]:[-.2,.2]).forEach(z=>cyl(car,.06,.06,.25,gy_,-L/2-.05,H*.18,z*W,'x'));
+ if(E==3){cyl(car,.14,.28,.5,M(0x555a62,{metalness:.8}),-L/2-.2,H*.3,0,'x');const fg=new THREE.ConeGeometry(.22,1,14);fg.rotateZ(Math.PI/2);const f=new THREE.Mesh(fg,GL(0xff8a00));f.position.set(-L/2-.75,H*.3,0);car.add(f);flames.push(f)}
+ dist=Math.max(dist,L*1.6)}
 function build(){
- sc.remove(car);car=new THREE.Group();sc.add(car);wheels=[];flames=[];roofP=[];decals=[];
- const T=TY[S.type],{L,W,wr,hh,cl,cx,ch,rows}=T,yb=wr*.55,top=yb+hh,hl=L/2-(cx+cl/2),rl=(cx-cl/2)+L/2,E=S.eng;
+ const T0=TY[S.type];
+ if(T0.f&&!FAIL[T0.f]&&LD){reset();if(CACHE[T0.f])buildGLB(T0);else loadModel(T0);return}
+ reset();
+ const T=TY[S.type],{L,W,wr,hh,cl,cx,ch,rows}=T,yb=wr*.55,top=yb+hh,hl=L/2-(cx+cl/2),rl=(cx-cl/2)+L/2,E=S.eng;CI={hx:cx+cl/2};
  const sh=new THREE.Mesh(new THREE.PlaneGeometry(L*1.3,W*1.7),new THREE.MeshBasicMaterial({map:shT,transparent:true,depthWrite:false}));sh.rotation.x=-Math.PI/2;sh.position.y=.09;car.add(sh);
  // body shell
  bx(car,L,.1,W-.3,dk,0,yb+.02,0);
@@ -179,11 +242,9 @@ function build(){
    for(let i=0;i<n;i++){const p=new THREE.Group();p.rotation.z=i/n*Math.PI*2;p.position.z=oz;bx(p,Rr*.55,Rr*th*1.6,.04,rimM,Rr*.32,0,0);g.add(p)}
    const rg=new THREE.Mesh(new THREE.TorusGeometry(Rr*.6,Rr*.05,8,28),rimM);rg.position.z=oz;g.add(rg)}
   cyl(g,Rr*.16,Rr*.16,wd+.1,M(0xb0b6bd,{metalness:.8}),0,0,0,'z');
-  wheels.push(g)}));
+  g.userData.wheel=1;wheels.push(g)}));
  // drawings
- const dm=t=>new THREE.MeshBasicMaterial({map:t,transparent:true,depthWrite:false,polygonOffset:true,polygonOffsetFactor:-2});
- const pw=L*.55,ph=pw/3,hlm=new THREE.MeshBasicMaterial({color:0xffd400,transparent:true,opacity:.28,depthWrite:false,polygonOffset:true,polygonOffsetFactor:-3});
- const dec=(i,w,h,pos,rot)=>{const p=new THREE.Mesh(new THREE.PlaneGeometry(w,h),dm(pads[i].t));p.position.set(...pos);p.rotation.set(...rot);const f=new THREE.Mesh(p.geometry,hlm);f.position.z=.002;p.add(f);p.userData={face:i,fill:f};if(i==3)p.visible=!!S.roof;car.add(p);decals.push(p)};
+ const pw=L*.55,ph=pw/3;
  const sy=yb+ph/2+.02,fy=yb+hh*.5,A=Math.PI/2;
  dec(1,pw,ph,[cx,sy,W/2+.004],[0,0,0]);dec(0,pw,ph,[cx,sy,-W/2-.004],[0,Math.PI,0]);
  dec(2,W*.9,hl*.9,[cx+cl/2+hl/2,top+.004,0],[-A,0,-A]);dec(3,W*.9,cl*.9,[cx,top+ch+.085,0],[-A,0,-A]);
@@ -204,9 +265,9 @@ const rc=new THREE.Raycaster(),mv=new THREE.Vector2(),FCAM=[[Math.PI,.25],[0,.25
 function faceCam(f){auto=false;camGo={th:FCAM[f][0],ph:FCAM[f][1]}}
 function hl(){decals.forEach(d=>d.userData.fill.visible=tab==4&&P.pad==d.userData.face&&d.visible)}
 function pickFace(e){const r=cvs.getBoundingClientRect();mv.set((e.clientX-r.left)/r.width*2-1,-(e.clientY-r.top)/r.height*2+1);rc.setFromCamera(mv,cam);
- const h=rc.intersectObjects(car.children,true).find(h=>h.object.parent===car&&h.object.geometry.type!='PlaneGeometry'&&h.object.material!==gl);if(!h)return;
+ const h=rc.intersectObjects(car.children,true).find(h=>h.object.geometry.type!='PlaneGeometry'&&!h.object.userData.nopick&&h.object.material!==gl&&!inWheel(h.object));if(!h)return;
  const n=h.face.normal.clone().transformDirection(h.object.matrixWorld),T=TY[S.type],ax=Math.abs(n.x),ay=Math.abs(n.y),az=Math.abs(n.z);let f;
- if(ay>=ax&&ay>=az)f=n.y<0?6:(h.point.x>T.cx+T.cl/2?2:3);else if(ax>=az)f=n.x>0?4:5;else f=n.z>0?1:0;
+ if(ay>=ax&&ay>=az)f=n.y<0?6:(h.point.x>CI.hx?2:3);else if(ax>=az)f=n.x>0?4:5;else f=n.z>0?1:0;
  P.pad=f;faceCam(f);render()}
 cvs.onwheel=e=>{dist=Math.max(3,Math.min(9.5,dist*(1+e.deltaY*.001)))};
 function rs(){const s=$('#stage'),w=s.clientWidth,h=s.clientHeight;if(!w||!h)return;R.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix()}
@@ -244,9 +305,9 @@ const sws=k=>{const cur=k=='pc'?P.col:S[k],kd=k=='pc'?(P.kd||'plain'):(S[k+'K']|
 function render(){
  $('#tabs').innerHTML=TABS.map((t,i)=>`<button class="tab ${tab==i?'on':''}" data-tab="${i}"><b>${t[0]}</b>${t[1]}</button>`).join('');
  let h='';
- if(tab==0)h=`<h3>어떤 차를 만들까?</h3><div class="g">${chips('type',TY.map(t=>[t.e,t.n]),S.type)}</div><h3>꾸미기</h3><div class="g"><button class="chip ${S.roof?'':'on'}" data-t="roof"><b>🏠</b><span>지붕 ${S.roof?'벗기기':'씌우기'}</span></button><button class="chip ${S.spoil?'on':''}" data-t="spoil"><b>🪽</b><span>스포일러</span></button></div><p style="font-size:13px;opacity:.7">지붕을 벗기면 좌석 · 핸들 · 기어가 잘 보여요!</p>`;
+ if(tab==0)h=`<h3>어떤 차를 만들까?</h3><div class="g">${chips('type',TY.map(t=>[t.e,t.n]),S.type)}</div>${TY[S.type].f?`<p style="font-size:13px;opacity:.75">이 차는 진짜 3D 모델이에요! 색, 그림, 스티커로 꾸며요.</p>`:`<h3>꾸미기</h3><div class="g"><button class="chip ${S.roof?'':'on'}" data-t="roof"><b>🏠</b><span>지붕 ${S.roof?'벗기기':'씌우기'}</span></button><button class="chip ${S.spoil?'on':''}" data-t="spoil"><b>🪽</b><span>스포일러</span></button></div><p style="font-size:13px;opacity:.7">지붕을 벗기면 좌석 · 핸들 · 기어가 잘 보여요!</p>`}`;
  if(tab==1)h=`<h3>🚗 차 색깔</h3>${sws('body',S.body)}`;
- if(tab==2)h=`<h3>타이어 종류</h3><div class="g">${chips('tt',TT.map(t=>[t[0],t[1]]),S.tt)}</div><h3>휠 모양</h3><div class="g">${chips('wheel',WH,S.wheel)}</div><h3>휠 색깔</h3>${sws('rim',S.rim)}<h3>타이어 색깔</h3>${sws('tire',S.tire)}`;
+ if(tab==2)h=`${TY[S.type].f?'':`<h3>타이어 종류</h3><div class="g">${chips('tt',TT.map(t=>[t[0],t[1]]),S.tt)}</div><h3>휠 모양</h3><div class="g">${chips('wheel',WH,S.wheel)}</div>`}<h3>휠 색깔</h3>${sws('rim',S.rim)}<h3>타이어 색깔</h3>${sws('tire',S.tire)}`;
  if(tab==3)h=`<h3>엔진 고르기</h3><div class="g">${chips('eng',EN.map(e=>[e[0],e[1]]),S.eng)}</div><h3>🏎️ 속도</h3><div class="bar"><i style="width:${EN[S.eng][2]}%"></i></div><h3>💪 힘</h3><div class="bar"><i style="width:${EN[S.eng][3]}%"></i></div><p style="font-size:13px;opacity:.7">고른 뒤 위의 「달려보기」를 눌러봐요!</p>`;
  if(tab==4)h=`<h3>어느 면에 그릴까? (차를 톡 눌러도 돼요)</h3><div class="g" style="grid-template-columns:repeat(4,1fr)">${chips('pad',FACES.map(f=>[f[0],f[1]]),P.pad)}</div><div id="padbox"></div><h3>도구</h3><div class="g" style="grid-template-columns:repeat(4,1fr)">${[['pen','🖊️','사인펜'],['brush','🖌️','붓'],['spray','💨','스프레이'],['erase','🧽','지우개']].map(t=>`<button class="chip ${P.tool==t[0]?'on':''}" data-k="tool" data-v="${t[0]}"><b>${t[1]}</b><span>${t[2]}</span></button>`).join('')}</div><h3>굵기 · 크기</h3><div class="g" style="grid-template-columns:repeat(3,1fr)">${PS.map((s,i)=>`<button class="chip ${P.ps==i?'on':''}" data-k="ps" data-v="${i}"><b style="font-size:${14+i*8}px">●</b></button>`).join('')}</div><h3>색깔 (금색 · 은색 · 형광도 있어요)</h3>${sws('pc')}<h3>스티커 (그림판을 톡 누르면 붙어요)</h3><div class="g" style="grid-template-columns:repeat(4,1fr)">${STK.map((s,i)=>`<button class="chip ${P.tool=='sticker'&&P.sk==i?'on':''}" data-sk="${i}"><canvas data-th="${i}" width="56" height="56"></canvas><span>${s[0]}</span></button>`).join('')}</div><div class="g" style="grid-template-columns:repeat(4,1fr)">${STAMPS.map(s=>`<button class="chip ${P.tool=='stamp'&&P.st==s?'on':''}" data-st="${s}"><b>${s}</b></button>`).join('')}</div><h3>스티커 돌리기</h3><input type="range" id="rot" class="hue" min="-180" max="180" value="${P.rot}" style="background:#1f252d"><div class="g" style="grid-template-columns:1fr 1fr"><button class="chip ${P.flip?'on':''}" data-flip="1"><b>↔️</b><span>뒤집기</span></button><input id="plate" value="${P.plate}" maxlength="6" placeholder="번호판 글자" style="border-radius:10px;border:2px solid #475365;background:#3a4553;color:#fff;font-size:18px;text-align:center"></div><button class="chip" data-clr="1" style="width:100%;flex-direction:row;justify-content:center"><b>🗑️</b><span>이 면 전부 지우기</span></button>`;
  if(tab==0)h+='<p style="font-size:11px;opacity:.6;line-height:1.5;margin-top:18px">크레딧 · 스포츠카: Ferrari 458 Italia model by vicent091036 (CC BY 4.0, 색을 바꿔서 사용) · 승용차, SUV, 트럭: Kenney Car Kit (CC0) · 3D: three.js</p>';
