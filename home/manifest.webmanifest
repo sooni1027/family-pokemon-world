@@ -1,0 +1,17 @@
+{
+  "name": "진순님의 마이 홈",
+  "short_name": "마이 홈",
+  "description": "우리 집 살림 보드 — 일정·가계부·냉장고·구급상자·창고·나들이",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#FDF6E9",
+  "theme_color": "#FDF6E9",
+  "lang": "ko",
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
