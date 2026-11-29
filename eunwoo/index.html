@@ -2221,8 +2221,9 @@ main{flex:1 1 auto;min-height:0;display:block;padding:2px 12px 12px;position:rel
   background:linear-gradient(to top, rgba(56,30,4,.40), rgba(56,30,4,0));
 }
 .bs-row{
-  position:relative;z-index:3;height:100%;padding:0 12px;
-  display:grid;grid-template-columns:repeat(12,minmax(0,1fr));align-items:end;justify-items:center;
+  position:relative;z-index:3;flex:1 1 auto;min-height:0;height:auto;padding:5px 12px 0;
+  display:grid;grid-template-columns:repeat(12,minmax(0,1fr));grid-template-rows:minmax(0,1fr);
+  align-items:stretch;justify-items:center;
 }
 .bs-board{
   position:relative;z-index:5;height:15px;flex:0 0 15px;
@@ -2232,13 +2233,13 @@ main{flex:1 1 auto;min-height:0;display:block;padding:2px 12px 12px;position:rel
 }
 /* 얇은 책등 */
 .bs-book{
-  position:relative;width:23px;height:calc(100% - 5px);padding:0;
+  position:relative;width:23px;height:auto;min-height:0;max-height:100%;align-self:stretch;padding:0;
   border-radius:2px 3px 2px 2px;overflow:visible;background:#cfeef7;
   box-shadow:inset 1px 0 0 rgba(255,255,255,.55), inset -1px 0 0 rgba(0,0,0,.12),
              0 7px 9px -5px rgba(60,32,4,.6), 0 1px 2px rgba(60,32,4,.2);
   transition:transform .12s ease,box-shadow .12s ease;
 }
-.bs-book img{display:block;width:100%;height:100%;object-fit:fill;border-radius:inherit}
+.bs-book img{display:block;width:100%;height:100%;min-height:0;object-fit:fill;border-radius:inherit}
 .bs-book::after{
   content:'';position:absolute;right:0;top:0;bottom:0;width:3px;border-radius:0 3px 2px 0;pointer-events:none;
   background:linear-gradient(90deg, rgba(247,205,224,0), #f6c9de 55%, #e9aecb);opacity:.85;
@@ -2254,7 +2255,7 @@ main{flex:1 1 auto;min-height:0;display:block;padding:2px 12px 12px;position:rel
 }
 /* 빈 칸 (점선 슬롯) */
 .bs-slot{
-  position:relative;width:23px;height:calc(100% - 5px);border-radius:5px;
+  position:relative;width:23px;height:auto;min-height:0;max-height:100%;align-self:stretch;border-radius:5px;
   border:2px dashed rgba(255,255,255,.82);
   background:linear-gradient(180deg, rgba(255,255,255,.16), rgba(255,255,255,.03));
   box-shadow:inset 0 0 0 1px rgba(120,74,24,.18), inset 0 10px 14px -12px rgba(70,38,6,.6);
