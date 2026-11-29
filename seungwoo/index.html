@@ -3972,6 +3972,12 @@ main{flex:1 1 auto;min-height:0;display:block;padding:2px 12px 12px;position:rel
   color:#2c7a56;font-size:11.5px;font-weight:900;white-space:nowrap;
 }
 .mg-after{font-size:9.5px;font-weight:800;color:#b08c95}
+/* 🥚 포켓몬 알 선물 띠 — 일반 알은 노란빛, 특별한 알은 보랏빛 */
+.mr-gift.mr-egg{background:linear-gradient(120deg,#fff9e6 0%,#fffdf4 55%,#eef7ff 100%);border-color:#ffe4ad}
+.mr-gift.mr-egg-sp{background:linear-gradient(120deg,#f4efff 0%,#fff6fb 55%,#eef7ff 100%);border-color:#e1d3ff}
+.mr-gift.mr-egg .mg-big{color:#a26a13}
+.mr-gift.mr-egg-sp .mg-big{color:#6b46cc}
+.mr-gift.mr-egg-sp .mg-btn{background:linear-gradient(135deg,#b49bff,#7a4ef0);box-shadow:0 4px 12px rgba(110,70,230,.34)}
 
 /* ---------- 편지 쓰기 ---------- */
 .m-pane[data-mpane="write"]{flex-direction:column;gap:8px}
@@ -4596,6 +4602,7 @@ main{flex:1 1 auto;min-height:0;display:block;padding:2px 12px 12px;position:rel
       </div>
     </div>
   </section>
+  <!-- ==================== 🚗 자동차 ==================== -->
   <section class="panel" id="panel-car" aria-label="자동차">
     <div class="game"><div class="game-frame" id="carFrame"></div></div>
   </section>
@@ -5328,6 +5335,8 @@ main{flex:1 1 auto;min-height:0;display:block;padding:2px 12px 12px;position:rel
               <div id="mbGiftPick"></div>
               <div class="m-tool-head" style="margin-top:10px"><b>🔩 볼트 선물</b><span>자동차 탭에서 써요</span></div>
               <div id="mbBoltRow" style="display:flex;gap:6px;flex-wrap:wrap;padding:6px 0"><button type="button" data-mbolt="0" style="padding:8px 14px;border-radius:12px;border:2px solid #cbd5e1;background:#fff;font-weight:700;font-size:14px">안 보내요</button><button type="button" data-mbolt="1" style="padding:8px 14px;border-radius:12px;border:2px solid #cbd5e1;background:#fff;font-weight:700;font-size:14px">🔩 1</button><button type="button" data-mbolt="3" style="padding:8px 14px;border-radius:12px;border:2px solid #cbd5e1;background:#fff;font-weight:700;font-size:14px">🔩 3</button><button type="button" data-mbolt="5" style="padding:8px 14px;border-radius:12px;border:2px solid #cbd5e1;background:#fff;font-weight:700;font-size:14px">🔩 5</button><button type="button" data-mbolt="10" style="padding:8px 14px;border-radius:12px;border:2px solid #cbd5e1;background:#fff;font-weight:700;font-size:14px">🔩 10</button></div>
+              <div class="m-tool-head" style="margin-top:10px"><b>🥚 포켓몬 알 선물</b><span>연구실에서 부화해요</span></div>
+              <div id="mbEggRow" style="display:flex;gap:6px;flex-wrap:wrap;padding:6px 0"><button type="button" data-megg="" style="padding:8px 14px;border-radius:12px;border:2px solid #cbd5e1;background:#fff;font-weight:700;font-size:14px">안 보내요</button><button type="button" data-megg="normal" style="padding:8px 14px;border-radius:12px;border:2px solid #cbd5e1;background:#fff;font-weight:700;font-size:14px">🥚 일반 알</button><button type="button" data-megg="special" style="padding:8px 14px;border-radius:12px;border:2px solid #cbd5e1;background:#fff;font-weight:700;font-size:14px">✨ 특별한 알</button></div>
             </div>
             <div class="m-help">✏️ 그리거나 ⌨️ 글씨로 써요 · 붙인 스티커는 콕 누르면 ✕로 지워져요</div>
           </aside>
@@ -15286,7 +15295,9 @@ main{flex:1 1 auto;min-height:0;display:block;padding:2px 12px 12px;position:rel
   function mbDefaults() {
     return {
       to: '', paper: 'cream', env: 'cream', mode: 'draw', text: '',
-      stickers: [], envStickers: [], stkTarget: 'paper', gift: null
+      stickers: [], envStickers: [], stkTarget: 'paper', gift: null,
+      /* 🔩 볼트 선물 · 🥚 포켓몬 알 선물 (엄마 마스터만) */
+      bolts: 0, egg: ''
     };
   }
   MB.compose = mbDefaults();
@@ -15486,6 +15497,8 @@ main{flex:1 1 auto;min-height:0;display:block;padding:2px 12px 12px;position:rel
     }
     var bn = parseInt(v.bolts, 10) || 0;
     if (bn > 0 && bn <= 50) { L.bolts = bn; L.boltsClaimed = !!v.boltsClaimed; }
+    /* 🥚 포켓몬 알 선물 — 일반 알(normal) · 특별한 알(special) */
+    if (v.egg === 'normal' || v.egg === 'special') { L.egg = v.egg; L.eggClaimed = !!v.eggClaimed; }
     return L;
   }
 
@@ -15603,6 +15616,7 @@ main{flex:1 1 auto;min-height:0;display:block;padding:2px 12px 12px;position:rel
     var t2 = String(L.text || '').split('\n')[0].trim();
     if (t2) return t2.length > 26 ? t2.slice(0, 26) + '…' : t2;
     if (L.gift) return '🎁 ' + mbMonName(L.gift.id, L.gift.name) + ' 선물 편지';
+    if (L.egg) return (L.egg === 'special' ? '✨ 특별한 알' : '🥚 일반 알') + ' 선물 편지';
     if (L.draw) return '손그림 편지';
     return '우리 가족 편지';
   }
@@ -15614,9 +15628,14 @@ main{flex:1 1 auto;min-height:0;display:block;padding:2px 12px 12px;position:rel
     if (inbox && !L.read) tags += '<span class="mc-tag new">NEW</span>';
     if (!inbox && !L.read) tags += '<span class="mc-tag">아직 안 읽음</span>';
     if (L.gift) tags += '<span class="mc-tag gift">🎁 선물</span>';
+    if (L.bolts) tags += '<span class="mc-tag gift">🔩 볼트</span>';
+    if (L.egg) tags += '<span class="mc-tag gift">' + (L.egg === 'special' ? '✨ 특별한 알' : '🥚 알') + '</span>';
     if (L.draw) tags += '<span class="mc-tag draw">손그림</span>';
     var prev = String(L.text || '').replace(/\s+/g, ' ').trim();
-    if (!prev) prev = L.draw ? '손으로 그린 그림이 들어 있어요' : (L.gift ? '봉투 속에 깜짝 선물이 들어 있어요!' : '편지가 도착했어요');
+    if (!prev) prev = L.draw ? '손으로 그린 그림이 들어 있어요'
+      : (L.gift ? '봉투 속에 깜짝 선물이 들어 있어요!'
+        : (L.egg ? '봉투 속에 포켓몬 알이 들어 있어요!'
+          : (L.bolts ? '봉투 속에 자동차 볼트가 들어 있어요!' : '편지가 도착했어요')));
     var sel = inbox ? MB.selIn : MB.selSent;
     var stkCard = L.gift
       ? '<img src="' + artUrl(L.gift.id) + '" alt="" onerror="this.style.visibility=\'hidden\'">'
@@ -15730,7 +15749,7 @@ main{flex:1 1 auto;min-height:0;display:block;padding:2px 12px 12px;position:rel
         stk +
       '</div>' +
     '</div>' +
-    mbGiftBand(L) + mbBoltBand(L);
+    mbGiftBand(L) + mbBoltBand(L) + mbEggBand(L);
   }
   function mbPaintRead(which) {
     var inbox = which === 'inbox';
@@ -15791,6 +15810,58 @@ main{flex:1 1 auto;min-height:0;display:block;padding:2px 12px 12px;position:rel
     L.boltsClaimed = true;
     celebrate('🔩', '볼트를 받았어요!', L.bolts + '개 · 자동차 탭에서 써요');
     mbPatch('/letters/' + encodeURIComponent(key) + '.json', { boltsClaimed: true }).then(function () {}, function () {});
+    mbPaintList('inbox');
+    mbPaintRead(MB.tab === 'sent' ? 'sent' : 'inbox');
+    mbPaintBadge();
+  }
+
+  /* 🥚 포켓몬 알 선물 — 봉투 속 알 그림 · 받기 버튼 */
+  function mbEggArt(kind) {
+    var A = (typeof LAB_ART === 'object' && LAB_ART) ? LAB_ART : {};
+    return ((kind === 'special' ? A.eggSpecial : A.eggOnly) || '');
+  }
+  function mbEggNm(kind) { return kind === 'special' ? '특별한 알' : '일반 알'; }
+  function mbEggBand(L) {
+    if (!L.egg) return '';
+    var sp = L.egg === 'special';
+    var nm = mbEggNm(L.egg);
+    var src = mbEggArt(L.egg);
+    var art = src
+      ? '<div class="mg-art"><img src="' + src + '" alt="' + nm + '" draggable="false"></div>'
+      : '<div class="mg-art" style="font-size:52px;display:flex;align-items:center;justify-content:center">' + (sp ? '✨' : '🥚') + '</div>';
+    var cls = 'mr-gift mr-egg' + (sp ? ' mr-egg-sp' : '');
+    var done = !!L.eggClaimed;
+    if (L.to === KID && !done) {
+      return '<div class="' + cls + '">' + art +
+        '<div class="mg-copy"><div class="mg-big">' + (sp ? '✨ ' : '🥚 ') + '<b>' + nm + '</b>이 들어 있어요</div>' +
+        '<div class="mg-line">' + esc(mbPerson(L.from).name) + '가 보낸 포켓몬 알 선물 · 받아서 🔬 오박사님 연구실 부화장치에 넣어요</div>' +
+        '<div class="mg-meta"><span class="mg-pill">' + (sp ? '✨ 특별한 알' : '🥚 일반 알') + '</span><span class="mg-pill v">알 1개</span></div></div>' +
+        '<div class="mg-cta"><button type="button" class="mg-btn" data-meggclaim="' + esc(L._k) + '">' + (sp ? '✨ 특별한 알 받기!' : '🥚 일반 알 받기!') + '</button><span class="mg-after">누르면 알 주머니로 쏙!</span></div></div>';
+    }
+    return '<div class="' + cls + '">' + art +
+      '<div class="mg-copy"><div class="mg-big">' + (sp ? '✨ ' : '🥚 ') + nm + ' <b>1개</b></div>' +
+      '<div class="mg-line">' + (done ? '알을 받아서 연구실에서 부화할 수 있어요!' : esc(mbPerson(L.to).name) + '가 아직 알을 받지 않았어요.') + '</div></div>' +
+      '<div class="mg-cta"><span class="mg-done">' + (done ? '🥚 받았어요' : '⏳ 기다리는 중') + '</span></div></div>';
+  }
+  function mbClaimEgg(key) {
+    var L = MB.letters[key];
+    if (!L || !L.egg || L.eggClaimed || L.to !== KID) return;
+    var kind = L.egg === 'special' ? 'special' : 'normal';
+    /* 아이의 알 주머니에 +1 (저장까지 함께) */
+    try { addEgg(KID, kind); } catch (e) { saveKid(KID); }
+    L.eggClaimed = true;
+    try { paintKid(KID); } catch (e) {}
+    try { paintVillage(KID); } catch (e) {}
+    try { if (typeof paintSideCards === 'function') paintSideCards(KID); } catch (e) {}
+    var n = (kind === 'special') ? specialEggCount(KID) : eggCount(KID);
+    var nm = mbEggNm(kind);
+    if (kind === 'special') celebrate('✨', '특별한 알을 받았어요!', nm + ' ' + n + '개 · 🔬 연구실에서 부화해요');
+    else celebrate('🥚', '알을 받았어요!', nm + ' ' + n + '개 · 🔬 연구실에서 부화해요');
+    toast((kind === 'special' ? '✨ ' : '🥚 ') + nm + ' 받았어요! 연구실에서 부화할 수 있어요');
+    mbPatch('/letters/' + encodeURIComponent(key) + '.json', { eggClaimed: true }).then(
+      function () {},
+      function () { toast('알은 받았어요! 연결이 잠깐 끊겨 기록은 다음에 다시 맞출게요'); }
+    );
     mbPaintList('inbox');
     mbPaintRead(MB.tab === 'sent' ? 'sent' : 'inbox');
     mbPaintBadge();
@@ -15970,13 +16041,17 @@ main{flex:1 1 auto;min-height:0;display:block;padding:2px 12px 12px;position:rel
       ['🌈', '스티커', (C.stickers.length + C.envStickers.length) + '개']
     ];
     if (C.gift) rows.push(['🎁', '깜짝 선물', mbMonName(C.gift.id, C.gift.name) + (C.gift.shiny ? ' ✨' : '')]);
+    if (C.bolts > 0) rows.push(['🔩', '볼트 선물', C.bolts + '개']);
+    if (C.egg) rows.push([C.egg === 'special' ? '✨' : '🥚', '포켓몬 알', mbEggNm(C.egg) + ' 1개']);
     box.innerHTML = rows.map(function (r) {
       return '<div class="m-sum-row"><span>' + r[0] + '</span>' + r[1] + '<b>' + esc(r[2]) + '</b></div>';
     }).join('');
     var lbl = $('#mbSendLabel');
     if (lbl) lbl.textContent = mbPerson(C.to || mbOthers()[0]).name + '에게 보내기';
     var foot = $('#mbSideFoot');
-    if (foot) foot.textContent = C.gift ? '🎁 선물은 받는 사람 도감에 바로 들어가요' : '보내면 바로 우편함에 도착해요';
+    if (foot) foot.textContent = C.gift ? '🎁 선물은 받는 사람 도감에 바로 들어가요'
+      : (C.egg ? '🥚 알은 받는 사람 알 주머니에 바로 들어가요'
+        : (C.bolts > 0 ? '🔩 볼트는 받는 사람 자동차 탭에서 써요' : '보내면 바로 우편함에 도착해요'));
     var en2 = $('#mbEnvNote');
     if (en2) en2.textContent = (C.stickers.length + C.envStickers.length) ? ('스티커 ' + (C.stickers.length + C.envStickers.length) + '개') : '스티커 OK';
   }
@@ -15986,6 +16061,7 @@ main{flex:1 1 auto;min-height:0;display:block;padding:2px 12px 12px;position:rel
     sec.hidden = !MASTER;
     if (!MASTER) return;
     $$('#mbBoltRow [data-mbolt]').forEach(function (x) { var on = (parseInt(x.getAttribute('data-mbolt'), 10) || 0) === (MB.compose.bolts || 0); x.style.borderColor = on ? '#7c3aed' : '#cbd5e1'; x.style.background = on ? '#ede9fe' : '#fff'; });
+    $$('#mbEggRow [data-megg]').forEach(function (x) { var on = (x.getAttribute('data-megg') || '') === (MB.compose.egg || ''); x.style.borderColor = on ? '#d97706' : '#cbd5e1'; x.style.background = on ? '#fff7e0' : '#fff'; });
     var grid = $('#mbGiftGrid');
     if (grid) {
       var ids = mbGiftIds(MB.giftQ);
@@ -16284,7 +16360,7 @@ main{flex:1 1 auto;min-height:0;display:block;padding:2px 12px 12px;position:rel
     if (!MB_PEOPLE[to] || to === KID) { toast('받는 사람을 골라 주세요'); return; }
     var text = String(C.text || '').trim();
     var draw = mbExport();
-    if (!text && !draw && !C.stickers.length && !C.envStickers.length && !C.gift && !(MASTER && C.bolts)) {
+    if (!text && !draw && !C.stickers.length && !C.envStickers.length && !C.gift && !(MASTER && C.bolts) && !(MASTER && C.egg)) {
       toast('편지에 글씨나 그림을 남겨 주세요');
       return;
     }
@@ -16304,6 +16380,12 @@ main{flex:1 1 auto;min-height:0;display:block;padding:2px 12px 12px;position:rel
     if (draw) L.draw = draw;
     if (MASTER && C.gift) L.gift = { id: C.gift.id, name: gname, shiny: !!C.gift.shiny, claimed: false };
     if (MASTER && C.bolts > 0) { L.bolts = C.bolts; if (!text && !C.gift) L.title = '🔩 볼트 ' + C.bolts + '개 선물'; }
+    /* 🥚 포켓몬 알 선물 — 글씨·그림·다른 선물 없이 알만 보내도 된다 */
+    if (MASTER && (C.egg === 'normal' || C.egg === 'special')) {
+      L.egg = C.egg;
+      L.eggClaimed = false;
+      if (!text && !C.gift && !(C.bolts > 0)) L.title = (C.egg === 'special' ? '✨ 특별한 알 선물' : '🥚 일반 알 선물');
+    }
     mbPost('/letters.json', L).then(function (res) {
       if (res && res.name) {
         var L2 = mbNorm(res.name, L);
@@ -16424,9 +16506,17 @@ main{flex:1 1 auto;min-height:0;display:block;padding:2px 12px 12px;position:rel
       if (t.closest('#mbSend')) { mbSendLetter(); return; }
       if (t.closest('#mbDraft')) { mbDraftSave(false); return; }
       var bb = t.closest('[data-mbolt]');
-      if (bb) { MB.compose.bolts = parseInt(bb.getAttribute('data-mbolt'), 10) || 0; mbPaintGift(); return; }
+      if (bb) { MB.compose.bolts = parseInt(bb.getAttribute('data-mbolt'), 10) || 0; mbPaintGift(); mbPaintSum(); return; }
       var bc = t.closest('[data-mboltclaim]');
       if (bc) { mbClaimBolts(bc.getAttribute('data-mboltclaim')); return; }
+      var eb = t.closest('[data-megg]');
+      if (eb) {
+        var ev = eb.getAttribute('data-megg') || '';
+        MB.compose.egg = (ev === 'normal' || ev === 'special') ? ev : '';
+        mbPaintGift(); mbPaintSum(); return;
+      }
+      var ec = t.closest('[data-meggclaim]');
+      if (ec) { mbClaimEgg(ec.getAttribute('data-meggclaim')); return; }
       var gp = t.closest('[data-mgiftpick]');
       if (gp) {
         var pid = parseInt(gp.getAttribute('data-mgiftpick'), 10) || 0;
@@ -16568,13 +16658,15 @@ main{flex:1 1 auto;min-height:0;display:block;padding:2px 12px 12px;position:rel
         badgeHidden: $('#mailBadge') ? $('#mailBadge').hidden : true,
         letters: keys.map(function (k) {
           var L = MB.letters[k];
-          return { k: k, from: L.from, to: L.to, title: mbTitleOf(L), read: L.read, hasDraw: !!L.draw, paper: L.paper, env: L.env, stickers: L.stickers.length, envStickers: L.envStickers.length, gift: L.gift || null, createdAt: L.createdAt };
+          return { k: k, from: L.from, to: L.to, title: mbTitleOf(L), read: L.read, hasDraw: !!L.draw, paper: L.paper, env: L.env, stickers: L.stickers.length, envStickers: L.envStickers.length, gift: L.gift || null, bolts: L.bolts || 0, boltsClaimed: !!L.boltsClaimed, egg: L.egg || '', eggClaimed: !!L.eggClaimed, createdAt: L.createdAt };
         }),
         compose: {
           to: MB.compose.to, paper: MB.compose.paper, env: MB.compose.env, mode: MB.compose.mode,
           text: MB.compose.text, stickers: MB.compose.stickers.length, envStickers: MB.compose.envStickers.length,
-          gift: MB.compose.gift, hasInk: mbHasInk
-        }
+          gift: MB.compose.gift, hasInk: mbHasInk,
+          bolts: MB.compose.bolts || 0, egg: MB.compose.egg || ''
+        },
+        car: { bolts: carLoadData().bolts, claimed: carLoadData().claimed.length }
       }));
     },
     enumerable: false
