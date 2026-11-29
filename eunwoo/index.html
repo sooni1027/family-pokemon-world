@@ -3964,16 +3964,19 @@ main{flex:1 1 auto;min-height:0;display:block;padding:2px 12px 12px;position:rel
   .col-color{max-width:38px}
 }
 @media (max-width:820px){
-  .coloring{grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr) auto auto;gap:8px}
-  .col-side{order:3;max-height:132px}
-  .col-mons{grid-template-columns:repeat(auto-fill,64px);overflow:auto}
+  /* 좁은 화면: 종이를 화면 폭에 맞춘 정사각형으로 두고, 아래로 이어서 본다 */
+  .coloring{grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto auto;gap:8px;
+    overflow-y:auto;align-content:start;scrollbar-width:thin}
   .col-main{order:1}
-  .col-tools{order:2;max-height:none}
-  .col-paper{padding:8px}
+  .col-tools{order:2;max-height:none;overflow:visible}
+  .col-side{order:3;max-height:none}
+  .col-mons{grid-template-columns:repeat(auto-fill,72px);overflow:visible}
+  .col-paper{padding:8px;aspect-ratio:1/1;min-height:0;flex:none}
   .col-tape{left:16px;width:64px;height:18px}
   .col-under{flex-wrap:wrap;row-gap:4px}
   .col-progress{max-width:100%;margin-left:0}
   .col-palette{grid-template-columns:repeat(8,1fr)}
+  .col-tool{min-height:52px}
 }
 
 /* ==========================================================================
