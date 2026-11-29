@@ -1405,6 +1405,76 @@ ul{list-style:none;margin:0;padding:0}
   border-color:#f3a7c6;background:linear-gradient(180deg,#fff0f6,#ffe1ee);color:#b53b74;
   box-shadow:0 4px 12px rgba(220,120,160,.22);
 }
+/* ===== 🧒 아이 바꾸기 (상단) ===== */
+.kidsw{position:relative;flex:0 0 auto}
+.kidsw-btn{
+  height:40px;display:inline-flex;align-items:center;gap:6px;padding:0 11px;border-radius:13px;
+  background:rgba(255,255,255,.94);border:2px solid rgba(255,255,255,.95);
+  box-shadow:0 2px 0 rgba(120,170,205,.28);
+  font:inherit;font-size:14px;font-weight:900;color:#2c4f6b;cursor:pointer;max-width:36vw;
+}
+.kidsw-btn .kidsw-ico{font-size:17px;line-height:1}
+.kidsw-btn .kidsw-nm{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:10ch}
+.kidsw-btn .kidsw-caret{font-size:11px;line-height:1;color:#7b9db4}
+.kidsw-btn[aria-expanded="true"]{border-color:#8fc4f0;background:#fff}
+.kidsw-menu{
+  position:absolute;top:calc(100% + 8px);right:0;z-index:900;min-width:200px;
+  display:flex;flex-direction:column;gap:5px;padding:7px;
+  background:#fff;border:2px solid #dbe9f7;border-radius:16px;
+  box-shadow:0 10px 26px rgba(40,90,130,.24);
+}
+.kidsw-menu[hidden]{display:none}
+.kidsw-item{
+  display:flex;align-items:center;gap:9px;width:100%;padding:10px 11px;border-radius:12px;
+  border:2px solid transparent;background:#f6fbff;
+  font:inherit;font-size:15px;font-weight:900;color:#33556f;text-align:left;cursor:pointer;
+}
+.kidsw-item .kidsw-ico{font-size:19px;line-height:1}
+.kidsw-item .kidsw-item-nm{flex:1 1 auto;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:14ch}
+.kidsw-item .kidsw-check{color:#1d9d6c;font-weight:900}
+.kidsw-item.on{border-color:#8fd0b2;background:linear-gradient(180deg,#eefbf4,#dcf6ea);color:#12684a}
+.kidsw-item:active{transform:scale(.99)}
+.kidsw-add{
+  margin-top:2px;padding:10px 11px;border-radius:12px;border:2px dashed #b9d6ee;background:#fff;
+  font:inherit;font-size:14.5px;font-weight:900;color:#1d6ec4;cursor:pointer;text-align:center;
+}
+.kidsw-add:active{transform:scale(.99)}
+/* ===== 🧒 아이 추가 팝업 ===== */
+.modal.kidadd-modal{max-width:380px}
+.kidadd-actions{display:flex;gap:8px;margin-top:14px}
+.kidadd-actions .btn{flex:1}
+/* ===== 🧒 아이 목록 (설정 안) ===== */
+.guest-kid-list{display:flex;flex-direction:column;gap:7px;margin:12px 0 0}
+.gk-row{
+  display:flex;align-items:center;gap:8px;padding:9px 11px;border-radius:13px;
+  border:2px solid #e6eef8;background:#f8fcff;font-size:14.5px;font-weight:900;color:#33556f;
+}
+.gk-row.on{border-color:#8fd0b2;background:linear-gradient(180deg,#f1fcf6,#e2f8ec);color:#12684a}
+.gk-row .gk-ico{font-size:18px;line-height:1}
+.gk-row .gk-nm{flex:1 1 auto;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.gk-row .gk-now{font-size:11px;font-weight:900;color:#12684a;background:#cdf0dd;border-radius:8px;padding:2px 6px}
+.gk-btn{
+  flex:0 0 auto;padding:6px 9px;border-radius:10px;border:2px solid #d8e6f5;background:#fff;
+  font:inherit;font-size:12.5px;font-weight:900;color:#3a6f96;cursor:pointer;
+}
+.gk-btn.del{color:#c04a63;border-color:#f6d7df}
+.gk-btn:active{transform:scale(.98)}
+.gk-add{
+  padding:10px;border-radius:13px;border:2px dashed #b9d6ee;background:#fff;
+  font:inherit;font-size:14px;font-weight:900;color:#1d6ec4;cursor:pointer;
+}
+.gk-count{font-size:12.5px;font-weight:800;color:#7b9db4}
+/* ===== 🧒 화면 바꾸는 동안 ===== */
+.kidcurtain{
+  position:fixed;inset:0;z-index:9999;display:flex;align-items:center;justify-content:center;
+  background:linear-gradient(180deg,#bfe0f7 0%,#d7ecfb 46%,#e8f5ff 100%);
+}
+.kidcurtain[hidden]{display:none}
+.kidcurtain-card{
+  display:flex;align-items:center;gap:10px;background:#fff;border-radius:18px;padding:16px 22px;
+  box-shadow:0 10px 26px rgba(40,90,130,.22);font-size:17px;font-weight:900;color:#2c4f6b;
+}
+.kidcurtain-card .kc-ico{font-size:22px;line-height:1}
 </style>
 <style>
 /* ==========================================================================
@@ -4422,11 +4492,49 @@ main{flex:1 1 auto;min-height:0;display:block;padding:2px 12px 12px;position:rel
     <button class="tab" data-tab="game" aria-pressed="false"><span class="ico">🎮</span>게임</button>
   </nav>
   <div class="topbar-right">
+    <div class="kidsw" id="kidSwitch">
+      <button type="button" class="kidsw-btn" id="kidSwitchBtn" aria-haspopup="listbox" aria-expanded="false"
+              aria-controls="kidSwitchMenu" title="아이 바꾸기">
+        <span class="kidsw-ico" id="kidSwitchIco" aria-hidden="true">👧</span>
+        <span class="kidsw-nm" id="kidSwitchName">친구</span>
+        <span class="kidsw-caret" aria-hidden="true">▾</span>
+      </button>
+      <div class="kidsw-menu" id="kidSwitchMenu" role="listbox" aria-label="아이 고르기" hidden></div>
+    </div>
     <span class="batt" id="batteryBadge" hidden title="배터리"><span class="batt-ico" id="battIco" aria-hidden="true">🔋</span><span class="batt-lv" id="battLv">--%</span></span>
     <button class="fs-btn" id="fsBtn" aria-label="전체화면으로 보기" aria-pressed="false" title="전체화면으로 보기"><span class="fs-ico">⛶</span><span class="fs-label">전체화면</span></button>
     <button class="gear" id="gearBtn" aria-label="설정 열기" title="설정">⚙️</button>
   </div>
 </header>
+
+<!-- ============ 🧒 아이 추가 팝업 ============ -->
+<div class="modal-layer" id="kidAddLayer" data-modal>
+  <div class="modal kidadd-modal">
+    <div class="modal-head">
+      <div>
+        <h3 id="kidAddTitle">🧒 아이 추가</h3>
+        <p>이름과 남자·여자를 고르면 바로 새 아이로 시작해요 (최대 4명)</p>
+      </div>
+      <button class="modal-close" data-close aria-label="닫기">✕</button>
+    </div>
+    <div class="guest-name-row">
+      <input type="text" id="kidAddName" class="guest-name-input" maxlength="10"
+             placeholder="이름 (예: 민준)" aria-label="새 아이 이름" autocomplete="off" enterkeyhint="done">
+    </div>
+    <div class="guest-gender-row" role="group" aria-label="성별 고르기">
+      <button type="button" class="guest-gender on" data-addgender="boy" aria-pressed="true">👦 남자</button>
+      <button type="button" class="guest-gender" data-addgender="girl" aria-pressed="false">👧 여자</button>
+    </div>
+    <div class="kidadd-actions">
+      <button type="button" class="btn" data-close>취소</button>
+      <button type="button" class="btn primary" id="kidAddGo">추가하기</button>
+    </div>
+  </div>
+</div>
+
+<div class="kidcurtain" id="kidCurtain" hidden aria-hidden="true">
+  <div class="kidcurtain-card"><span class="kc-ico" aria-hidden="true">🧒</span><b id="kidCurtainText">화면을 바꾸는 중…</b></div>
+</div>
 
 <main>
   <!-- ==================== 🏠 대시보드 ==================== -->
@@ -4672,7 +4780,7 @@ main{flex:1 1 auto;min-height:0;display:block;padding:2px 12px 12px;position:rel
     </div>
 
         <div class="modal-section" id="guestProfileSec">
-      <h4>🧒 게스트 프로필</h4>
+      <h4>🧒 게스트 프로필 <span class="gk-count" id="guestKidCount"></span></h4>
       <div class="guest-name-row">
         <input type="text" id="guestNameInput" class="guest-name-input" maxlength="10"
                placeholder="이름 (예: 지은)" aria-label="게스트 이름" autocomplete="off" enterkeyhint="done">
@@ -4683,6 +4791,8 @@ main{flex:1 1 auto;min-height:0;display:block;padding:2px 12px 12px;position:rel
         <button type="button" class="guest-gender on" data-gender="girl" aria-pressed="true">👧 여자</button>
       </div>
       <p class="hint">이름을 저장하면 위쪽 이름·집 이름이 함께 바뀌어요. 남자·여자를 고르면 무대·집 안 캐릭터와 퀘스트 그림이 바로 바뀌어요.</p>
+      <div class="guest-kid-list" id="guestKidList" aria-label="아이 목록"></div>
+      <p class="hint">아이는 <b>최대 4명</b>까지예요. 다른 아이로 바꾸면 그 아이의 포켓몬·코인·도장·집·패션이 따로 열려요. 삭제하면 그 아이 기록도 함께 지워져요.</p>
     </div>
 
 
@@ -5446,15 +5556,142 @@ main{flex:1 1 auto;min-height:0;display:block;padding:2px 12px 12px;position:rel
   var lsOK = true;
   try { localStorage.setItem('__fpw_probe', '1'); localStorage.removeItem('__fpw_probe'); } catch (e) { lsOK = false; }
 
-  function rawGet(k) {
-    if (lsOK) { try { var v = localStorage.getItem(k); if (v !== null) return v; } catch (e) {} }
+  /* ============================================================
+     🧒 게스트: 아이 1~4명 — 아이마다 저장 열쇠를 따로 쓴다
+     · 1번 아이는 예전 그대로의 열쇠(fpw2:kid:guest …)를 쓴다 → 쓰던 기록이 그대로 이어진다
+     · 2~4번 아이는 fpw2:p2:… 처럼 앞에 표시가 붙어 서로 섞이지 않는다
+     · PIN · 시간대 · 버스 · 날씨 · 이름표 같은 기기 설정은 아이들이 함께 쓴다
+     ============================================================ */
+  var GUEST_MAX = 4;
+  var GUEST_DEFAULT_NAME = '친구';
+  var GUEST_SLOT_KEY = 'fpw2:guestSlots';
+  var GUEST_PROFILE_KEY = 'fpw2:guestProfile';   /* 한 명이던 시절의 열쇠 — 1번 아이로 이어받는다 */
+  var GUEST_SHARED = {
+    'fpw2:pin': 1, 'fpw2:mode': 1, 'fpw2:bus': 1, 'fpw2:wx': 1, 'fpw2:wxpos': 1,
+    'fpw2:names': 1, 'fpw2:heights': 1, 'fpw2:guestSlots': 1, 'fpw2:guestProfile': 1
+  };
+  /* 아이마다 따로 두는 열쇠 (지울 때 그 아이 것만 지운다) */
+  var GUEST_KID_KEYS = { 'fpw2:pinfo': 1, 'fpw2:tradeout': 1, 'fpw2:trdone': 1, 'fpw2:tradeused': 1 };
+
+  function cleanGuestName(raw) {
+    return String(raw == null ? '' : raw)
+      .replace(/[\u0000-\u001f<>"'`&]/g, '').replace(/\s+/g, ' ').trim().slice(0, 10);
+  }
+  function guestRawRead(k) {
+    try { var v = localStorage.getItem(k); if (v !== null) return v; } catch (e) {}
     return Object.prototype.hasOwnProperty.call(mem, k) ? mem[k] : null;
   }
-  function rawSet(k, v) {
-    if (lsOK) {
-      try { localStorage.setItem(k, v); delete mem[k]; return true; } catch (e) { /* 용량 초과 등 */ }
-    }
+  function guestRawWrite(k, v) {
+    try { localStorage.setItem(k, v); delete mem[k]; return true; } catch (e) {}
     mem[k] = v;
+    return false;
+  }
+  function guestSlotsRead() {
+    var o = null;
+    try { o = JSON.parse(guestRawRead(GUEST_SLOT_KEY) || 'null'); } catch (e) { o = null; }
+    var list = [];
+    if (o && Array.isArray(o.list)) {
+      o.list.forEach(function (it) {
+        if (!it || typeof it !== 'object' || list.length >= GUEST_MAX) return;
+        list.push({ name: cleanGuestName(it.name) || GUEST_DEFAULT_NAME,
+                    gender: (it.gender === 'boy') ? 'boy' : 'girl' });
+      });
+    }
+    if (!list.length) {
+      /* 한 명이던 때의 이름·성별 → 1번 아이 */
+      var old = null;
+      try { old = JSON.parse(guestRawRead(GUEST_PROFILE_KEY) || 'null'); } catch (e) { old = null; }
+      list.push({ name: (old && cleanGuestName(old.name)) || GUEST_DEFAULT_NAME,
+                  gender: (old && old.gender === 'boy') ? 'boy' : 'girl' });
+    }
+    var cur = parseInt(o && o.cur, 10) || 1;
+    if (cur < 1 || cur > list.length) cur = 1;
+    return { cur: cur, list: list };
+  }
+  function guestSlotsWrite(s) {
+    var me = s.list[s.cur - 1] || s.list[0] || { name: GUEST_DEFAULT_NAME, gender: 'girl' };
+    guestRawWrite(GUEST_SLOT_KEY, JSON.stringify({ cur: s.cur, list: s.list }));
+    /* 한 명이던 시절 열쇠도 지금 아이로 맞춰 둔다 */
+    guestRawWrite(GUEST_PROFILE_KEY, JSON.stringify({ name: me.name, gender: me.gender }));
+  }
+  var GUEST_SLOTS = guestSlotsRead();
+  function guestMe() { return GUEST_SLOTS.list[GUEST_SLOTS.cur - 1] || GUEST_SLOTS.list[0]; }
+  function guestSlot() { return GUEST_SLOTS.cur; }
+  function guestSlotOfKey(k) {
+    var m = /^fpw2:p([2-9]):/.exec(String(k == null ? '' : k));
+    return m ? parseInt(m[1], 10) : 1;
+  }
+  function guestStripSlot(k) {
+    var m = /^fpw2:p([2-9]):(.*)$/.exec(String(k == null ? '' : k));
+    return m ? 'fpw2:' + m[2] : k;
+  }
+  /* 아이마다 따로 두는 열쇠인가 (은우·승우 기록은 건드리지 않는다) */
+  function guestKeyKid(k) {
+    if (!k || String(k).indexOf('fpw2:') !== 0) return false;
+    if (GUEST_SHARED[k]) return false;
+    if (GUEST_KID_KEYS[k]) return true;
+    return /^fpw2:(kid:guest|mail:draft:guest|car:guest)$/.test(k);
+  }
+  /* 지금 아이 몫으로 바꾼 저장 열쇠 */
+  function nsKey(k) {
+    if (!k || String(k).indexOf('fpw2:') !== 0) return k;
+    if (GUEST_SHARED[k]) return k;
+    var n = GUEST_SLOTS.cur;
+    return n > 1 ? 'fpw2:p' + n + ':' + String(k).slice(5) : k;
+  }
+  /* 기기에 있는 게스트 기록을 아이 번호별로 모은다 */
+  function guestCollectKid() {
+    var per = {};
+    function add(k) {
+      if (!k) return;
+      var canon = guestStripSlot(k);
+      if (!guestKeyKid(canon)) return;
+      var v = guestRawRead(k);
+      if (v == null) return;
+      var n = guestSlotOfKey(k);
+      if (!per[n]) per[n] = {};
+      per[n][canon] = v;
+    }
+    try { for (var i = 0; i < localStorage.length; i++) add(localStorage.key(i)); } catch (e) {}
+    Object.keys(mem).forEach(add);
+    return per;
+  }
+  function guestRemoveKidAll() {
+    var keys = [];
+    try {
+      for (var i = 0; i < localStorage.length; i++) {
+        var k = localStorage.key(i);
+        if (k && guestKeyKid(guestStripSlot(k))) keys.push(k);
+      }
+    } catch (e) {}
+    keys.forEach(function (k) { try { localStorage.removeItem(k); } catch (e) {} delete mem[k]; });
+    Object.keys(mem).forEach(function (k) { if (guestKeyKid(guestStripSlot(k))) delete mem[k]; });
+  }
+  /* 아이를 지운 뒤 번호를 다시 매긴다 (1번은 늘 앞 표시 없는 열쇠를 쓴다) */
+  function guestReindexKid(map) {
+    var per = guestCollectKid();
+    guestRemoveKidAll();
+    Object.keys(per).forEach(function (oldN) {
+      var n = map[parseInt(oldN, 10)];
+      if (!n) return;
+      var dat = per[oldN];
+      Object.keys(dat).forEach(function (k) {
+        guestRawWrite(n > 1 ? 'fpw2:p' + n + ':' + k.slice(5) : k, dat[k]);
+      });
+    });
+  }
+
+  function rawGet(k) {
+    var kk = nsKey(k);
+    if (lsOK) { try { var v = localStorage.getItem(kk); if (v !== null) return v; } catch (e) {} }
+    return Object.prototype.hasOwnProperty.call(mem, kk) ? mem[kk] : null;
+  }
+  function rawSet(k, v) {
+    var kk = nsKey(k);
+    if (lsOK) {
+      try { localStorage.setItem(kk, v); delete mem[kk]; return true; } catch (e) { /* 용량 초과 등 */ }
+    }
+    mem[kk] = v;
     return false;
   }
   var store = {
@@ -5469,17 +5706,8 @@ main{flex:1 1 auto;min-height:0;display:block;padding:2px 12px 12px;position:rel
   /* ============================================================
      데이터 정의
      ============================================================ */
-  /* ---------- 🧒 게스트: 설정에서 정한 이름 · 성별을 기억한다 ---------- */
-  var GUEST_PROFILE_KEY = 'fpw2:guestProfile';
-  var GUEST_DEFAULT_NAME = '친구';
-  var GUEST = (function () {
-    var g = null;
-    try { g = store.get(GUEST_PROFILE_KEY, null); } catch (e) {}
-    if (!g || typeof g !== 'object') g = {};
-    var nm = (typeof g.name === 'string') ? g.name : '';
-    nm = nm.replace(/[\u0000-\u001f<>"'`&]/g, '').replace(/\s+/g, ' ').trim().slice(0, 10);
-    return { name: nm || GUEST_DEFAULT_NAME, gender: (g.gender === 'boy') ? 'boy' : 'girl' };
-  })();
+  /* ---------- 🧒 게스트: 지금 아이(1~4번 중 하나)의 이름 · 성별로 그린다 ---------- */
+  var GUEST = guestMe();          /* 지금 아이 { name, gender } — guestSlots 의 한 칸 */
   function guestGender() { return GUEST.gender === 'boy' ? 'boy' : 'girl'; }
   function guestName() { return GUEST.name || GUEST_DEFAULT_NAME; }
 
@@ -5976,9 +6204,11 @@ main{flex:1 1 auto;min-height:0;display:block;padding:2px 12px 12px;position:rel
   }
 
   /* 예전 2인용 앱에서 이 아이 기록이 이미 있으면 그대로 이어받는다 (한 번만) */
-  var KID_KEY = 'fpw2:kid:' + KID;
+  var KID_KEY = nsKey('fpw2:kid:' + KID);
   (function migrateLegacy() {
     try {
+      /* 예전 2인용 열쇠는 1번 아이 몫 */
+      if (guestSlot() !== 1) return;
       if (localStorage.getItem(KID_KEY) != null) return;
       var old = localStorage.getItem('fpw:kid:' + KID);
       if (old == null) return;
@@ -7296,7 +7526,7 @@ main{flex:1 1 auto;min-height:0;display:block;padding:2px 12px 12px;position:rel
     }
     try { f.contentWindow.postMessage('car-refresh', '*'); } catch (e) {}
   }
-  function carKey() { return 'fpw2:car:' + KID; }
+  function carKey() { return nsKey('fpw2:car:' + KID); }
   function carLoadData() {
     try {
       var d = JSON.parse(localStorage.getItem(carKey()) || 'null') || {};
@@ -9945,17 +10175,25 @@ main{flex:1 1 auto;min-height:0;display:block;padding:2px 12px 12px;position:rel
   var BACKUP_CACHE_KEYS = { 'fpw2:names': 1, 'fpw2:pinfo': 1, 'fpw2:heights': 1 };
   var backupPending = null;
 
+  /* 🧒 아이마다 저장 열쇠가 달라서, 지금 아이 것과 기기 공용 설정만 골라 담는다 */
   function localFpwKeys() {
-    var out = [];
-    try {
-      for (var i = 0; i < localStorage.length; i++) {
-        var k = localStorage.key(i);
-        if (k && k.indexOf(BACKUP_PREFIX) === 0 && k !== 'fpw2:wx') out.push(k);
+    var out = [], cur = GUEST_SLOTS.cur;
+    function add(k) {
+      if (!k || String(k).indexOf(BACKUP_PREFIX) !== 0) return;
+      var canon = guestStripSlot(k);
+      if (canon === 'fpw2:wx' || canon === 'fpw2:wxpos' ||
+          canon === 'fpw2:guestSlots' || canon === 'fpw2:guestProfile') return;
+      if (canon === 'fpw2:pin' || canon === 'fpw2:mode' || canon === 'fpw2:bus' ||
+          canon === 'fpw2:names' || canon === 'fpw2:heights') {
+        if (out.indexOf(canon) < 0) out.push(canon);
+        return;
       }
-    } catch (e) {}
-    Object.keys(mem).forEach(function (k) {
-      if (k.indexOf(BACKUP_PREFIX) === 0 && k !== 'fpw2:wx' && out.indexOf(k) < 0) out.push(k);
-    });
+      if (guestSlotOfKey(k) !== cur) return;
+      if (!guestKeyKid(canon)) return;
+      if (out.indexOf(canon) < 0) out.push(canon);
+    }
+    try { for (var i = 0; i < localStorage.length; i++) add(localStorage.key(i)); } catch (e) {}
+    Object.keys(mem).forEach(add);
     return out.sort();
   }
 
@@ -10118,8 +10356,8 @@ main{flex:1 1 auto;min-height:0;display:block;padding:2px 12px 12px;position:rel
     localFpwKeys().forEach(function (k) {
       if (BACKUP_CACHE_KEYS[k]) return;
       if (!Object.prototype.hasOwnProperty.call(data, k)) {
-        try { localStorage.removeItem(k); } catch (e) {}
-        delete mem[k];
+        try { localStorage.removeItem(nsKey(k)); } catch (e) {}
+        delete mem[nsKey(k)];
       }
     });
     p.keys.forEach(function (k) {
@@ -12837,7 +13075,7 @@ main{flex:1 1 auto;min-height:0;display:block;padding:2px 12px 12px;position:rel
         box: box ? { w: Math.round(box.getBoundingClientRect().width), h: Math.round(box.getBoundingClientRect().height) } : null,
         saved: (function () {
           try {
-            var raw = localStorage.getItem('fpw2:kid:' + id);
+            var raw = localStorage.getItem(nsKey('fpw2:kid:' + id));
             var rec = raw ? JSON.parse(raw) : null;
             return rec && rec.village ? rec.village.placed.length : 0;
           } catch (e) { return -1; }
@@ -16339,7 +16577,7 @@ main{flex:1 1 auto;min-height:0;display:block;padding:2px 12px 12px;position:rel
   }
 
   /* ---------- 임시 저장 ---------- */
-  function mbDraftKey() { return 'fpw2:mail:draft:' + KID; }
+  function mbDraftKey() { return nsKey('fpw2:mail:draft:' + KID); }
   function mbDraftSave(quiet) {
     try {
       var C = MB.compose;
@@ -16811,9 +17049,11 @@ main{flex:1 1 auto;min-height:0;display:block;padding:2px 12px 12px;position:rel
 
 
   /* ============================================================
-     🧒 게스트: 설정(⚙️) 안에서 이름 · 남자/여자 고르기
+     🧒 게스트: 아이 프로필 1~4명 — 위쪽 단추로 바로 바꾼다
      · 이름을 바꾸면 위쪽 이름 · 집 이름 · 안내 문구가 함께 바뀐다
      · 성별을 고르면 무대 · 집 안 캐릭터와 퀘스트 그림이 바로 바뀐다
+     · 다른 아이로 바꾸면 그 아이의 저장 열쇠(fpw2:p2:…)로 다시 연다
+       → 포켓몬 · 코인 · 별 · 도장 · 알 · 패션 · 방이 아이마다 따로
      ============================================================ */
   var GUEST_MARK = '⟦NAME⟧';       /* body.html 의 {{NAME}} 자리를 표시해 둔 글자 */
   var guestSlots = null;           /* 이름이 들어가던 자리들 (처음 한 번만 모은다) */
@@ -16850,15 +17090,21 @@ main{flex:1 1 auto;min-height:0;display:block;padding:2px 12px 12px;position:rel
     document.title = nm + ' 포켓몬 월드';
   }
 
+  /* 지금 아이의 이름 · 성별을 저장한다 (guestSlots 표시 + 예전 열쇠도 같이) */
   function guestSaveProfile() {
-    try { store.set(GUEST_PROFILE_KEY, { name: guestName(), gender: guestGender() }); } catch (e) {}
+    var me = guestMe();
+    me.name = guestName();
+    me.gender = guestGender();
+    try { guestSlotsWrite(GUEST_SLOTS); } catch (e) {}
   }
+
+  function guestIcon(g) { return (g === 'boy') ? '👦' : '👧'; }
 
   /* 설정 화면의 이름칸 · 성별 버튼을 지금 값에 맞춘다 */
   function paintGuestProfile() {
     var inp = $('#guestNameInput');
     if (inp && document.activeElement !== inp) inp.value = guestName();
-    $$('[data-gender]').forEach(function (b) {
+    $$('#guestProfileSec [data-gender]').forEach(function (b) {
       var on = b.getAttribute('data-gender') === guestGender();
       b.classList.toggle('on', on);
       b.setAttribute('aria-pressed', on ? 'true' : 'false');
@@ -16889,15 +17135,12 @@ main{flex:1 1 auto;min-height:0;display:block;padding:2px 12px 12px;position:rel
     if (typeof paintStudy === 'function') paintStudy();
     var hl = document.getElementById('houseLayer');
     if (hl && hl.classList.contains('open') && typeof renderHouse === 'function') renderHouse();
+    paintKidSwitch();
+    paintGuestKidList();
   }
 
   function setGuestName(raw) {
-    var nm = String(raw == null ? '' : raw)
-      .replace(/[\u0000-\u001f<>"'`&]/g, '')
-      .replace(/\s+/g, ' ')
-      .trim()
-      .slice(0, 10);
-    if (!nm) nm = GUEST_DEFAULT_NAME;
+    var nm = cleanGuestName(raw) || GUEST_DEFAULT_NAME;
     GUEST.name = nm;
     guestSaveProfile();
     paintGuestProfile();
@@ -16915,6 +17158,163 @@ main{flex:1 1 auto;min-height:0;display:block;padding:2px 12px 12px;position:rel
     toast(g === 'girl' ? '👧 여자아이로 바뀌었어요!' : '👦 남자아이로 바뀌었어요!');
   }
 
+  /* ---------- 🧒 위쪽 아이 바꾸기 단추 ---------- */
+  function guestMenuHtml() {
+    var out = GUEST_SLOTS.list.map(function (it, i) {
+      var n = i + 1, on = n === GUEST_SLOTS.cur;
+      return '<button type="button" class="kidsw-item' + (on ? ' on' : '') + '" role="option"' +
+        ' data-kidslot="' + n + '" aria-selected="' + (on ? 'true' : 'false') + '">' +
+        '<span class="kidsw-ico" aria-hidden="true">' + guestIcon(it.gender) + '</span>' +
+        '<span class="kidsw-item-nm">' + esc(it.name) + '</span>' +
+        (on ? '<span class="kidsw-check" aria-hidden="true">✓</span>' : '') +
+        '</button>';
+    }).join('');
+    if (GUEST_SLOTS.list.length < GUEST_MAX) {
+      out += '<button type="button" class="kidsw-add" data-kidadd="1">＋ 아이 추가</button>';
+    }
+    return out;
+  }
+
+  function paintKidSwitch() {
+    var ico = $('#kidSwitchIco'), nm = $('#kidSwitchName'), btn = $('#kidSwitchBtn'), menu = $('#kidSwitchMenu');
+    if (ico) ico.textContent = guestIcon(guestGender());
+    if (nm) nm.textContent = guestName();
+    if (btn) {
+      btn.setAttribute('aria-label', guestName() + ' — 아이 바꾸기');
+      btn.setAttribute('title', guestName() + ' — 아이 바꾸기');
+    }
+    if (menu) menu.innerHTML = guestMenuHtml();
+  }
+
+  function kidMenuOpen(on) {
+    var btn = $('#kidSwitchBtn'), menu = $('#kidSwitchMenu');
+    if (!btn || !menu) return;
+    if (on) paintKidSwitch();
+    menu.hidden = !on;
+    btn.setAttribute('aria-expanded', on ? 'true' : 'false');
+    if (on) placeKidMenu();
+  }
+  /* 좁은 화면에서도 목록이 화면 밖으로 나가지 않게 */
+  function placeKidMenu() {
+    var menu = $('#kidSwitchMenu');
+    if (!menu) return;
+    menu.style.left = '';
+    menu.style.right = '0';
+    var r = menu.getBoundingClientRect();
+    if (r.left < 8) {
+      menu.style.left = Math.round(8 - r.left) + 'px';
+      menu.style.right = 'auto';
+    }
+  }
+  function kidMenuIsOpen() {
+    var m = $('#kidSwitchMenu');
+    return !!m && !m.hidden;
+  }
+
+  /* 화면을 바꾸는 동안 보여 주는 가리개 */
+  function guestCurtain(msg) {
+    var c = document.getElementById('kidCurtain');
+    if (!c) return;
+    var t = document.getElementById('kidCurtainText');
+    if (t) t.textContent = msg;
+    c.hidden = false;
+  }
+
+  /* ---------- 아이 바꾸기 · 추가 · 삭제 ---------- */
+  function guestSwitchTo(slot) {
+    slot = parseInt(slot, 10) || 0;
+    if (slot < 1 || slot > GUEST_SLOTS.list.length) return;
+    kidMenuOpen(false);
+    if (slot === GUEST_SLOTS.cur) return;
+    /* 지금 아이의 기록을 먼저 저장하고 열쇠를 바꾼다 */
+    try { saveKid(KID); } catch (e) {}
+    GUEST_SLOTS.cur = slot;
+    try { guestSlotsWrite(GUEST_SLOTS); } catch (e) {}
+    var who = GUEST_SLOTS.list[slot - 1];
+    guestCurtain(guestIcon(who.gender) + ' ' + who.name + ' 화면으로 바꾸는 중…');
+    location.reload();
+  }
+
+  var kidAddGender = 'boy';
+  function paintKidAddGender() {
+    $$('[data-addgender]').forEach(function (b) {
+      var on = b.getAttribute('data-addgender') === kidAddGender;
+      b.classList.toggle('on', on);
+      b.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+  }
+  function openKidAdd() {
+    kidMenuOpen(false);
+    if (GUEST_SLOTS.list.length >= GUEST_MAX) { toast('아이는 ' + GUEST_MAX + '명까지예요'); return; }
+    kidAddGender = 'boy';
+    var inp = $('#kidAddName');
+    if (inp) inp.value = '';
+    paintKidAddGender();
+    openModal('kidAddLayer');
+    setTimeout(function () { if (inp) inp.focus(); }, 90);
+  }
+  function guestAddKid() {
+    if (GUEST_SLOTS.list.length >= GUEST_MAX) { toast('아이는 ' + GUEST_MAX + '명까지예요'); return; }
+    var inp = $('#kidAddName');
+    var nm = cleanGuestName(inp ? inp.value : '');
+    if (!nm) {
+      toast('이름을 적어 주세요');
+      if (inp) inp.focus();
+      return;
+    }
+    /* 지금 아이 기록을 먼저 저장한 뒤 새 아이를 넣는다 */
+    try { saveKid(KID); } catch (e) {}
+    GUEST_SLOTS.list.push({ name: nm, gender: kidAddGender });
+    GUEST_SLOTS.cur = GUEST_SLOTS.list.length;
+    try { guestSlotsWrite(GUEST_SLOTS); } catch (e) {}
+    closeAll();
+    guestCurtain(guestIcon(kidAddGender) + ' ' + nm + ' 화면을 준비하는 중…');
+    location.reload();
+  }
+  function guestDeleteKid(slot) {
+    slot = parseInt(slot, 10) || 0;
+    if (GUEST_SLOTS.list.length <= 1) { toast('아이는 한 명은 있어야 해요'); return; }
+    if (slot < 1 || slot > GUEST_SLOTS.list.length) return;
+    var who = GUEST_SLOTS.list[slot - 1];
+    var yes = window.confirm(guestIcon(who.gender) + ' ' + who.name +
+      ' 기록을 지울까요?\n포켓몬 · 코인 · 도장도 함께 지워지고 되돌릴 수 없어요.');
+    if (!yes) return;
+    var curBefore = GUEST_SLOTS.cur;
+    var list = GUEST_SLOTS.list.slice();
+    list.splice(slot - 1, 1);
+    var map = {}, n = 1;
+    for (var i = 1; i <= GUEST_SLOTS.list.length; i++) { if (i !== slot) map[i] = n++; }
+    /* 지금 아이가 아니면 지금 기록은 먼저 저장해 둔다 */
+    if (slot !== curBefore) { try { saveKid(KID); } catch (e) {} }
+    try { guestReindexKid(map); } catch (e) {}
+    GUEST_SLOTS.list = list;
+    GUEST_SLOTS.cur = (curBefore === slot) ? Math.min(slot, list.length) : (map[curBefore] || 1);
+    try { guestSlotsWrite(GUEST_SLOTS); } catch (e) {}
+    closeAll();
+    guestCurtain('아이를 정리하는 중…');
+    location.reload();
+  }
+
+  /* 설정 화면 안의 아이 목록 */
+  function paintGuestKidList() {
+    var box = $('#guestKidList');
+    if (!box) return;
+    var cnt = $('#guestKidCount');
+    if (cnt) cnt.textContent = '(' + GUEST_SLOTS.list.length + '/' + GUEST_MAX + ')';
+    box.innerHTML = GUEST_SLOTS.list.map(function (it, i) {
+      var n = i + 1, on = n === GUEST_SLOTS.cur;
+      return '<div class="gk-row' + (on ? ' on' : '') + '" data-gkslot="' + n + '">' +
+        '<span class="gk-ico" aria-hidden="true">' + guestIcon(it.gender) + '</span>' +
+        '<span class="gk-nm">' + esc(it.name) + (on ? ' <b class="gk-now">지금</b>' : '') + '</span>' +
+        (on ? '' : '<button type="button" class="gk-btn" data-gkswitch="' + n + '">바꾸기</button>') +
+        (GUEST_SLOTS.list.length > 1 ? '<button type="button" class="gk-btn del" data-gkdel="' + n + '">삭제</button>' : '') +
+        '</div>';
+    }).join('') + (GUEST_SLOTS.list.length < GUEST_MAX
+      ? '<button type="button" class="gk-add" data-kidadd="1">＋ 아이 추가 (' +
+        GUEST_SLOTS.list.length + '/' + GUEST_MAX + ')</button>'
+      : '');
+  }
+
   function wireGuest() {
     var sec = $('#guestProfileSec');
     if (!sec) return;
@@ -16926,10 +17326,63 @@ main{flex:1 1 auto;min-height:0;display:block;padding:2px 12px 12px;position:rel
         if (e.key === 'Enter') { e.preventDefault(); setGuestName(inp.value); }
       });
     }
-    $$('[data-gender]', sec).forEach(function (b) {
+    $$('#guestProfileSec [data-gender]').forEach(function (b) {
       b.addEventListener('click', function () { setGuestGender(b.getAttribute('data-gender')); });
     });
     paintGuestProfile();
+
+    /* 위쪽 아이 바꾸기 */
+    var btn = $('#kidSwitchBtn');
+    if (btn) btn.addEventListener('click', function (e) {
+      e.stopPropagation();
+      kidMenuOpen(!kidMenuIsOpen());
+    });
+    var menu = $('#kidSwitchMenu');
+    if (menu) menu.addEventListener('click', function (e) {
+      var b = e.target.closest ? e.target.closest('button') : null;
+      if (!b) return;
+      if (b.hasAttribute('data-kidadd')) { openKidAdd(); return; }
+      var s = b.getAttribute('data-kidslot');
+      if (s) guestSwitchTo(s);
+    });
+    document.addEventListener('click', function (e) {
+      if (!kidMenuIsOpen()) return;
+      if (e.target.closest && e.target.closest('#kidSwitch')) return;
+      kidMenuOpen(false);
+    });
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && kidMenuIsOpen()) kidMenuOpen(false);
+    });
+
+    /* ＋ 아이 추가 팝업 */
+    var addGo = $('#kidAddGo');
+    if (addGo) addGo.addEventListener('click', guestAddKid);
+    var addInp = $('#kidAddName');
+    if (addInp) {
+      addInp.addEventListener('keydown', function (e) {
+        if (e.key === 'Enter') { e.preventDefault(); guestAddKid(); }
+      });
+    }
+    $$('[data-addgender]').forEach(function (b) {
+      b.addEventListener('click', function () {
+        kidAddGender = b.getAttribute('data-addgender') === 'girl' ? 'girl' : 'boy';
+        paintKidAddGender();
+      });
+    });
+
+    /* 설정 안 아이 목록 */
+    var list = $('#guestKidList');
+    if (list) list.addEventListener('click', function (e) {
+      var b = e.target.closest ? e.target.closest('button') : null;
+      if (!b) return;
+      if (b.hasAttribute('data-kidadd')) { openKidAdd(); return; }
+      var sw = b.getAttribute('data-gkswitch'), del = b.getAttribute('data-gkdel');
+      if (sw) guestSwitchTo(sw);
+      if (del) guestDeleteKid(del);
+    });
+
+    paintKidSwitch();
+    paintGuestKidList();
   }
 
   function guestInit() {
@@ -16947,6 +17400,16 @@ main{flex:1 1 auto;min-height:0;display:block;padding:2px 12px 12px;position:rel
     value: function () {
       return {
         name: guestName(), gender: guestGender(), defaultName: GUEST_DEFAULT_NAME,
+        slot: GUEST_SLOTS.cur, max: GUEST_MAX,
+        slots: GUEST_SLOTS.list.map(function (it) { return { name: it.name, gender: it.gender }; }),
+        menuOpen: kidMenuIsOpen(),
+        menuItems: $$('#kidSwitchMenu [data-kidslot]').map(function (b) {
+          var el = $('.kidsw-item-nm', b);
+          return { slot: parseInt(b.getAttribute('data-kidslot'), 10), name: el ? el.textContent : '',
+                   on: b.classList.contains('on') };
+        }),
+        addShown: !!$('#kidSwitchMenu [data-kidadd]'),
+        btnLabel: (function () { var el = $('#kidSwitchBtn'); return el ? String(el.textContent || '').replace(/\s+/g, ' ').trim() : ''; })(),
         header: (function () { var el = $('.brand h1'); return el ? el.textContent : ''; })(),
         house: (function () { var el = $('#houseWho'); return el ? el.textContent : ''; })(),
         title: document.title,
@@ -16957,6 +17420,13 @@ main{flex:1 1 auto;min-height:0;display:block;padding:2px 12px 12px;position:rel
           var o = {};
           $$('#qcards img').forEach(function (im, i) { o[i] = { w: im.naturalWidth, src: String(im.getAttribute('src') || '') }; });
           return o;
+        })(),
+        coins: state[KID] ? state[KID].coins : null,
+        caught: state[KID] ? state[KID].caught.length : null,
+        storageKeys: (function () {
+          var out = [];
+          try { for (var i = 0; i < localStorage.length; i++) out.push(localStorage.key(i)); } catch (e) {}
+          return out.filter(function (k) { return k.indexOf('fpw2:') === 0; }).sort();
         })(),
         saved: (function () { try { return JSON.parse(localStorage.getItem(GUEST_PROFILE_KEY) || 'null'); } catch (e) { return null; } })()
       };
