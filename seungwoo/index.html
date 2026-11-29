@@ -2141,6 +2141,15 @@ main{flex:1 1 auto;min-height:0;display:block;padding:2px 12px 12px;position:rel
   border-radius:14px;padding:10px 22px;box-shadow:0 4px 0 #2b78c4;font-size:14px;
 }
 
+/* ---------- 📚 동화 탭 막대 (게임 막대와 같은 모양 · 높이만 조금 낮게) ---------- */
+.story-bar{padding:4px 10px}
+/* 탭이 6개(포켓몬·대시보드·공부·게임·자동차·동화) — 1024~1280 태블릿에서 한 줄에 들어오게 줄인다 */
+@media (max-width:1180px){
+  .tabs{overflow-x:auto;scrollbar-width:none;-ms-overflow-style:none}
+  .tabs::-webkit-scrollbar{display:none}
+  .tab{flex:0 0 auto;padding:0 11px;font-size:14px;gap:6px}
+}
+
 /* ---------- 좁은 화면 ---------- */
 @media (max-width:980px){
   .hero{flex-direction:column;min-height:0}
@@ -2317,6 +2326,11 @@ main{flex:1 1 auto;min-height:0;display:block;padding:2px 12px 12px;position:rel
   .tab{flex:0 0 auto}
   .modal-layer{padding:8px}
   .modal{max-height:92vh;overflow-y:auto}
+}
+/* 📚 폰처럼 좁은 화면: 탭 6개가 옆으로 잘리지 않게 두 줄로 바꿔 모두 보이게 한다 */
+@media (max-width:560px){
+  .tabs{flex-wrap:wrap;overflow-x:visible;row-gap:6px}
+  .tab{height:36px;font-size:13px;padding:0 10px}
 }
 
 /* ==========================================================================
@@ -4402,6 +4416,7 @@ main{flex:1 1 auto;min-height:0;display:block;padding:2px 12px 12px;position:rel
     <button class="tab" data-tab="study" aria-pressed="false"><span class="ico">📖</span>공부</button>
     <button class="tab" data-tab="game" aria-pressed="false"><span class="ico">🎮</span>게임</button>
 <button class="tab" data-tab="car" aria-pressed="false"><span class="ico">🚗</span>자동차</button>
+    <button class="tab" data-tab="story" aria-pressed="false"><span class="ico">📚</span>동화</button>
   </nav>
   <div class="topbar-right">
     <span class="batt" id="batteryBadge" hidden title="배터리"><span class="batt-ico" id="battIco" aria-hidden="true">🔋</span><span class="batt-lv" id="battLv">--%</span></span>
@@ -4605,6 +4620,19 @@ main{flex:1 1 auto;min-height:0;display:block;padding:2px 12px 12px;position:rel
   <!-- ==================== 🚗 자동차 ==================== -->
   <section class="panel" id="panel-car" aria-label="자동차">
     <div class="game"><div class="game-frame" id="carFrame"></div></div>
+  </section>
+  <!-- ==================== 📚 동화 ==================== -->
+  <section class="panel" id="panel-story" aria-label="동화">
+    <div class="game">
+      <div class="game-bar story-bar">
+        <span class="gb-title">📚 다국어 동화</span>
+        <span class="gb-tag">국립어린이청소년도서관</span>
+        <span class="gb-fill"></span>
+        <button class="game-btn" id="storyHomeBtn">🏠 동화 처음</button>
+        <button class="game-btn" id="storyReloadBtn">↻ 새로고침</button>
+      </div>
+      <div class="game-frame" id="storyFrame"></div>
+    </div>
   </section>
 </main>
 
@@ -6858,9 +6886,13 @@ main{flex:1 1 auto;min-height:0;display:block;padding:2px 12px 12px;position:rel
   var curTab = 'dash';
   var gameLoaded = false;
   var GAME_URL = 'https://edugame.restyart.com/';
+  var storyLoaded = false;
+  /* 📚 국립어린이청소년도서관 다국어 동화 콘텐츠 (안내 페이지가 아니라 실제 동화 사이트로 바로)
+     · /MANY/main/index.do 를 직접 열면 서버가 500 을 주고 302 를 거쳐야 정상이다 → /MANY/ 로 진입 */
+  var STORY_URL = 'https://nlcy.go.kr/MANY/';
 
   function showTab(name) {
-    if (['dash', 'poke', 'study', 'game', 'car'].indexOf(name) < 0) name = 'dash';
+    if (['dash', 'poke', 'study', 'game', 'car', 'story'].indexOf(name) < 0) name = 'dash';
     curTab = name;
     $$('#tabBar .tab').forEach(function (b) {
       var on = b.getAttribute('data-tab') === name;
@@ -6872,6 +6904,7 @@ main{flex:1 1 auto;min-height:0;display:block;padding:2px 12px 12px;position:rel
     });
     if (name === 'game') loadGame();
     if (name === 'car') loadCar();
+    if (name === 'story') loadStory();
     if (name === 'study') { paintStudy(); studyOpenPending(); }
     if (name === 'poke' || name === 'dash') paintKid(KID);
     /* 마을에 들어오면 우편함부터 확인한다 (새 편지 배지) */
@@ -7245,6 +7278,41 @@ main{flex:1 1 auto;min-height:0;display:block;padding:2px 12px 12px;position:rel
     d.claimed = d.claimed.slice(-300);
     try { localStorage.setItem(carKey(), JSON.stringify(d)); } catch (e) { return false; }
     return true;
+  }
+
+  /* ---------- 📚 동화 탭 (다국어 동화 콘텐츠를 iframe 으로) ---------- */
+  function loadStory() {
+    var frame = $('#storyFrame'); if (!frame) return;
+    if (storyLoaded) return;
+    var loading = document.createElement('div');
+    loading.className = 'game-loading';
+    loading.id = 'storyLoading';
+    loading.innerHTML = '<div class="gl-spin">📚</div><div>동화를 불러오는 중이에요…</div>' +
+      '<div class="gl-sub">인터넷이 느리면 조금 걸릴 수 있어요</div>';
+    frame.appendChild(loading);
+    var f = document.createElement('iframe');
+    f.src = STORY_URL;
+    f.title = '다국어 동화 (국립어린이청소년도서관)';
+    f.setAttribute('allow', 'fullscreen');
+    f.setAttribute('referrerpolicy', 'no-referrer-when-downgrade');
+    f.addEventListener('load', function () {
+      var l = document.getElementById('storyLoading');
+      if (l) l.remove();
+    });
+    frame.appendChild(f);
+    storyLoaded = true;
+  }
+  function storyHome() {
+    var f = $('#storyFrame iframe');
+    if (!f) { loadStory(); return; }
+    f.src = STORY_URL;
+    toast('📚 동화 처음 화면으로 갔어요');
+  }
+  function storyReload() {
+    var f = $('#storyFrame iframe');
+    if (!f) { loadStory(); return; }
+    try { f.src = STORY_URL; } catch (e) {}
+    toast('📚 동화를 새로 불러왔어요');
   }
 
   /* ---------- 🎮 게임 탭 ---------- */
@@ -17035,6 +17103,12 @@ main{flex:1 1 auto;min-height:0;display:block;padding:2px 12px 12px;position:rel
     if (gr) gr.addEventListener('click', gameReload);
     var gh = $('#gameHomeBtn');
     if (gh) gh.addEventListener('click', gameHome);
+
+    /* 📚 동화 */
+    var sh = $('#storyHomeBtn');
+    if (sh) sh.addEventListener('click', storyHome);
+    var sr = $('#storyReloadBtn');
+    if (sr) sr.addEventListener('click', storyReload);
 
     /* 교환 */
     var tt = $('#tradeTabs');
