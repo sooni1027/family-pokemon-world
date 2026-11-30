@@ -46,21 +46,25 @@ h4{margin:6px 0;font-size:12px;color:#aab4c0;font-weight:500}
 .hue::-webkit-slider-thumb{-webkit-appearance:none;width:34px;height:34px;border-radius:50%;background:#fff;border:4px solid #222}
 .hx{padding:8px;border-radius:8px;text-align:center;font-weight:700;color:#fff;text-shadow:0 0 4px #000}
 /* ---------- 달려보기 조작 UI ---------- */
-#driveUI{position:absolute;inset:0;pointer-events:none;display:none;z-index:4}
+#driveUI{--btn:clamp(62px,14vmin,100px);position:absolute;inset:0;pointer-events:none;display:none;z-index:4}
 #app.driving #driveUI{display:block}
-#wheelWrap{position:absolute;left:max(8px,1.6vw);bottom:max(8px,2vh);width:clamp(92px,25vmin,178px);aspect-ratio:1;pointer-events:auto;touch-action:none;
-  filter:drop-shadow(0 8px 14px #0007);transition:transform .12s}
-#wheelWrap:active{transform:scale(.97)}
-#wheelWrap svg{width:100%;height:100%;display:block}
+#steerPad{position:absolute;left:max(8px,1.6vw);bottom:max(8px,2vh);display:flex;align-items:flex-end;gap:clamp(8px,1.8vmin,16px);pointer-events:auto}
+.steerBtn{width:var(--btn);aspect-ratio:1;border-radius:50%;border:4px solid #ffffff55;background:#2b333cf0;color:#fff;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0;font-family:inherit;font-size:clamp(9px,1.7vmin,13px);
+  font-weight:800;touch-action:none;user-select:none;box-shadow:0 6px 12px #0006;transition:transform .09s,filter .09s}
+.steerBtn b{font-size:clamp(20px,4.4vmin,34px);line-height:1.1}
+.steerBtn.l{background:linear-gradient(180deg,#3f86d8,#26548c);border-color:#cfe2ff}
+.steerBtn.r{background:linear-gradient(180deg,#3f86d8,#26548c);border-color:#cfe2ff}
+.steerBtn.on{transform:scale(.9);filter:brightness(1.35)}
 #pedals{position:absolute;right:max(8px,1.6vw);bottom:max(8px,2vh);display:flex;align-items:flex-end;gap:clamp(6px,1.4vmin,16px);pointer-events:auto}
-.pedal{width:clamp(58px,14vmin,100px);aspect-ratio:1;border-radius:50%;border:4px solid #ffffff55;background:#2b333cf0;color:#fff;
+.pedal{width:var(--btn);aspect-ratio:1;border-radius:50%;border:4px solid #ffffff55;background:#2b333cf0;color:#fff;
   display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0;font-family:inherit;font-size:clamp(9px,1.7vmin,13px);
   font-weight:800;touch-action:none;user-select:none;box-shadow:0 6px 12px #0006}
 .pedal b{font-size:clamp(17px,3.6vmin,28px);line-height:1.1}
 .pedal.gas{background:linear-gradient(180deg,#4caf50,#2e7031);border-color:#c8e6c9}
 .pedal.brk{background:linear-gradient(180deg,#e53935,#a12a2a);border-color:#ffcdd2}
 .pedal.on{transform:scale(.93);filter:brightness(1.3)}
-#spd{position:absolute;right:max(8px,1.6vw);bottom:calc(max(8px,2vh) + clamp(58px,14vmin,100px) + 10px);background:#12181fc9;border:2px solid #ffd400;
+#spd{position:absolute;right:max(8px,1.6vw);bottom:calc(max(8px,2vh) + var(--btn) + 10px);background:#12181fc9;border:2px solid #ffd400;
   border-radius:12px;padding:4px 12px 6px;text-align:center;pointer-events:none;min-width:86px}
 #spd b{font-size:clamp(18px,3.4vmin,26px);color:#ffd400;line-height:1}
 #spd span{font-size:10px;opacity:.7;display:block;letter-spacing:1px}
@@ -94,20 +98,10 @@ h4{margin:6px 0;font-size:12px;color:#aab4c0;font-weight:500}
   <div id="hud"><b>🔧 자동차 정비소</b><div><span class="fab" id="bolt" style="pointer-events:none">🔩 0</span><button class="fab gonly" id="rot">🔄</button><button class="fab gonly" id="go">🏁 달려보기</button><button class="fab donly" id="back">🔧 정비소로</button></div></div>
   <div id="hint">손가락으로 돌려보고, 두 손가락으로 크게 · 작게! 🏁 달려보기를 누르면 문 밖 도로로 나가요</div>
   <div id="driveUI">
-   <div id="wheelWrap"><svg viewBox="-100 -100 200 200" aria-label="핸들">
-     <circle r="95" fill="#161c22" stroke="#0a0d10" stroke-width="6"/>
-     <circle r="84" fill="none" stroke="#2f3942" stroke-width="14"/>
-     <g id="wheelRot">
-       <circle r="74" fill="none" stroke="#39434d" stroke-width="20"/>
-       <rect x="-11" y="-74" width="22" height="52" rx="9" fill="#5c6772"/>
-       <rect x="-74" y="-11" width="52" height="22" rx="9" fill="#5c6772"/>
-       <rect x="22" y="-11" width="52" height="22" rx="9" fill="#5c6772"/>
-       <rect x="-26" y="-15" width="52" height="30" rx="14" fill="#ffd400" stroke="#1b1b1b" stroke-width="3"/>
-     </g>
-     <circle r="17" fill="#ffd400" stroke="#1b1b1b" stroke-width="4"/>
-     <circle cx="-62" cy="-58" r="9" fill="#8894a0" opacity=".5"/>
-     <circle cx="62" cy="-58" r="9" fill="#8894a0" opacity=".5"/>
-   </svg></div>
+   <div id="steerPad">
+     <button class="steerBtn l" id="steerL" aria-label="좌회전"><b>◀</b><span>좌회전</span></button>
+     <button class="steerBtn r" id="steerR" aria-label="우회전"><b>▶</b><span>우회전</span></button>
+   </div>
    <div id="spd"><b id="spdv">0</b><span>KM/H</span><i id="spdb"></i></div>
    <div id="pedals">
      <button class="pedal brk" id="pbrk"><b>🛑</b><span>멈춤</span></button>
@@ -960,20 +954,33 @@ new ResizeObserver(rs).observe($('#stage'));
 
 /* --- 달려보기 UI --- */
 function setSteer(v){stick=clampN(v,-1,1)}
-const wheelEl=$('#wheelWrap'),wheelRot=$('#wheelRot');
-let dragS=null;
-wheelEl.addEventListener('pointerdown',e=>{e.preventDefault();e.stopPropagation();wheelEl.setPointerCapture(e.pointerId);dragS={x:e.clientX,s:stick}});
-wheelEl.addEventListener('pointermove',e=>{if(!dragS)return;e.preventDefault();setSteer(dragS.s+(e.clientX-dragS.x)/68)});
-['pointerup','pointercancel','pointerleave'].forEach(t=>wheelEl.addEventListener(t,()=>{dragS=null;setSteer(0)}));
+// 좌/우 버튼식 조향: 버튼마다 누르고 있는 포인터를 따로 세어 멀티터치를 지원한다
+const steerHeld={l:new Set(),r:new Set()};
+function updateStick(){setSteer((steerHeld.r.size?1:0)-(steerHeld.l.size?1:0))}
+function resetSteer(){
+ steerHeld.l.clear();steerHeld.r.clear();setSteer(0);
+ document.querySelectorAll('.steerBtn').forEach(b=>b.classList.remove('on'))}
+function holdSteer(el,dir){
+ const held=steerHeld[dir];
+ el.addEventListener('pointerdown',e=>{e.preventDefault();e.stopPropagation();
+  try{el.setPointerCapture(e.pointerId)}catch(_){}
+  held.add(e.pointerId);el.classList.add('on');updateStick()});
+ const release=e=>{if(!held.delete(e.pointerId))return;if(!held.size)el.classList.remove('on');updateStick()};
+ ['pointerup','pointercancel','lostpointercapture'].forEach(t=>el.addEventListener(t,release))}
+holdSteer($('#steerL'),'l');holdSteer($('#steerR'),'r');
 function holdPedal(el,setter){
- el.addEventListener('pointerdown',e=>{e.preventDefault();e.stopPropagation();el.setPointerCapture(e.pointerId);setter(1);el.classList.add('on')});
- ['pointerup','pointercancel','pointerleave'].forEach(t=>el.addEventListener(t,()=>{setter(0);el.classList.remove('on')}))}
+ const ids=new Set();
+ el.addEventListener('pointerdown',e=>{e.preventDefault();e.stopPropagation();
+  try{el.setPointerCapture(e.pointerId)}catch(_){}
+  ids.add(e.pointerId);setter(1);el.classList.add('on')});
+ const release=e=>{if(!ids.delete(e.pointerId))return;if(!ids.size){setter(0);el.classList.remove('on')}};
+ ['pointerup','pointercancel','lostpointercapture'].forEach(t=>el.addEventListener(t,release))}
 holdPedal($('#pgas'),v=>padGas=v);holdPedal($('#pbrk'),v=>padBrk=v);
 addEventListener('keydown',e=>{const k=e.key.toLowerCase();
  if(e.target.tagName==='INPUT')return;
  K[k]=1;if(['arrowup','arrowdown','arrowleft','arrowright',' '].includes(k))e.preventDefault()});
 addEventListener('keyup',e=>{K[e.key.toLowerCase()]=0});
-addEventListener('blur',()=>{for(const k in K)K[k]=0;padGas=padBrk=0;dragS=null;stick=0});
+addEventListener('blur',()=>{for(const k in K)K[k]=0;padGas=padBrk=0;resetSteer();document.querySelectorAll('.pedal').forEach(p=>p.classList.remove('on'))});
 
 function toast(msg,ms){
  const t=$('#toast');t.textContent=msg;t.classList.add('on');clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove('on'),ms||1600)}
@@ -981,7 +988,7 @@ function setMode(m){
  MODE=m;const app=$('#app');
  if(m==='garage'){
   app.classList.remove('driving');updateProj();
-  speed=0;steer=0;steerT=0;stick=0;padGas=0;padBrk=0;driftY=driftP=0;
+  speed=0;steer=0;steerT=0;padGas=0;padBrk=0;driftY=driftP=0;resetSteer();
   car.position.set(0,0,0);car.rotation.set(0,0,0);
   th=-1.30;ph=.17;dist=8.4;camGo=null;
   $('#hint').textContent='손가락으로 돌려보고, 두 손가락으로 크게 · 작게! 🏁 달려보기를 누르면 문 밖 도로로 나가요';
@@ -990,7 +997,7 @@ function setMode(m){
  }else{
   app.classList.add('driving');updateProj();
   camPos.copy(cam.position);camLook.copy(tg);
-  $('#hint').textContent='핸들을 좌우로! 오른쪽 페달로 출발, 왼쪽 페달로 멈춰요 · 키보드 WASD';
+  $('#hint').textContent='좌우 버튼으로 방향, 오른쪽 페달로 출발·멈춤 · 키보드 WASD';
   setTimeout(rs,60);setTimeout(rs,380);
  }}
 $('#go').onclick=()=>{if(MODE!=='garage')return;setMode('exit');
@@ -1010,7 +1017,6 @@ function physics(dt){
  const ks=(K['a']||K['arrowleft']?-1:0)+(K['d']||K['arrowright']?1:0);
  steerT=MODE==='exit'?0:clampN(stick+ks,-1,1);
  steer+=(steerT-steer)*(1-Math.exp(-dt*9));
- wheelRot.setAttribute('transform','rotate('+(steer*145).toFixed(1)+')');
  // 회전
  const maxTurn=Math.min(1.85/(1+Math.abs(speed)*.045),Math.abs(speed)/3.0);
  if(MODE!=='exit'){car.rotation.y-=steer*maxTurn*dt*Math.sign(speed||1)}
@@ -1074,8 +1080,6 @@ let tm=0,lastT=performance.now();
   flames.forEach(f=>f.scale.x=.45+Math.random()*.2);
   wheels.forEach(w=>w.rotation.z*=.9);
   STEER.forEach(s=>s.rotation.y*=.9);
-  if(dragS===null&&stick!==0&&!ptr.size)stick*=.9;
-  wheelRot.setAttribute('transform','rotate('+(stick*145).toFixed(1)+')');
  }else{
   car.position.y=0;
   physics(dt);chase(dt);
