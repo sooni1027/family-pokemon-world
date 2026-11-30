@@ -3798,8 +3798,26 @@ main{flex:1 1 auto;min-height:0;display:block;padding:2px 12px 12px;position:rel
 /* ==========================================================================
    🎨 색칠놀이책 (📚 책장 탭)
    ========================================================================== */
-.coloring{flex:1 1 auto;min-height:0;display:grid;grid-template-columns:184px minmax(0,1fr) 292px;gap:10px}
+.coloring{flex:1 1 auto;min-height:0;display:grid;grid-template-columns:184px minmax(0,1fr) 292px;
+  grid-template-rows:auto minmax(0,1fr);gap:10px}
 .coloring[hidden]{display:none}
+
+/* ---------- 위: 5개 카테고리 탭 (⚡ 포켓몬 · 🚗 자동차 · 🦕 공룡 · 🐶 동물 · 💖 티니핑) ---------- */
+.col-cats{
+  grid-column:1/-1;display:flex;align-items:stretch;gap:6px;padding:4px;
+  border-radius:14px;background:#fff;box-shadow:0 1px 0 rgba(120,160,200,.18), 0 6px 16px -10px rgba(60,110,160,.4);
+}
+.col-cat{
+  flex:1 1 0;min-width:0;display:flex;align-items:center;justify-content:center;gap:4px;
+  padding:7px 6px;border-radius:11px;background:#f5f9fe;box-shadow:inset 0 0 0 1.5px #e2eef9;
+  font-size:12.5px;font-weight:900;color:#5d7791;letter-spacing:-.3px;white-space:nowrap;
+  transition:background .12s, box-shadow .12s, color .12s;
+}
+.col-cat .e{font-size:15px;line-height:1}
+.col-cat .t{overflow:hidden;text-overflow:ellipsis}
+.col-cat:hover{background:#eef6ff}
+.col-cat.on{background:#eaf4ff;color:#1d6ec4;box-shadow:inset 0 0 0 2.5px #4a9bea, 0 3px 8px -4px rgba(60,130,200,.6)}
+.col-cat.on .e{transform:scale(1.08)}
 
 /* ---------- 왼쪽: 도안 고르기 ---------- */
 .col-side{
@@ -3856,6 +3874,7 @@ main{flex:1 1 auto;min-height:0;display:block;padding:2px 12px 12px;position:rel
 }
 .col-ref img{width:100%;aspect-ratio:1/1;object-fit:contain;border-radius:6px;background:#fbfdff;
   pointer-events:none;user-select:none;-webkit-user-drag:none}
+.col-ref[hidden]{display:none}   /* 원래 색 그림이 없는 카테고리(자동차·공룡·동물·티니핑)에서는 감춘다 */
 .col-ref .cap{font-size:9.5px;font-weight:900;color:#4b7ea8;padding:2px 0 1px;letter-spacing:-.3px;white-space:nowrap}
 .col-ref:active{transform:rotate(0deg) scale(.97)}
 .col-ref.big{width:176px;transform:rotate(0deg);z-index:24;
@@ -4048,14 +4067,21 @@ main{flex:1 1 auto;min-height:0;display:block;padding:2px 12px 12px;position:rel
 
 @media (max-width:1100px){
   .coloring{grid-template-columns:158px minmax(0,1fr) 258px;gap:8px}
+  .col-cat{font-size:11.5px;padding:6px 4px;gap:3px}
+  .col-cat .e{font-size:14px}
   .col-tool{min-height:50px;font-size:10.5px}
   .col-tool .e{font-size:19px}
   .col-color{max-width:38px}
 }
 @media (max-width:820px){
   /* 좁은 화면: 종이를 화면 폭에 맞춘 정사각형으로 두고, 아래로 이어서 본다 */
-  .coloring{grid-template-columns:minmax(0,1fr);grid-template-rows:min-content min-content min-content;gap:8px;
+  .coloring{grid-template-columns:minmax(0,1fr);
+    grid-template-rows:min-content min-content min-content;gap:8px;
     overflow-y:auto;align-content:start;scrollbar-width:thin}
+  /* 5개 탭은 한 줄에 꽉 차게 (가로 스크롤 없이) */
+  .col-cats{order:0;gap:3px;padding:3px;margin-bottom:2px}
+  .col-cat{padding:7px 2px;font-size:10.5px;gap:2px;border-radius:10px;letter-spacing:-.4px}
+  .col-cat .e{font-size:14px}
   .col-main{order:1;grid-template-rows:auto auto}   /* 종이 아래 상태줄(확대 단추·앨범)이 종이를 가리지 않게 */
   .col-tools{order:2;max-height:none;overflow:visible}
   .col-side{order:3;max-height:none}
@@ -5118,9 +5144,10 @@ main{flex:1 1 auto;min-height:0;display:block;padding:2px 12px 12px;position:rel
         </div>
         <aside class="bs-detail" id="bsDetail" aria-live="polite" aria-label="책 정보"></aside>
       </div>
-      <!-- 🎨 색칠놀이책 — 공식 포켓몬 선화 도안 16종에 색칠한다 (색칠 레이어 + 선화 레이어 두 겹) -->
+      <!-- 🎨 색칠놀이책 — ⚡ 포켓몬 · 🚗 자동차 · 🦕 공룡 · 🐶 동물 · 💖 티니핑 5개 탭에 색칠한다 (색칠 레이어 + 선화 레이어 두 겹) -->
       <div class="coloring" id="storyColor" hidden aria-label="색칠놀이책">
-        <aside class="col-side">
+        <div class="col-cats" id="colCats" role="tablist" aria-label="도안 종류 고르기"></div>
+        <aside class="col-side" id="colSide">
           <div class="col-side-head"><span>🖍 색칠 도안</span><b id="colMonCount">50가지</b></div>
           <div class="col-mons" id="colMons" role="group" aria-label="색칠 도안 고르기"></div>
           <div class="col-side-foot">도안은 계속 늘어나요</div>
@@ -17799,7 +17826,8 @@ main{flex:1 1 auto;min-height:0;display:block;padding:2px 12px 12px;position:rel
 
   /* ============================================================
      🎨 색칠놀이책 (📚 책장 탭 안) — 은우·승우·마스터·게스트
-     · 도안: PokeAPI 공식 아트워크를 선화로 바꾼 50종 (../coloring/ 에서 불러온다)
+     · 도안: 5개 카테고리 탭 — ⚡ 포켓몬 50 · 🚗 자동차 13 · 🦕 공룡 13 · 🐶 동물 14 · 💖 티니핑 12
+       (포켓몬 = PokeAPI 공식 아트워크 선화 / 나머지 = 무료 공개 컬러링 도안을 1000×1000 선화로 다듬은 것)
      · 종이는 두 겹 — 아래 색칠 레이어(canvas) + 위 선화 레이어(<img multiply>)
        → 지우개로 지우거나 크레파스로 덧칠해도 검은 선화는 절대 지워지지 않는다
      · 🪣 채우기 = scanline flood fill
@@ -17808,7 +17836,7 @@ main{flex:1 1 auto;min-height:0;display:block;padding:2px 12px 12px;position:rel
      · 🖍 크레파스(얇게·보통·굵게) · 🧽 지우개 · 💧 스포이드(칠한 색을 콕 찍어 다시 고르기)
      · ↩️ 되돌리기 · 🗑️ 다시 하기
      · 🎨 16색 + 🕒 최근 쓴 색(최대 8) + 🌈 내 맘대로 색 고르기(큰 색상표 88색)
-     · 👀 원래 색 카드 — 무슨 색으로 칠할지 모를 때 보고 칠한다 (누르면 크게/작게)
+     · 👀 원래 색 카드 — 포켓몬만 (무슨 색으로 칠할지 모를 때 보고 칠한다)
      · 💾 내 앨범 저장(localStorage) · 🖼️ 내 색칠 앨범 · 💌 엄마 우편함 보내기
      ============================================================ */
   var COL_W = 1000;                              /* 종이 안쪽 해상도 */
@@ -17828,15 +17856,17 @@ main{flex:1 1 auto;min-height:0;display:block;padding:2px 12px 12px;position:rel
       var m = list[i];
       out.push({
         id: m.id, name: m.name,
+        cat: m.cat || 'pokemon',
         art: COL_ART + m.id + '.webp',
         mask: COL_ART + m.id + '-mask.png',
-        color: COL_ART + m.id + '-color.webp',
+        color: m.color ? COL_ART + m.id + '-color.webp' : '',   /* 새 카테고리는 원래 색이 없다 */
         thumb: COL_ART + m.id + '-thumb.webp'
       });
     }
     return out;
   }
-  var COL_MONS = colMonsFrom([{"id": "pikachu-chef", "name": "요리사 피카츄"}, {"id": "pikachu-donut", "name": "도넛 든 피카츄"}, {"id": "pikachu-magician", "name": "마술사 피카츄"}, {"id": "pikachu-wizard", "name": "마법사 모자 피카츄"}, {"id": "pikachu-biscuit", "name": "쿠키 이불 피카츄"}, {"id": "pikachu-fence", "name": "울타리 사이 피카츄"}, {"id": "pikachu-marshmallow", "name": "마시멜로 굽는 피카츄"}, {"id": "pikachu-carwash", "name": "세차하는 피카츄"}, {"id": "pikachu-canoe", "name": "카누 타는 피카츄"}, {"id": "pikachu-pokeballs", "name": "몬스터볼 가득 피카츄"}, {"id": "pikachu-sleepover", "name": "잠자리 피카츄"}, {"id": "pikachu-weather", "name": "번개 관찰 피카츄"}, {"id": "eevee-sunny-nap", "name": "햇살 속 잠든 이브이"}, {"id": "eevee-yarn", "name": "실뭉치 이브이"}, {"id": "eevee-box", "name": "상자 속 이브이"}, {"id": "eevee-butterfly", "name": "나비와 이브이"}, {"id": "eevee-running", "name": "달리는 이브이"}, {"id": "eevee-books", "name": "책 더미 이브이"}, {"id": "eevee-sleepy", "name": "졸린 이브이"}, {"id": "eevee-pond", "name": "연못에 비친 이브이"}, {"id": "bulbasaur-nap", "name": "잠자는 이상해씨"}, {"id": "bulbasaur-log", "name": "통나무 속 이상해씨"}, {"id": "bulbasaur-yarn", "name": "실뭉치 이상해씨"}, {"id": "bulbasaur-flowers", "name": "꽃밭 이상해씨"}, {"id": "bulbasaur-heart", "name": "하트 이상해씨"}, {"id": "bulbasaur-sun", "name": "햇살 쬐는 이상해씨"}, {"id": "bulbasaur-leaf", "name": "잎 뒤 이상해씨"}, {"id": "bulbasaur-rainbow", "name": "무지개 이상해씨"}, {"id": "charizard-sleep", "name": "잠든 리자몽"}, {"id": "charizard-wings", "name": "날개 편 리자몽"}, {"id": "charizard-campfire", "name": "캠프파이어 리자몽"}, {"id": "charizard-cliff", "name": "절벽 위 리자몽"}, {"id": "charizard-embers", "name": "불꽃 꼬리 리자몽"}, {"id": "squirtle-bubbles", "name": "비눗방울 꼬부기"}, {"id": "squirtle-shell", "name": "껍질 속 꼬부기"}, {"id": "squirtle-sailor", "name": "선원 꼬부기"}, {"id": "squirtle-leaves", "name": "낙엽 속 잠든 꼬부기"}, {"id": "squirtle-dock", "name": "부두에 앉은 꼬부기"}, {"id": "jigglypuff-song", "name": "노래하는 푸린"}, {"id": "jigglypuff-cloud", "name": "구름 위 잠든 푸린"}, {"id": "jigglypuff-daisy", "name": "데이지 왕관 푸린"}, {"id": "jigglypuff-trampoline", "name": "트램펄린 푸린"}, {"id": "mewtwo-thinking", "name": "생각하는 뮤츠"}, {"id": "mewtwo-city", "name": "밤하늘 뮤츠"}, {"id": "mewtwo-temple", "name": "고대 신전 뮤츠"}, {"id": "group-pikachu-eevee", "name": "피카츄와 이브이"}, {"id": "group-tug", "name": "줄다리기 삼총사"}, {"id": "group-snorlax", "name": "잠자는 잠만보"}, {"id": "group-snowman", "name": "눈사람 만드는 날"}, {"id": "group-singing", "name": "노래 대결"}]);
+  var COL_MONS = colMonsFrom([{"id": "pikachu-chef", "name": "요리사 피카츄", "cat": "pokemon", "color": 1}, {"id": "pikachu-donut", "name": "도넛 든 피카츄", "cat": "pokemon", "color": 1}, {"id": "pikachu-magician", "name": "마술사 피카츄", "cat": "pokemon", "color": 1}, {"id": "pikachu-wizard", "name": "마법사 모자 피카츄", "cat": "pokemon", "color": 1}, {"id": "pikachu-biscuit", "name": "쿠키 이불 피카츄", "cat": "pokemon", "color": 1}, {"id": "pikachu-fence", "name": "울타리 사이 피카츄", "cat": "pokemon", "color": 1}, {"id": "pikachu-marshmallow", "name": "마시멜로 굽는 피카츄", "cat": "pokemon", "color": 1}, {"id": "pikachu-carwash", "name": "세차하는 피카츄", "cat": "pokemon", "color": 1}, {"id": "pikachu-canoe", "name": "카누 타는 피카츄", "cat": "pokemon", "color": 1}, {"id": "pikachu-pokeballs", "name": "몬스터볼 가득 피카츄", "cat": "pokemon", "color": 1}, {"id": "pikachu-sleepover", "name": "잠자리 피카츄", "cat": "pokemon", "color": 1}, {"id": "pikachu-weather", "name": "번개 관찰 피카츄", "cat": "pokemon", "color": 1}, {"id": "eevee-sunny-nap", "name": "햇살 속 잠든 이브이", "cat": "pokemon", "color": 1}, {"id": "eevee-yarn", "name": "실뭉치 이브이", "cat": "pokemon", "color": 1}, {"id": "eevee-box", "name": "상자 속 이브이", "cat": "pokemon", "color": 1}, {"id": "eevee-butterfly", "name": "나비와 이브이", "cat": "pokemon", "color": 1}, {"id": "eevee-running", "name": "달리는 이브이", "cat": "pokemon", "color": 1}, {"id": "eevee-books", "name": "책 더미 이브이", "cat": "pokemon", "color": 1}, {"id": "eevee-sleepy", "name": "졸린 이브이", "cat": "pokemon", "color": 1}, {"id": "eevee-pond", "name": "연못에 비친 이브이", "cat": "pokemon", "color": 1}, {"id": "bulbasaur-nap", "name": "잠자는 이상해씨", "cat": "pokemon", "color": 1}, {"id": "bulbasaur-log", "name": "통나무 속 이상해씨", "cat": "pokemon", "color": 1}, {"id": "bulbasaur-yarn", "name": "실뭉치 이상해씨", "cat": "pokemon", "color": 1}, {"id": "bulbasaur-flowers", "name": "꽃밭 이상해씨", "cat": "pokemon", "color": 1}, {"id": "bulbasaur-heart", "name": "하트 이상해씨", "cat": "pokemon", "color": 1}, {"id": "bulbasaur-sun", "name": "햇살 쬐는 이상해씨", "cat": "pokemon", "color": 1}, {"id": "bulbasaur-leaf", "name": "잎 뒤 이상해씨", "cat": "pokemon", "color": 1}, {"id": "bulbasaur-rainbow", "name": "무지개 이상해씨", "cat": "pokemon", "color": 1}, {"id": "charizard-sleep", "name": "잠든 리자몽", "cat": "pokemon", "color": 1}, {"id": "charizard-wings", "name": "날개 편 리자몽", "cat": "pokemon", "color": 1}, {"id": "charizard-campfire", "name": "캠프파이어 리자몽", "cat": "pokemon", "color": 1}, {"id": "charizard-cliff", "name": "절벽 위 리자몽", "cat": "pokemon", "color": 1}, {"id": "charizard-embers", "name": "불꽃 꼬리 리자몽", "cat": "pokemon", "color": 1}, {"id": "squirtle-bubbles", "name": "비눗방울 꼬부기", "cat": "pokemon", "color": 1}, {"id": "squirtle-shell", "name": "껍질 속 꼬부기", "cat": "pokemon", "color": 1}, {"id": "squirtle-sailor", "name": "선원 꼬부기", "cat": "pokemon", "color": 1}, {"id": "squirtle-leaves", "name": "낙엽 속 잠든 꼬부기", "cat": "pokemon", "color": 1}, {"id": "squirtle-dock", "name": "부두에 앉은 꼬부기", "cat": "pokemon", "color": 1}, {"id": "jigglypuff-song", "name": "노래하는 푸린", "cat": "pokemon", "color": 1}, {"id": "jigglypuff-cloud", "name": "구름 위 잠든 푸린", "cat": "pokemon", "color": 1}, {"id": "jigglypuff-daisy", "name": "데이지 왕관 푸린", "cat": "pokemon", "color": 1}, {"id": "jigglypuff-trampoline", "name": "트램펄린 푸린", "cat": "pokemon", "color": 1}, {"id": "mewtwo-thinking", "name": "생각하는 뮤츠", "cat": "pokemon", "color": 1}, {"id": "mewtwo-city", "name": "밤하늘 뮤츠", "cat": "pokemon", "color": 1}, {"id": "mewtwo-temple", "name": "고대 신전 뮤츠", "cat": "pokemon", "color": 1}, {"id": "group-pikachu-eevee", "name": "피카츄와 이브이", "cat": "pokemon", "color": 1}, {"id": "group-tug", "name": "줄다리기 삼총사", "cat": "pokemon", "color": 1}, {"id": "group-snorlax", "name": "잠자는 잠만보", "cat": "pokemon", "color": 1}, {"id": "group-snowman", "name": "눈사람 만드는 날", "cat": "pokemon", "color": 1}, {"id": "group-singing", "name": "노래 대결", "cat": "pokemon", "color": 1}, {"id": "car-police", "name": "경찰차", "cat": "car", "color": 0}, {"id": "car-fire", "name": "소방차", "cat": "car", "color": 0}, {"id": "car-ambulance", "name": "구급차", "cat": "car", "color": 0}, {"id": "car-bus", "name": "버스", "cat": "car", "color": 0}, {"id": "car-racing", "name": "레이싱카", "cat": "car", "color": 0}, {"id": "car-excavator", "name": "포크레인", "cat": "car", "color": 0}, {"id": "car-dump", "name": "덤프트럭", "cat": "car", "color": 0}, {"id": "car-mixer", "name": "레미콘", "cat": "car", "color": 0}, {"id": "car-heli", "name": "헬리콥터", "cat": "car", "color": 0}, {"id": "car-train", "name": "증기기관차", "cat": "car", "color": 0}, {"id": "car-police2", "name": "경찰차 출동", "cat": "car", "color": 0}, {"id": "car-fire2", "name": "소방차 출동", "cat": "car", "color": 0}, {"id": "car-racing2", "name": "번개 레이싱", "cat": "car", "color": 0}, {"id": "dino-trex", "name": "아기 티라노사우루스", "cat": "dino", "color": 0}, {"id": "dino-triceratops", "name": "트리케라톱스", "cat": "dino", "color": 0}, {"id": "dino-brachiosaurus", "name": "브라키오사우루스", "cat": "dino", "color": 0}, {"id": "dino-stegosaurus", "name": "스테고사우루스", "cat": "dino", "color": 0}, {"id": "dino-pterodactyl", "name": "프테라노돈", "cat": "dino", "color": 0}, {"id": "dino-velociraptor", "name": "벨로시랩터", "cat": "dino", "color": 0}, {"id": "dino-spinosaurus", "name": "스피노사우루스", "cat": "dino", "color": 0}, {"id": "dino-ankylosaurus", "name": "안킬로사우루스", "cat": "dino", "color": 0}, {"id": "dino-allosaurus", "name": "알로사우루스", "cat": "dino", "color": 0}, {"id": "dino-carnotaurus", "name": "카르노타우루스", "cat": "dino", "color": 0}, {"id": "dino-dilophosaurus", "name": "딜로포사우루스", "cat": "dino", "color": 0}, {"id": "dino-mosasaurus", "name": "모사사우루스", "cat": "dino", "color": 0}, {"id": "dino-baby", "name": "아기 공룡 다섯", "cat": "dino", "color": 0}, {"id": "animal-lion", "name": "사자", "cat": "animal", "color": 0}, {"id": "animal-tiger", "name": "호랑이", "cat": "animal", "color": 0}, {"id": "animal-elephant", "name": "코끼리", "cat": "animal", "color": 0}, {"id": "animal-giraffe", "name": "기린", "cat": "animal", "color": 0}, {"id": "animal-bear", "name": "곰", "cat": "animal", "color": 0}, {"id": "animal-koala", "name": "코알라", "cat": "animal", "color": 0}, {"id": "animal-penguin", "name": "펭귄", "cat": "animal", "color": 0}, {"id": "animal-sheep", "name": "양", "cat": "animal", "color": 0}, {"id": "animal-monkey", "name": "원숭이", "cat": "animal", "color": 0}, {"id": "animal-owl", "name": "부엉이", "cat": "animal", "color": 0}, {"id": "animal-squirrel", "name": "다람쥐", "cat": "animal", "color": 0}, {"id": "animal-octopus", "name": "문어", "cat": "animal", "color": 0}, {"id": "animal-shark", "name": "상어", "cat": "animal", "color": 0}, {"id": "animal-whale", "name": "고래", "cat": "animal", "color": 0}, {"id": "teenie-heart", "name": "하츄핑", "cat": "teenie", "color": 0}, {"id": "teenie-nana", "name": "나나핑", "cat": "teenie", "color": 0}, {"id": "teenie-ggurae", "name": "꾸래핑", "cat": "teenie", "color": 0}, {"id": "teenie-solzzi", "name": "솔찌핑", "cat": "teenie", "color": 0}, {"id": "teenie-shasha", "name": "샤샤핑", "cat": "teenie", "color": 0}, {"id": "teenie-posil", "name": "포실핑", "cat": "teenie", "color": 0}, {"id": "teenie-mallang", "name": "말랑핑", "cat": "teenie", "color": 0}, {"id": "teenie-candy", "name": "캔디핑", "cat": "teenie", "color": 0}, {"id": "teenie-tteugeo", "name": "뜨거핑", "cat": "teenie", "color": 0}, {"id": "teenie-bbippo", "name": "삐뽀핑", "cat": "teenie", "color": 0}, {"id": "teenie-kkomddak", "name": "꼼딱핑", "cat": "teenie", "color": 0}, {"id": "teenie-binggeul", "name": "빙글핑", "cat": "teenie", "color": 0}]);
+  var COL_CATS = [{"id": "pokemon", "emoji": "⚡", "name": "포켓몬", "mons": [{"id": "pikachu-chef", "name": "요리사 피카츄"}, {"id": "pikachu-donut", "name": "도넛 든 피카츄"}, {"id": "pikachu-magician", "name": "마술사 피카츄"}, {"id": "pikachu-wizard", "name": "마법사 모자 피카츄"}, {"id": "pikachu-biscuit", "name": "쿠키 이불 피카츄"}, {"id": "pikachu-fence", "name": "울타리 사이 피카츄"}, {"id": "pikachu-marshmallow", "name": "마시멜로 굽는 피카츄"}, {"id": "pikachu-carwash", "name": "세차하는 피카츄"}, {"id": "pikachu-canoe", "name": "카누 타는 피카츄"}, {"id": "pikachu-pokeballs", "name": "몬스터볼 가득 피카츄"}, {"id": "pikachu-sleepover", "name": "잠자리 피카츄"}, {"id": "pikachu-weather", "name": "번개 관찰 피카츄"}, {"id": "eevee-sunny-nap", "name": "햇살 속 잠든 이브이"}, {"id": "eevee-yarn", "name": "실뭉치 이브이"}, {"id": "eevee-box", "name": "상자 속 이브이"}, {"id": "eevee-butterfly", "name": "나비와 이브이"}, {"id": "eevee-running", "name": "달리는 이브이"}, {"id": "eevee-books", "name": "책 더미 이브이"}, {"id": "eevee-sleepy", "name": "졸린 이브이"}, {"id": "eevee-pond", "name": "연못에 비친 이브이"}, {"id": "bulbasaur-nap", "name": "잠자는 이상해씨"}, {"id": "bulbasaur-log", "name": "통나무 속 이상해씨"}, {"id": "bulbasaur-yarn", "name": "실뭉치 이상해씨"}, {"id": "bulbasaur-flowers", "name": "꽃밭 이상해씨"}, {"id": "bulbasaur-heart", "name": "하트 이상해씨"}, {"id": "bulbasaur-sun", "name": "햇살 쬐는 이상해씨"}, {"id": "bulbasaur-leaf", "name": "잎 뒤 이상해씨"}, {"id": "bulbasaur-rainbow", "name": "무지개 이상해씨"}, {"id": "charizard-sleep", "name": "잠든 리자몽"}, {"id": "charizard-wings", "name": "날개 편 리자몽"}, {"id": "charizard-campfire", "name": "캠프파이어 리자몽"}, {"id": "charizard-cliff", "name": "절벽 위 리자몽"}, {"id": "charizard-embers", "name": "불꽃 꼬리 리자몽"}, {"id": "squirtle-bubbles", "name": "비눗방울 꼬부기"}, {"id": "squirtle-shell", "name": "껍질 속 꼬부기"}, {"id": "squirtle-sailor", "name": "선원 꼬부기"}, {"id": "squirtle-leaves", "name": "낙엽 속 잠든 꼬부기"}, {"id": "squirtle-dock", "name": "부두에 앉은 꼬부기"}, {"id": "jigglypuff-song", "name": "노래하는 푸린"}, {"id": "jigglypuff-cloud", "name": "구름 위 잠든 푸린"}, {"id": "jigglypuff-daisy", "name": "데이지 왕관 푸린"}, {"id": "jigglypuff-trampoline", "name": "트램펄린 푸린"}, {"id": "mewtwo-thinking", "name": "생각하는 뮤츠"}, {"id": "mewtwo-city", "name": "밤하늘 뮤츠"}, {"id": "mewtwo-temple", "name": "고대 신전 뮤츠"}, {"id": "group-pikachu-eevee", "name": "피카츄와 이브이"}, {"id": "group-tug", "name": "줄다리기 삼총사"}, {"id": "group-snorlax", "name": "잠자는 잠만보"}, {"id": "group-snowman", "name": "눈사람 만드는 날"}, {"id": "group-singing", "name": "노래 대결"}]}, {"id": "car", "emoji": "🚗", "name": "자동차", "mons": [{"id": "car-police", "name": "경찰차", "cat": "car", "color": 0}, {"id": "car-fire", "name": "소방차", "cat": "car", "color": 0}, {"id": "car-ambulance", "name": "구급차", "cat": "car", "color": 0}, {"id": "car-bus", "name": "버스", "cat": "car", "color": 0}, {"id": "car-racing", "name": "레이싱카", "cat": "car", "color": 0}, {"id": "car-excavator", "name": "포크레인", "cat": "car", "color": 0}, {"id": "car-dump", "name": "덤프트럭", "cat": "car", "color": 0}, {"id": "car-mixer", "name": "레미콘", "cat": "car", "color": 0}, {"id": "car-heli", "name": "헬리콥터", "cat": "car", "color": 0}, {"id": "car-train", "name": "증기기관차", "cat": "car", "color": 0}, {"id": "car-police2", "name": "경찰차 출동", "cat": "car", "color": 0}, {"id": "car-fire2", "name": "소방차 출동", "cat": "car", "color": 0}, {"id": "car-racing2", "name": "번개 레이싱", "cat": "car", "color": 0}]}, {"id": "dino", "emoji": "🦕", "name": "공룡", "mons": [{"id": "dino-trex", "name": "아기 티라노사우루스", "cat": "dino", "color": 0}, {"id": "dino-triceratops", "name": "트리케라톱스", "cat": "dino", "color": 0}, {"id": "dino-brachiosaurus", "name": "브라키오사우루스", "cat": "dino", "color": 0}, {"id": "dino-stegosaurus", "name": "스테고사우루스", "cat": "dino", "color": 0}, {"id": "dino-pterodactyl", "name": "프테라노돈", "cat": "dino", "color": 0}, {"id": "dino-velociraptor", "name": "벨로시랩터", "cat": "dino", "color": 0}, {"id": "dino-spinosaurus", "name": "스피노사우루스", "cat": "dino", "color": 0}, {"id": "dino-ankylosaurus", "name": "안킬로사우루스", "cat": "dino", "color": 0}, {"id": "dino-allosaurus", "name": "알로사우루스", "cat": "dino", "color": 0}, {"id": "dino-carnotaurus", "name": "카르노타우루스", "cat": "dino", "color": 0}, {"id": "dino-dilophosaurus", "name": "딜로포사우루스", "cat": "dino", "color": 0}, {"id": "dino-mosasaurus", "name": "모사사우루스", "cat": "dino", "color": 0}, {"id": "dino-baby", "name": "아기 공룡 다섯", "cat": "dino", "color": 0}]}, {"id": "animal", "emoji": "🐶", "name": "동물", "mons": [{"id": "animal-lion", "name": "사자", "cat": "animal", "color": 0}, {"id": "animal-tiger", "name": "호랑이", "cat": "animal", "color": 0}, {"id": "animal-elephant", "name": "코끼리", "cat": "animal", "color": 0}, {"id": "animal-giraffe", "name": "기린", "cat": "animal", "color": 0}, {"id": "animal-bear", "name": "곰", "cat": "animal", "color": 0}, {"id": "animal-koala", "name": "코알라", "cat": "animal", "color": 0}, {"id": "animal-penguin", "name": "펭귄", "cat": "animal", "color": 0}, {"id": "animal-sheep", "name": "양", "cat": "animal", "color": 0}, {"id": "animal-monkey", "name": "원숭이", "cat": "animal", "color": 0}, {"id": "animal-owl", "name": "부엉이", "cat": "animal", "color": 0}, {"id": "animal-squirrel", "name": "다람쥐", "cat": "animal", "color": 0}, {"id": "animal-octopus", "name": "문어", "cat": "animal", "color": 0}, {"id": "animal-shark", "name": "상어", "cat": "animal", "color": 0}, {"id": "animal-whale", "name": "고래", "cat": "animal", "color": 0}]}, {"id": "teenie", "emoji": "💖", "name": "티니핑", "mons": [{"id": "teenie-heart", "name": "하츄핑", "cat": "teenie", "color": 0}, {"id": "teenie-nana", "name": "나나핑", "cat": "teenie", "color": 0}, {"id": "teenie-ggurae", "name": "꾸래핑", "cat": "teenie", "color": 0}, {"id": "teenie-solzzi", "name": "솔찌핑", "cat": "teenie", "color": 0}, {"id": "teenie-shasha", "name": "샤샤핑", "cat": "teenie", "color": 0}, {"id": "teenie-posil", "name": "포실핑", "cat": "teenie", "color": 0}, {"id": "teenie-mallang", "name": "말랑핑", "cat": "teenie", "color": 0}, {"id": "teenie-candy", "name": "캔디핑", "cat": "teenie", "color": 0}, {"id": "teenie-tteugeo", "name": "뜨거핑", "cat": "teenie", "color": 0}, {"id": "teenie-bbippo", "name": "삐뽀핑", "cat": "teenie", "color": 0}, {"id": "teenie-kkomddak", "name": "꼼딱핑", "cat": "teenie", "color": 0}, {"id": "teenie-binggeul", "name": "빙글핑", "cat": "teenie", "color": 0}]}];                    /* [{id,emoji,name,mons:[{id,name}]}] */
   var COL_GUEST = (KID === 'guest');
   var COL_MASTER = (KID === 'master');
   var COL_COLORS = ['#e5483f', '#f28a20', '#f5c518', '#a9d419', '#3fae4a', '#2bb39a',
@@ -17865,7 +17895,9 @@ main{flex:1 1 auto;min-height:0;display:block;padding:2px 12px 12px;position:rel
 
   var COL_BOOT = false;   /* 이 파일의 준비가 끝났는지 (책장 쪽에서 먼저 부를 수 있어서) */
   var COL = {
-    i: 0,                 /* 지금 도안 차례 */
+    i: 0,                 /* 지금 도안 차례 (COL_MONS 전체 기준) */
+    cat: 'pokemon',       /* 지금 고른 카테고리 (⚡ 포켓몬 · 🚗 자동차 · 🦕 공룡 · 🐶 동물 · 💖 티니핑) */
+    catPick: {},          /* 카테고리별로 마지막에 보던 도안 */
     tool: 'fill',         /* fill | crayon | eraser | eyedropper */
     prevTool: 'fill',     /* 스포이드로 색을 뽑은 뒤 돌아갈 그리기 도구 */
     color: '#f5c518',
@@ -17992,13 +18024,37 @@ main{flex:1 1 auto;min-height:0;display:block;padding:2px 12px 12px;position:rel
     } catch (e) { return false; }
   }
 
-  /* ---------- 도안 목록 ---------- */
+  /* ---------- 도안 목록 (지금 고른 카테고리만) ---------- */
+  function colCatList() {
+    var out = [];
+    for (var i = 0; i < COL_MONS.length; i++) {
+      if (COL_MONS[i].cat === COL.cat) out.push(i);
+    }
+    return out;
+  }
+  function colCatInfo(id) {
+    for (var i = 0; i < COL_CATS.length; i++) if (COL_CATS[i].id === id) return COL_CATS[i];
+    return COL_CATS[0];
+  }
+  function colPaintCats() {
+    var host = $('#colCats');
+    if (!host) return;
+    host.innerHTML = COL_CATS.map(function (c) {
+      var on = c.id === COL.cat;
+      return '<button type="button" class="col-cat' + (on ? ' on' : '') + '" data-colcat="' + c.id + '"' +
+        ' role="tab" aria-selected="' + (on ? 'true' : 'false') + '" aria-label="' + c.name + ' 도안 ' + c.mons.length + '가지">' +
+        '<span class="e" aria-hidden="true">' + c.emoji + '</span>' +
+        '<span class="t">' + c.name + '</span>' +
+        '</button>';
+    }).join('');
+  }
   function colPaintMons() {
     var host = $('#colMons');
     if (!host) return;
-    host.innerHTML = COL_MONS.map(function (m, i) {
-      var on = i === COL.i;
-      return '<button type="button" class="col-mon' + (on ? ' on' : '') + '" data-colmon="' + i + '"' +
+    var idx = colCatList();
+    host.innerHTML = idx.map(function (gi) {
+      var m = COL_MONS[gi], on = gi === COL.i;
+      return '<button type="button" class="col-mon' + (on ? ' on' : '') + '" data-colmon="' + gi + '"' +
         ' aria-pressed="' + (on ? 'true' : 'false') + '" aria-label="' + m.name + ' 도안">' +
         '<img src="' + m.thumb + '" alt="" draggable="false" loading="lazy">' +
         '<span class="n">' + m.name + '</span>' +
@@ -18006,7 +18062,30 @@ main{flex:1 1 auto;min-height:0;display:block;padding:2px 12px 12px;position:rel
         '</button>';
     }).join('');
     var cnt = $('#colMonCount');
-    if (cnt) cnt.textContent = COL_MONS.length + '가지';
+    if (cnt) cnt.textContent = idx.length + '가지';
+    var ls = $('#colMons');
+    if (ls) ls.scrollTop = 0;
+  }
+  /* 탭을 누르면 그 카테고리에서 마지막에 보던 도안으로 바로 바꿈 */
+  function colPickCat(cat) {
+    if (!cat || cat === COL.cat) return;
+    COL.catPick[COL.cat] = COL_MONS[COL.i] ? COL_MONS[COL.i].id : '';
+    COL.cat = cat;
+    var want = COL.catPick[cat] || (colCatInfo(cat).mons[0] || {}).id;
+    var i = 0;
+    for (var k = 0; k < COL_MONS.length; k++) if (COL_MONS[k].id === want) { i = k; break; }
+    COL.i = i;
+    COL.actions = [];
+    colClearLayer();
+    colLoadMon(i);
+    colPaintCats();
+    var c = colCatInfo(cat);
+    toast(c.emoji + ' ' + c.name + ' 도안 ' + c.mons.length + '가지 펼쳤어요');
+    /* 좁은 화면은 도안 목록이 아래에 있어서, 탭을 누르면 목록이 보이게 내려 준다 */
+    if (window.innerWidth <= 820) {
+      var side = $('#colSide');
+      if (side && side.scrollIntoView) setTimeout(function () { side.scrollIntoView({ behavior: 'smooth', block: 'start' }); }, 60);
+    }
   }
 
   /* ---------- 색 팔레트 · 도구 ---------- */
@@ -18317,10 +18396,14 @@ main{flex:1 1 auto;min-height:0;display:block;padding:2px 12px 12px;position:rel
   function colLoadMon(i, keepActions) {
     i = Math.max(0, Math.min(COL_MONS.length - 1, i | 0));
     COL.i = i;
-    try { store.set(COL_PICK_LS, i); } catch (e) {}
+    var m0 = COL_MONS[i];
+    COL.cat = m0.cat;
+    COL.catPick[COL.cat] = m0.id;
+    try { store.set(COL_PICK_LS, { id: m0.id, cat: m0.cat }); } catch (e) {}
     if (!keepActions) { COL.actions = []; colClearLayer(); }
     COL.ready = false;
     colZoomReset(true);   /* 도안을 바꾸면 자동으로 1.0배(100%) */
+    colPaintCats();
     colPaintMons();
     colPaintCaption();
     colRefPaint();
@@ -18353,11 +18436,20 @@ main{flex:1 1 auto;min-height:0;display:block;padding:2px 12px 12px;position:rel
     colMaskEl();
   }
 
-  /* ---------- 👀 원래 색 카드 (무슨 색으로 칠할지 모를 때) ---------- */
+  /* ---------- 👀 원래 색 카드 (무슨 색으로 칠할지 모를 때) ----------
+     포켓몬은 공식 아트워크가 있어 카드를 띄우고, 자동차·공룡·동물·티니핑은
+     원래 색 그림이 없어서 버튼을 자연스럽게 숨긴다 */
   function colRefPaint() {
     var btn = $('#colRef'), img = $('#colRefImg');
     if (!btn || !img) return;
     var m = colMon();
+    if (!m.color) {
+      btn.hidden = true;
+      btn.classList.remove('big');
+      btn.setAttribute('aria-pressed', 'false');
+      img.removeAttribute('src');
+      return;
+    }
     img.src = m.color;
     img.alt = m.name + ' 원래 색';
     btn.hidden = false;
@@ -18741,6 +18833,7 @@ main{flex:1 1 auto;min-height:0;display:block;padding:2px 12px 12px;position:rel
     if (window.requestAnimationFrame) window.requestAnimationFrame(colFit);
     colZoomReset(true);   /* 탭에 다시 들어오면 100% 로 */
     if (!COL.ready) colTryBuild();
+    colPaintCats();
     colPaintMons();
     colPaintColors();
     colPaintTools();
@@ -18753,6 +18846,12 @@ main{flex:1 1 auto;min-height:0;display:block;padding:2px 12px 12px;position:rel
 
   /* ---------- 이벤트 ---------- */
   function colWire() {
+    var cats = $('#colCats');
+    if (cats) cats.addEventListener('click', function (e) {
+      var b = e.target.closest('[data-colcat]');
+      if (!b) return;
+      colPickCat(b.getAttribute('data-colcat'));
+    });
     var mons = $('#colMons');
     if (mons) mons.addEventListener('click', function (e) {
       var b = e.target.closest('[data-colmon]');
@@ -18862,10 +18961,20 @@ main{flex:1 1 auto;min-height:0;display:block;padding:2px 12px 12px;position:rel
   /* ---------- 시작 ---------- */
   (function colStart() {
     var i = 0;
-    try { i = parseInt(store.get(COL_PICK_LS, 0), 10) || 0; } catch (e) { i = 0; }
+    try {
+      var saved = store.get(COL_PICK_LS, 0);
+      if (saved && typeof saved === 'object' && saved.id) {
+        for (var k = 0; k < COL_MONS.length; k++) if (COL_MONS[k].id === saved.id) { i = k; break; }
+      } else if (typeof saved === 'number' || /^\d+$/.test(String(saved || ''))) {
+        i = parseInt(saved, 10) || 0;          /* 예전 저장값(번호만 있어도) 그대로 */
+      }
+    } catch (e) { i = 0; }
     COL.i = Math.max(0, Math.min(COL_MONS.length - 1, i));
+    COL.cat = COL_MONS[COL.i].cat;
+    COL.catPick[COL.cat] = COL_MONS[COL.i].id;
     COL.album = colAlbumLoad();
     colRecentLoad();
+    colPaintCats();
     colPaintMons();
     colPaintColors();
     colPaintTools();
@@ -18892,6 +19001,10 @@ main{flex:1 1 auto;min-height:0;display:block;padding:2px 12px 12px;position:rel
       return JSON.parse(JSON.stringify({
         view: BS ? BS.view : '',
         mon: COL.i, name: colMon().name, monId: colMon().id,
+        cat: COL.cat, catEmoji: colCatInfo(COL.cat).emoji, catName: colCatInfo(COL.cat).name,
+        catCount: colCatList().length,
+        cats: COL_CATS.map(function (c) { return { id: c.id, emoji: c.emoji, name: c.name, n: c.mons.length }; }),
+        tabCount: ($('#colCats') ? $$('#colCats .col-cat').length : 0),
         total: COL_MONS.length,
         tool: COL.tool, color: COL.color, width: COL.width,
         prevTool: COL.prevTool,
@@ -18905,6 +19018,7 @@ main{flex:1 1 auto;min-height:0;display:block;padding:2px 12px 12px;position:rel
         maskSrc: colMon().mask, artSrc: colMon().art, colorSrc: colMon().color,
         refBig: !!($('#colRef') && $('#colRef').classList.contains('big')),
         refShown: !!($('#colRef') && !$('#colRef').hidden),
+        hasColor: !!colMon().color,
         artBase: COL_ART,
         actions: COL.actions.length,
         album: colAlbumLoad().length,
