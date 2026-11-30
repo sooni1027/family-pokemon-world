@@ -3930,8 +3930,12 @@ main{flex:1 1 auto;min-height:0;display:block;padding:2px 12px 12px;position:rel
   box-shadow:0 2px 5px rgba(150,120,40,.25);transform:rotate(-3deg);pointer-events:none;
 }
 .col-stage{position:relative;border-radius:8px;overflow:hidden;background:#fff;touch-action:none;cursor:crosshair}
+/* 🔍 확대 레이어 — 두 손가락 핀치·이동(translate/scale)은 이 안쪽 레이어에만 걸린다 */
+.col-zoom{position:absolute;inset:0;transform-origin:0 0;will-change:transform}
 .col-stage canvas,.col-stage .col-lines{position:absolute;inset:0;width:100%;height:100%;display:block}
 .col-stage canvas{background:#fff}
+.col-stage.zoomed{cursor:crosshair;box-shadow:0 0 0 2px #b9dcf4, 0 6px 16px -8px rgba(40,90,140,.5)}
+.col-stage.pinching{cursor:grabbing}
 .col-lines{mix-blend-mode:multiply;pointer-events:none;user-select:none;-webkit-user-drag:none}
 /* 👀 원래 색 카드 — 도안을 가리지 않게 오른쪽 위에 작은 폴라로이드로 붙는다 */
 .col-ref{
@@ -3950,7 +3954,15 @@ main{flex:1 1 auto;min-height:0;display:block;padding:2px 12px 12px;position:rel
 @media (max-width:900px){.col-ref{width:66px;top:10px;right:10px}.col-ref.big{width:136px}}
 @media (max-width:520px){.col-ref{width:56px;top:8px;right:8px}.col-ref.big{width:120px}}
 .col-under{display:flex;align-items:center;gap:8px;padding:0 4px;min-height:26px}
-.col-caption{font-size:12px;font-weight:900;color:#3d4a63;letter-spacing:-.3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.col-caption{flex:0 1 auto;min-width:0;font-size:12px;font-weight:900;color:#3d4a63;letter-spacing:-.3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+/* 🔍 확대 컨트롤 — 종이 아래 상태줄 (➖ / 100% / ➕) */
+.col-zoomctl{flex:0 0 auto;display:flex;align-items:center;gap:2px;height:26px;padding:0 3px;border-radius:9px;background:#f4f9ff;box-shadow:inset 0 0 0 1.5px #dcebf8}
+.col-zoom-btn{width:24px;height:22px;border-radius:7px;background:#fff;box-shadow:inset 0 0 0 1.5px #e3effa;font-size:12px;font-weight:900;color:#4b7ea8;line-height:1;display:flex;align-items:center;justify-content:center}
+.col-zoom-btn:active{background:#eaf4ff}
+.col-zoom-btn.off{opacity:.4}
+.col-zoom-pct{min-width:46px;height:22px;padding:0 4px;border-radius:7px;background:#fff;box-shadow:inset 0 0 0 1.5px #d5e8f8;font-size:10.5px;font-weight:900;color:#2f7fca;font-variant-numeric:tabular-nums;letter-spacing:-.3px}
+.col-zoom-pct.zoomed{background:#e8f4ff;box-shadow:inset 0 0 0 2px #4a9bea;color:#1d6ec4}
+@media (max-width:520px){.col-caption{display:none}}
 .col-album-btn{
   flex:0 0 auto;height:24px;padding:0 9px;border-radius:8px;background:#fff;
   box-shadow:inset 0 0 0 1.5px #d8e8f6;font-size:10.5px;font-weight:900;color:#4b7ea8;white-space:nowrap;
@@ -5245,8 +5257,10 @@ main{flex:1 1 auto;min-height:0;display:block;padding:2px 12px 12px;position:rel
           <div class="col-paper" id="colPaper">
             <span class="col-tape" aria-hidden="true"></span>
             <div class="col-stage" id="colStage">
-              <canvas id="colPaint" width="1000" height="1000" aria-label="색칠하는 종이"></canvas>
-              <img class="col-lines" id="colLineArt" alt="" draggable="false">
+              <div class="col-zoom" id="colZoom">
+                <canvas id="colPaint" width="1000" height="1000" aria-label="색칠하는 종이"></canvas>
+                <img class="col-lines" id="colLineArt" alt="" draggable="false">
+              </div>
             </div>
             <button type="button" class="col-ref" id="colRef" aria-pressed="false" aria-label="원래 색 보기" hidden>
               <img id="colRefImg" alt="" draggable="false">
@@ -5255,6 +5269,11 @@ main{flex:1 1 auto;min-height:0;display:block;padding:2px 12px 12px;position:rel
           </div>
           <div class="col-under">
             <span class="col-caption" id="colCaption">피카츄 도안 · 굵은 선 · A4</span>
+            <div class="col-zoomctl" id="colZoomBar" role="group" aria-label="도안 확대·원래 크기">
+              <button type="button" class="col-zoom-btn" id="colZoomOut" aria-label="도안 작게 보기">➖</button>
+              <button type="button" class="col-zoom-pct" id="colZoomPct" aria-label="100% · 누르면 원래 크기" title="누르면 원래 크기(100%)로">100%</button>
+              <button type="button" class="col-zoom-btn" id="colZoomIn" aria-label="도안 크게 보기">➕</button>
+            </div>
             <button type="button" class="col-album-btn" id="colAlbumBtn">🖼️ 내 색칠 앨범 <b id="colAlbumN">0</b></button>
             <span class="col-progress" id="colProgress">🌱 시작해 볼까요?</span>
           </div>
@@ -18178,7 +18197,10 @@ main{flex:1 1 auto;min-height:0;display:block;padding:2px 12px 12px;position:rel
     ready: false,
     shown: false,
     album: [],
-    mailTo: 'eunwoo'
+    mailTo: 'eunwoo',
+    zoom: 1,              /* 🔍 두 손가락 확대 배율 (1.0 ~ 4.0) */
+    tx: 0,                /* 🔍 확대한 채로 옮긴 위치 (종이 안쪽 px) */
+    ty: 0
   };
 
   /* ---------- 작은 도움 ---------- */
@@ -18197,6 +18219,95 @@ main{flex:1 1 auto;min-height:0;display:block;padding:2px 12px 12px;position:rel
   function colCanvas() { return $('#colPaint'); }
   function colCtx() { var c = colCanvas(); return c ? c.getContext('2d', { willReadFrequently: true }) : null; }
   function colLineEl() { return $('#colLineArt'); }
+  function colZoomEl() { return $('#colZoom'); }
+
+  /* ---------- 🔍 확대 (두 손가락 · ➖/100%/➕) ----------
+     · 확대·이동은 #colZoom 레이어에 transform 으로만 건다 (종이 자체 해상도는 그대로 1000×1000)
+     · 좌표는 canvas.getBoundingClientRect() 가 변환된 크기를 돌려주므로 그대로 정확하다 */
+  var COL_ZMAX = 4;      /* 최대 4배 */
+  var COL_ZSTEP = 1.5;   /* ➕ 한 번에 1.5배 */
+
+  function colStageSize() {
+    var st = $('#colStage');
+    return st ? st.clientWidth : 0;
+  }
+  /* 종이 밖으로 그림이 빠져나가 흰 틈이 생기지 않게 이동 범위를 잠근다 */
+  function colZoomClamp() {
+    if (COL.zoom <= 1.0001) { COL.zoom = 1; COL.tx = 0; COL.ty = 0; return; }
+    if (COL.zoom > COL_ZMAX) COL.zoom = COL_ZMAX;
+    var S = colStageSize();
+    if (S <= 0) return;
+    var span = S * (1 - COL.zoom);           /* 음수: 왼쪽·위로 옮길 수 있는 한계 */
+    if (COL.tx > 0) COL.tx = 0;
+    if (COL.tx < span) COL.tx = span;
+    if (COL.ty > 0) COL.ty = 0;
+    if (COL.ty < span) COL.ty = span;
+  }
+  function colZoomPaint() {
+    var z = colZoomEl();
+    if (z) z.style.transform = 'translate(' + COL.tx.toFixed(2) + 'px,' + COL.ty.toFixed(2) + 'px) scale(' + COL.zoom.toFixed(4) + ')';
+    var pct = Math.round(COL.zoom * 100);
+    var lbl = $('#colZoomPct');
+    if (lbl) {
+      lbl.textContent = pct + '%';
+      lbl.classList.toggle('zoomed', pct > 100);
+      lbl.setAttribute('aria-label', pct + '% · 누르면 원래 크기');
+    }
+    var out = $('#colZoomOut'), inn = $('#colZoomIn');
+    if (out) { out.disabled = pct <= 100; out.classList.toggle('off', out.disabled); }
+    if (inn) { inn.disabled = pct >= Math.round(COL_ZMAX * 100); inn.classList.toggle('off', inn.disabled); }
+    var st = $('#colStage');
+    if (st) st.classList.toggle('zoomed', pct > 100);
+  }
+  /* (cx, cy) 는 종이 안쪽 좌표 — 그 점이 제자리에 있게 배율만 바꾼다 */
+  function colZoomSet(s, cx, cy) {
+    s = Math.max(1, Math.min(COL_ZMAX, s));
+    if (cx == null) { cx = colStageSize() / 2; cy = cx; }
+    var u = (cx - COL.tx) / COL.zoom, v = (cy - COL.ty) / COL.zoom;
+    COL.zoom = s;
+    COL.tx = cx - u * s;
+    COL.ty = cy - v * s;
+    colZoomClamp();
+    colZoomPaint();
+  }
+  function colZoomStep(f) {
+    var half = colStageSize() / 2;
+    colZoomSet(COL.zoom * f, half, half);
+  }
+  function colZoomReset(quiet) {
+    var was = COL.zoom > 1.0001;
+    COL.zoom = 1; COL.tx = 0; COL.ty = 0;
+    colZoomClamp();
+    colZoomPaint();
+    if (!quiet && was) toast('🔍 원래 크기(100%)로 돌아왔어요');
+  }
+
+  /* ---------- 그리기 직전 종이 그림을 잠깐 담아 둔다 ----------
+     두 번째 손가락이 닿아 확대하려 할 때, 방금 찍힌 점·선을 미련 없이 지우기 위해 */
+  var COL_SNAP = null;
+  function colSnap() {
+    var c = colCanvas();
+    if (!c) return null;
+    if (!COL_SNAP) {
+      COL_SNAP = document.createElement('canvas');
+      COL_SNAP.width = COL_SNAP.height = COL_W;
+      COL_SNAP.__x = COL_SNAP.getContext('2d');
+    }
+    try {
+      COL_SNAP.__x.clearRect(0, 0, COL_W, COL_W);
+      COL_SNAP.__x.drawImage(c, 0, 0, COL_W, COL_W);
+      return COL_SNAP;
+    } catch (e) { return null; }
+  }
+  function colUnsnap() {
+    var ctx = colCtx();
+    if (!ctx || !COL_SNAP) return false;
+    try {
+      ctx.clearRect(0, 0, COL_W, COL_W);
+      ctx.drawImage(COL_SNAP, 0, 0, COL_W, COL_W);
+      return true;
+    } catch (e) { return false; }
+  }
 
   /* ---------- 도안 목록 ---------- */
   function colPaintMons() {
@@ -18526,6 +18637,7 @@ main{flex:1 1 auto;min-height:0;display:block;padding:2px 12px 12px;position:rel
     try { store.set(COL_PICK_LS, i); } catch (e) {}
     if (!keepActions) { COL.actions = []; colClearLayer(); }
     COL.ready = false;
+    colZoomReset(true);   /* 도안을 바꾸면 자동으로 1.0배(100%) */
     colPaintMons();
     colPaintCaption();
     colRefPaint();
@@ -18584,7 +18696,7 @@ main{flex:1 1 auto;min-height:0;display:block;padding:2px 12px 12px;position:rel
   /* ---------- 포인터 (태블릿 손가락·펜) ---------- */
   function colPoint(e) {
     var c = colCanvas();
-    var r = c.getBoundingClientRect();
+    var r = c.getBoundingClientRect();          /* 확대·이동해도 변환된 크기를 그대로 알려 준다 */
     var sx = r.width ? (e.clientX - r.left) * (COL_W / r.width) : 0;
     var sy = r.height ? (e.clientY - r.top) * (COL_W / r.height) : 0;
     return [sx, sy];
@@ -18592,7 +18704,70 @@ main{flex:1 1 auto;min-height:0;display:block;padding:2px 12px 12px;position:rel
   function colWireStage() {
     var stage = $('#colStage');
     if (!stage) return;
+    var ptr = {};        /* 손가락별 마지막 자리 (pointerId → {x, y}, 종이 안쪽 좌표) */
+    var pinch = null;    /* 두 손가락 시작 상태 */
+    var lock = false;    /* 확대한 뒤 남은 손가락으로 실수로 그리지 않게 */
+    var pending = null;  /* 이번 한 손가락으로 생길 수 있는 것: 'fill' | 'stroke' */
+    var pendingFill = null;
+
+    function ids() { return Object.keys(ptr); }
+    function here(e) {
+      var r = stage.getBoundingClientRect();
+      return { x: e.clientX - r.left, y: e.clientY - r.top };
+    }
+    function two() {
+      var k = ids();
+      if (k.length < 2) return null;
+      var a = ptr[k[0]], b = ptr[k[1]];
+      var dx = b.x - a.x, dy = b.y - a.y;
+      return { d: Math.sqrt(dx * dx + dy * dy) || 1, cx: (a.x + b.x) / 2, cy: (a.y + b.y) / 2 };
+    }
+    /* 두 손가락이 닿는 순간 — 방금 한 손가락으로 찍힌 점·선은 되돌리고 확대로 넘어간다 */
+    function pinchStart() {
+      if (pending === 'stroke' && COL.draw) {
+        COL.draw = false;
+        COL.cur = null;
+        colUnsnap();
+      } else if (pending === 'fill') {
+        colUnsnap();
+        if (pendingFill && COL.actions[COL.actions.length - 1] === pendingFill) COL.actions.pop();
+        colPaintTools();
+        colPaintProgress();
+      }
+      pending = null;
+      pendingFill = null;
+      COL.draw = false;
+      COL.cur = null;
+      lock = true;
+      var m = two();
+      if (!m) return;
+      pinch = { d0: m.d, s0: COL.zoom, tx0: COL.tx, ty0: COL.ty, cx0: m.cx, cy0: m.cy };
+      stage.classList.add('pinching');
+    }
+    function pinchEnd() {
+      if (!pinch) return;
+      pinch = null;
+      stage.classList.remove('pinching');
+    }
+    function pinchMove() {
+      if (!pinch) return false;
+      var m = two();
+      if (!m) return false;
+      var s = Math.max(1, Math.min(COL_ZMAX, pinch.s0 * (m.d / pinch.d0)));
+      var u = (pinch.cx0 - pinch.tx0) / pinch.s0;    /* 시작할 때 중심점 아래에 있던 그림 좌표 */
+      var v = (pinch.cy0 - pinch.ty0) / pinch.s0;
+      COL.zoom = s;
+      COL.tx = m.cx - u * s;                          /* 중심점을 따라가게 이동 */
+      COL.ty = m.cy - v * s;
+      colZoomClamp();
+      colZoomPaint();
+      return true;
+    }
+
     stage.addEventListener('pointerdown', function (e) {
+      ptr[e.pointerId] = here(e);
+      if (ids().length >= 2) { e.preventDefault(); pinchStart(); return; }
+      if (lock) return;                               /* 확대하던 손가락이 남아 있을 때 */
       if (!COL.ready) return;
       e.preventDefault();
       var pt = colPoint(e);
@@ -18600,14 +18775,19 @@ main{flex:1 1 auto;min-height:0;display:block;padding:2px 12px 12px;position:rel
         colPickColor(pt[0], pt[1]);          /* 💧 종이에 칠해진 색을 뽑는다 (그리지 않음) */
         return;
       }
+      colSnap();                             /* 방금 무엇을 칠했는지 되돌릴 수 있게 */
       if (COL.tool === 'fill') {
+        pending = 'fill';
+        pendingFill = null;
         var n = colFloodFill(pt[0], pt[1], COL.color);
         if (n > 60) {
-          colAdd({ t: 'fill', x: Math.round(pt[0]), y: Math.round(pt[1]), color: COL.color });
+          pendingFill = { t: 'fill', x: Math.round(pt[0]), y: Math.round(pt[1]), color: COL.color };
+          colAdd(pendingFill);
           colRecentAdd(COL.color);
         }
         return;
       }
+      pending = 'stroke';
       COL.draw = true;
       COL.cur = {
         t: 'stroke', color: COL.color, w: COL.width,
@@ -18618,6 +18798,12 @@ main{flex:1 1 auto;min-height:0;display:block;padding:2px 12px 12px;position:rel
       colDrawStroke({ pts: a.pts, color: a.color, w: a.w, erase: a.erase });
     });
     stage.addEventListener('pointermove', function (e) {
+      if (ptr[e.pointerId]) ptr[e.pointerId] = here(e);
+      if (pinch && ids().length >= 2) {          /* 두 손가락: 벌려서 확대 · 함께 옮겨서 이동 */
+        e.preventDefault();
+        pinchMove();
+        return;
+      }
       if (!COL.draw || !COL.cur) return;
       e.preventDefault();
       var pt = colPoint(e);
@@ -18628,8 +18814,12 @@ main{flex:1 1 auto;min-height:0;display:block;padding:2px 12px 12px;position:rel
       colDrawStroke({ pts: pts.slice(-3), color: COL.cur.color, w: COL.cur.w, erase: COL.cur.erase });
     });
     function end(e) {
+      if (e && e.pointerId != null) delete ptr[e.pointerId];
+      if (ids().length < 2) pinchEnd();
+      if (ids().length === 0) lock = false, pending = null, pendingFill = null;
       if (!COL.draw) return;
       COL.draw = false;
+      pending = null;
       if (COL.cur && COL.cur.pts.length) {
         if (COL.cur.pts.length > 200) COL.cur.pts = COL.cur.pts.filter(function (p, i) { return i % 2 === 0 || i === COL.cur.pts.length - 1; });
         colAdd(COL.cur);
@@ -18639,7 +18829,23 @@ main{flex:1 1 auto;min-height:0;display:block;padding:2px 12px 12px;position:rel
     }
     stage.addEventListener('pointerup', end);
     stage.addEventListener('pointercancel', end);
-    stage.addEventListener('pointerleave', function (e) { if (COL.draw) end(e); });
+    stage.addEventListener('pointerleave', function (e) {
+      if (!e.buttons) {                      /* 손을 뗀 채 지나가기만 한 경우 */
+        delete ptr[e.pointerId];
+        if (ids().length < 2) pinchEnd();
+        if (ids().length === 0) { lock = false; pending = null; pendingFill = null; }
+      }
+      if (COL.draw) end(e);
+    });
+    /* 종이 밖에서 손을 떼도 손가락 자국이 남지 않게 */
+    function release(e) {
+      if (!ptr[e.pointerId]) return;
+      delete ptr[e.pointerId];
+      if (ids().length < 2) pinchEnd();
+      if (ids().length === 0) { lock = false; pending = null; pendingFill = null; }
+    }
+    window.addEventListener('pointerup', release);
+    window.addEventListener('pointercancel', release);
   }
 
   /* ---------- 💾 합성 그림 ---------- */
@@ -18834,6 +19040,8 @@ main{flex:1 1 auto;min-height:0;display:block;padding:2px 12px 12px;position:rel
     var s = Math.max(140, Math.floor(Math.min(w, h)));
     stage.style.width = s + 'px';
     stage.style.height = s + 'px';
+    colZoomClamp();       /* 종이 크기가 바뀌면 확대 위치를 다시 가다듬는다 */
+    colZoomPaint();
   }
 
   /* ---------- 화면에 보일 때 ---------- */
@@ -18848,6 +19056,7 @@ main{flex:1 1 auto;min-height:0;display:block;padding:2px 12px 12px;position:rel
     }
     colFit();
     if (window.requestAnimationFrame) window.requestAnimationFrame(colFit);
+    colZoomReset(true);   /* 탭에 다시 들어오면 100% 로 */
     if (!COL.ready) colTryBuild();
     colPaintMons();
     colPaintColors();
@@ -18933,6 +19142,13 @@ main{flex:1 1 auto;min-height:0;display:block;padding:2px 12px 12px;position:rel
       colPaintProgress();
       toast('🗑️ 종이를 새로 폈어요');
     });
+    /* 🔍 확대 버튼 — 두 손가락이 익숙하지 않은 아이·PC 에서도 쉽게 */
+    var zin = $('#colZoomIn');
+    if (zin) zin.addEventListener('click', function () { colZoomStep(COL_ZSTEP); });
+    var zout = $('#colZoomOut');
+    if (zout) zout.addEventListener('click', function () { colZoomStep(1 / COL_ZSTEP); });
+    var zpct = $('#colZoomPct');
+    if (zpct) zpct.addEventListener('click', function () { colZoomReset(false); });
     var save = $('#colSave');
     if (save) save.addEventListener('click', function () { colAlbumSave(); });
     var alb = $('#colAlbumBtn');
@@ -19010,7 +19226,14 @@ main{flex:1 1 auto;min-height:0;display:block;padding:2px 12px 12px;position:rel
         actions: COL.actions.length,
         album: colAlbumLoad().length,
         mailTo: COL_MASTER ? colMailTarget() : 'master',
-        guest: COL_GUEST, master: COL_MASTER
+        guest: COL_GUEST, master: COL_MASTER,
+        /* 🔍 확대 상태 */
+        zoom: COL.zoom, tx: COL.tx, ty: COL.ty,
+        zmax: COL_ZMAX, zstep: COL_ZSTEP,
+        zoomLabel: (function () { var e = $('#colZoomPct'); return e ? e.textContent : ''; })(),
+        zoomed: COL.zoom > 1.0001,
+        zoomLayer: !!$('#colZoom'),
+        pinchable: (function () { var e = $('#colStage'); return !!e && getComputedStyle(e).touchAction.indexOf('none') >= 0; })()
       }));
     },
     enumerable: false
