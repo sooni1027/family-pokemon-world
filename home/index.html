@@ -347,6 +347,53 @@ body.open .pin,body.open .hint,body.open .summary{filter:blur(1.5px);opacity:.5;
 .ce-add button:active{background:#E4D8F8;}
 .ce-hint{font-size:10.7px;font-weight:650;color:#A79AB6;margin:9px 0 2px 2px;line-height:1.55;}
 
+/* ledger · 대출 현황 */
+.ltabs{display:flex;gap:5px;background:#F3ECFA;border:1px solid #EDE3FA;border-radius:15px;padding:4px;margin:2px 0 13px;}
+.ltab{flex:1;display:flex;align-items:center;justify-content:center;gap:5px;padding:9px 6px;border-radius:11px;font-size:12.4px;font-weight:820;color:#9A8AA9;letter-spacing:-0.03em;white-space:nowrap;transition:background .15s ease,color .15s ease;}
+.ltab.on{background:#fff;color:#5B3FD0;box-shadow:0 8px 16px -13px rgba(80,55,170,.95);}
+.ltab .n{min-width:17px;height:17px;padding:0 5px;border-radius:999px;background:#E9DFFB;color:#6A4FD4;font-size:10px;font-weight:850;display:inline-grid;place-items:center;}
+.ltab.on .n{background:#6A4FD4;color:#fff;}
+.lsum{background:linear-gradient(135deg,#F7F2FF,#FFF8F0);border:1px solid #EFE5FF;border-radius:20px;padding:14px 15px 13px;margin:0 0 12px;}
+.lsum-top{display:grid;grid-template-columns:1fr 1fr;gap:10px;}
+.lsum-cell{min-width:0;}
+.lsum-cell span{display:block;font-size:10.8px;font-weight:760;color:#9C8DA8;margin-bottom:4px;}
+.lsum-cell b{display:block;font-size:19px;font-weight:860;color:#3E3150;letter-spacing:-0.045em;line-height:1.1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.lsum-cell b i{font-style:normal;font-size:11.5px;font-weight:750;color:#8B7C99;margin-left:2px;}
+.lsum-cell.all{margin-top:11px;padding-top:11px;border-top:1px dashed #E6D9FB;}
+.lsum-cell.all b{font-size:17px;color:#5B3FD0;}
+.lsum-note{font-size:10.9px;font-weight:680;color:#9C8DA8;margin:8px 0 0;line-height:1.55;}
+.lsum-note b{font-weight:830;color:#6C52C7;}
+.loan{position:relative;background:#fff;border:1px solid #EFE7FA;border-radius:19px;padding:13px 13px 12px;margin:0 0 10px;box-shadow:0 14px 26px -24px rgba(80,55,140,.7);}
+.loan.paid{border-color:#D8EDE4;background:#FCFEFD;}
+.loan.fin{background:#FAF9FE;border-color:#EEE8F9;}
+.ln-top{display:flex;align-items:flex-start;justify-content:space-between;gap:8px;}
+.ln-nm{font-size:14.6px;font-weight:850;color:#3E3150;letter-spacing:-0.04em;line-height:1.35;min-width:0;}
+.ln-nm .em{font-size:13px;margin-right:3px;}
+.ln-btns{display:flex;gap:4px;flex:0 0 auto;}
+.ln-meta{font-size:11.6px;font-weight:700;color:#8B7C99;margin:7px 0 0;line-height:1.5;}
+.ln-meta b{font-weight:850;color:#51406A;}
+.ln-meta b.rest{color:#6A4FD4;}
+.ln-bar{height:8px;border-radius:999px;background:#F0E9FA;margin:8px 0 0;overflow:hidden;}
+.ln-bar i{display:block;height:100%;border-radius:999px;background:linear-gradient(90deg,#B49CF5,#6C4BDA);transition:width .35s ease;}
+.loan.paid .ln-bar i{background:linear-gradient(90deg,#7FD5BB,#2C8E76);}
+.ln-money{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 8px;margin:9px 0 0;font-size:11.8px;font-weight:720;color:#8B7C99;}
+.ln-money b{font-size:14.8px;font-weight:860;color:#3E3150;letter-spacing:-0.04em;}
+.ln-money .dot{color:#CFC2DD;}
+.ln-sub{font-size:11.2px;font-weight:680;color:#9C8DA8;margin:4px 0 0;line-height:1.55;}
+.ln-sub b{font-weight:830;color:#6C52C7;}
+.ln-memo{font-size:11px;font-weight:660;color:#8C7EA0;margin:6px 0 0;background:#F8F4FD;border-radius:9px;padding:5px 9px;display:inline-block;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+.ln-pay{margin:11px 0 0;border-top:1px dashed #EEE4FA;padding-top:10px;}
+.ln-link{display:flex;align-items:flex-start;gap:7px;font-size:11.3px;font-weight:740;color:#7B6A8E;line-height:1.45;margin:0 0 9px;cursor:pointer;}
+.ln-link input{-webkit-appearance:none;appearance:none;width:19px;height:19px;padding:0;margin:0;flex:0 0 auto;border:1.7px solid #CBB8F1;border-radius:6px;background:#fff no-repeat center/13px;transition:background-color .15s ease,border-color .15s ease;}
+.ln-link input:checked{background-color:#6E56D8;border-color:#6E56D8;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 10'><path d='M1 5.2 4.4 8.6 11 1.6' fill='none' stroke='%23fff' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/></svg>");}
+.ln-link em{font-style:normal;display:block;font-size:10.4px;font-weight:680;color:#A79AB6;margin-top:1px;}
+.ln-paybtn{width:100%;padding:11px 10px;border-radius:13px;background:linear-gradient(135deg,#7B5CE6,#5B3FD0);color:#fff;font-size:13px;font-weight:840;letter-spacing:-0.02em;box-shadow:0 14px 24px -18px rgba(90,60,190,.95);}
+.ln-paybtn:active{transform:translateY(1px);}
+.ln-paybtn.undo{background:#F2F8F5;color:#1F7D67;border:1px solid #CFE9DF;box-shadow:none;}
+.ln-done{margin:0;text-align:center;font-size:12px;font-weight:840;color:#1F7D67;background:#EDF8F3;border-radius:13px;padding:10px;}
+.ln-done + .ln-paybtn{margin-top:8px;}
+.ln-badge{display:inline-flex;align-items:center;gap:3px;background:#E8F7F0;color:#1F7D67;border-radius:999px;padding:3px 8px;font-size:10.4px;font-weight:820;vertical-align:2px;margin-left:5px;white-space:nowrap;}
+
 /* fridge / pantry */
 .chips{display:flex;gap:6px;margin:4px 0 12px;flex-wrap:wrap;}
 .fchip{padding:7px 12px;border-radius:999px;background:#F5F0FA;color:#8A76A8;font-size:11.8px;font-weight:760;}
@@ -567,6 +614,7 @@ body.open #toast{bottom:104px;}
      /home/schedule/<id>      {date,time,title,memo,cat,done,updatedAt}
      /home/ledger/<id>        {date,item,amount,major,majorName,minor,minorName,pay,updatedAt}
      /home/ledgerCats         {v,list:[{key,name,color,minors:[{key,name}]}],updatedAt}
+     /home/loans/<id>         {name,total,paid,amount,day,memo,lastPaid,links,updatedAt}
      /home/fridge/<id>        {name,place,exp,done,updatedAt}
      /home/meds/<id>          {name,use,exp,amount,updatedAt}
      /home/pantry/<id>        {name,qty,unit,min,updatedAt}
@@ -662,9 +710,9 @@ var MED_AMT = { enough:{n:'충분',c:'q-good'}, some:{n:'보통',c:'q-mid'}, low
 var TRIP_TAG = { trip:'나들이', event:'행사', travel:'여행' };
 
 /* ---------------- state ---------------- */
-var ALL = ['schedule','ledger','fridge','meds','pantry','travel.events','travel.checks'];
+var ALL = ['schedule','ledger','loans','fridge','meds','pantry','travel.events','travel.checks'];
 var S = {
-  schedule:{}, ledger:{}, fridge:{}, meds:{}, pantry:{},
+  schedule:{}, ledger:{}, loans:{}, fridge:{}, meds:{}, pantry:{},
   travel:{events:{},checks:{}},
   budget:{amount:800000,updatedAt:0},
   ledgerCats:{v:1,list:[],updatedAt:0},
@@ -675,20 +723,20 @@ var lastSync = '';
 var pulling = false;
 var writeTs = {};   /* 'coll/id' → 방금 내가 쓴 시각 (늦게 도착한 옛 스냅샷을 무시) */
 var ui = {
-  room:null, tab:{schedule:'today'}, month:'', filter:{fridge:'all', ledger:{pay:'all',major:'all'}},
-  form:{schedule:false,ledger:false,fridge:false,meds:false,pantry:false,travel:false,travelcheck:false},
-  edit:{meds:null,pantry:null,ledger:null}, budgetEdit:false, showDone:false, catsEdit:false,
-  hideNote:{}, formOpen:false, busy:false
+  room:null, tab:{schedule:'today', ledger:'spend'}, month:'', filter:{fridge:'all', ledger:{pay:'all',major:'all'}},
+  form:{schedule:false,ledger:false,loan:false,fridge:false,meds:false,pantry:false,travel:false,travelcheck:false},
+  edit:{meds:null,pantry:null,ledger:null,loan:null}, budgetEdit:false, showDone:false, catsEdit:false,
+  hideNote:{}, formOpen:false, busy:false, loanLink:{}
 };
 
 function blankState(){
-  return {schedule:{},ledger:{},fridge:{},meds:{},pantry:{},travel:{events:{},checks:{}},budget:{amount:800000,updatedAt:0},ledgerCats:{v:1,list:[],updatedAt:0},meta:{}};
+  return {schedule:{},ledger:{},loans:{},fridge:{},meds:{},pantry:{},travel:{events:{},checks:{}},budget:{amount:800000,updatedAt:0},ledgerCats:{v:1,list:[],updatedAt:0},meta:{}};
 }
 function obj(v){ return (v && typeof v === 'object' && !Array.isArray(v)) ? v : {}; }
 function normalize(raw){
   var o = blankState();
   if(!raw || typeof raw !== 'object') return o;
-  o.schedule = clean(raw.schedule); o.ledger = clean(raw.ledger);
+  o.schedule = clean(raw.schedule); o.ledger = clean(raw.ledger); o.loans = clean(raw.loans);
   o.fridge = clean(raw.fridge); o.meds = clean(raw.meds); o.pantry = clean(raw.pantry);
   var tr = obj(raw.travel);
   o.travel.events = clean(tr.events); o.travel.checks = clean(tr.checks);
@@ -903,7 +951,7 @@ function pushAll(){
 function stripIds(st){
   function c(m){ var o={}; Object.keys(m).forEach(function(k){ var v=Object.assign({},m[k]); delete v.id; o[k]=v; }); return o; }
   return {
-    schedule:c(st.schedule), ledger:c(st.ledger), fridge:c(st.fridge), meds:c(st.meds), pantry:c(st.pantry),
+    schedule:c(st.schedule), ledger:c(st.ledger), loans:c(st.loans), fridge:c(st.fridge), meds:c(st.meds), pantry:c(st.pantry),
     travel:{events:c(st.travel.events), checks:c(st.travel.checks)},
     budget:st.budget, ledgerCats:st.ledgerCats, meta:st.meta
   };
@@ -1157,6 +1205,11 @@ function subFor(room){
   }
   if(room === 'ledger'){
     if(ui.catsEdit) return '대분류·소분류 편집 · 저장돼요';
+    if(ui.tab.ledger === 'loan'){
+      var lns = list('loans'), sm = 0, sl = 0;
+      lns.forEach(function(l){ var c = loanCalc(l); if(c.remain > 0){ sm += c.amount; sl += c.left; } });
+      return '대출 ' + lns.length + '건 · 이번 달 상환 ' + won(sm) + '원 · 남은 원리금 ' + won(sl) + '원';
+    }
     var m = monthKey().split('-');
     return m[0] + '년 ' + (+m[1]) + '월 · 지출 ' + monthRows().length + '건 · ' + won(monthTotal()) + '원';
   }
@@ -1484,8 +1537,16 @@ function catsEditorBody(){
   h += '<div class="ce-hint">분류를 지우면 그 분류로 적어 둔 지출은 이름만 남아요. ✎로 다시 골라 주면 돼요.</div>';
   return h;
 }
+function ledgerTabs(){
+  var n = list('loans').length;
+  return '<div class="ltabs">' +
+    '<button type="button" class="ltab' + (ui.tab.ledger !== 'loan' ? ' on' : '') + '" data-act="ltab" data-v="spend">📒 지출 내역</button>' +
+    '<button type="button" class="ltab' + (ui.tab.ledger === 'loan' ? ' on' : '') + '" data-act="ltab" data-v="loan">🏦 대출 현황' + (n ? '<span class="n">' + n + '</span>' : '') + '</button>' +
+  '</div>';
+}
 function ledgerBody(){
   if(ui.catsEdit) return catsEditorBody();
+  if(ui.tab.ledger === 'loan') return ledgerTabs() + loansBody();
   var m = monthKey(), sp = m.split('-');
   var all = monthRows().sort(function(a,b){
     return (String(b.date || '')).localeCompare(String(a.date || '')) || ((+b.updatedAt || 0) - (+a.updatedAt || 0));
@@ -1499,7 +1560,7 @@ function ledgerBody(){
   var fl = ui.filter.ledger;
   var cl = cats();
 
-  var h = '<div class="mbar">' +
+  var h = ledgerTabs() + '<div class="mbar">' +
     '<button type="button" data-act="month" data-d="-1" aria-label="이전 달">‹</button>' +
     '<div class="mlbl">' + sp[0] + '년 ' + (+sp[1]) + '월</div>' +
     '<button type="button" data-act="month" data-d="1" aria-label="다음 달">›</button>' +
@@ -1606,6 +1667,170 @@ function ledgerBody(){
       h += '<div class="list">' + shown.map(ledgerRow).join('') + '</div>';
     }
   }
+  return h;
+}
+
+/* ---------------- ledger · 대출 현황 ---------------- */
+function payMonth(){ return today().slice(0,7); }
+function loanCalc(l){
+  l = l || {};
+  var total = Math.max(0, Math.round(+l.total || 0));
+  var paid = Math.min(total, Math.max(0, Math.round(+l.paid || 0)));
+  var remain = Math.max(0, total - paid);
+  var amount = Math.max(0, Math.round(+l.amount || 0));
+  var day = Math.min(31, Math.max(1, Math.round(+l.day || 1)));
+  var paidThis = String(l.lastPaid || '') === payMonth();
+  return {total:total, paid:paid, remain:remain, amount:amount, day:day, paidThis:paidThis,
+    pct: total ? Math.min(100, Math.round(paid / total * 100)) : 0,
+    left: remain * amount,
+    maturity: loanMaturity(remain, paidThis)};
+}
+/* 남은 회차와 이번 달 납입 여부로 예상 만기를 계산 (납입은 이번 달부터 시작한다고 본다) */
+function loanMaturity(remain, paidThis){
+  if(!(remain > 0)) return '';
+  var b = payMonth().split('-');
+  var d = new Date(+b[0], (+b[1]) - 1 + Math.max(0, remain - (paidThis ? 0 : 1)), 1);
+  return d.getFullYear() + '년 ' + (d.getMonth() + 1) + '월';
+}
+function loanCat(){
+  var cl = cats(), maj = null, min = null;
+  cl.forEach(function(m){ if(!maj && (m.key === 'fixed' || m.name === '고정·금융')) maj = m; });
+  if(!maj) cl.forEach(function(m){ if(!maj && String(m.name).indexOf('고정') >= 0) maj = m; });
+  if(maj) (maj.minors || []).forEach(function(q){ if(!min && (q.key === 'loan' || q.name === '대출금')) min = q; });
+  return {maj:maj, min:min};
+}
+/* 이번 달 납입 +1 · (원하면) 가계부 지출에 한 건 같이 적는다 */
+function loanPay(id, link){
+  var l = items('loans')[id];
+  if(!l) return;
+  var c = loanCalc(l);
+  if(c.remain <= 0){ toast('이미 다 갚은 대출이에요'); return; }
+  if(c.paidThis){ toast('이번 달은 이미 납입했어요'); return; }
+  var mk = payMonth();
+  var links = Object.assign({}, l.links || {});
+  var note = '';
+  if(link){
+    var lc = loanCat();
+    if(lc.maj){
+      var ex = null;
+      list('ledger').forEach(function(x){ if(!ex && x.loanId === id && x.payMonth === mk) ex = x; });
+      if(ex){
+        links[mk] = ex.id;
+        note = ' · 가계부에 이미 적혀 있어요';
+      }else{
+        var eid = newId();
+        put('ledger', eid, {
+          date: today(), item: (l.name || '대출') + ' 상환', amount: c.amount,
+          major: lc.maj.key, majorName: lc.maj.name,
+          minor: lc.min ? lc.min.key : '', minorName: lc.min ? lc.min.name : '',
+          pay: 'bank', loanId: id, payMonth: mk
+        });
+        links[mk] = eid;
+        note = ' · 가계부에도 적었어요';
+      }
+    }else{
+      note = ' · 가계부에 “고정·금융”이 없어 지출은 못 적었어요';
+    }
+  }
+  put('loans', id, Object.assign({}, l, {paid: c.paid + 1, lastPaid: mk, lastPaidAt: today(), linked: !!link, links: links}));
+  toast('이번 달 납입 완료 · 잔여 ' + (c.remain - 1) + '회' + note, '되돌리기', function(){ loanUnpay(id, true); });
+}
+/* 이번 달 납입 되돌리기 — 회차 -1, 같이 적은 가계부 지출은 그것만 지운다 */
+function loanUnpay(id, silent){
+  var l = items('loans')[id];
+  if(!l) return;
+  var mk = payMonth();
+  if(String(l.lastPaid || '') !== mk){ toast('이번 달 납입 기록이 없어요'); return; }
+  var links = Object.assign({}, l.links || {});
+  var eid = links[mk];
+  delete links[mk];
+  var next = Object.assign({}, l, {paid: Math.max(0, (+l.paid || 0) - 1), lastPaid:'', lastPaidAt:'', links: links});
+  put('loans', id, next);
+  var ent = eid && items('ledger')[eid];
+  if(ent && ent.loanId === id) del('ledger', eid, true);
+  if(!silent) toast('이번 달 납입을 되돌렸어요 · 잔여 ' + loanCalc(next).remain + '회', '다시 납입', function(){ loanPay(id, l.linked !== false); });
+}
+function loanForm(x){
+  x = x || {};
+  var eid = x.id || '';
+  var v = function(k, d){ return (x[k] != null && x[k] !== '') ? x[k] : (d == null ? '' : d); };
+  return '<form class="form" data-form="loan"' + (eid ? ' data-id="' + eid + '"' : '') + '>' +
+    (eid ? '<div class="fnote">✎ ' + esc(x.name || '') + ' 고치는 중</div>' : '') +
+    '<label><span class="flbl">대출 이름</span><input name="name" maxlength="30" placeholder="예) 주택담보대출 · 자동차 할부" value="' + esc(x.name || '') + '" required></label>' +
+    '<div class="fl">' +
+      '<label><span class="flbl">총 회차</span><input name="total" inputmode="numeric" placeholder="예) 360" value="' + esc(v('total')) + '"></label>' +
+      '<label><span class="flbl">지금까지 낸 회차</span><input name="paid" inputmode="numeric" placeholder="예) 12" value="' + esc(v('paid', 0)) + '"></label>' +
+    '</div>' +
+    '<div class="fl">' +
+      '<label><span class="flbl">월 상환액(원)</span><input name="amount" inputmode="numeric" placeholder="예) 850000" value="' + esc(v('amount')) + '"></label>' +
+      '<label><span class="flbl">매월 납입일</span><input name="day" inputmode="numeric" placeholder="예) 25" value="' + esc(v('day', 25)) + '"></label>' +
+    '</div>' +
+    '<label><span class="flbl">메모 (선택)</span><input name="memo" maxlength="40" placeholder="예) 국민은행 주거래 계좌" value="' + esc(x.memo || '') + '"></label>' +
+    '<div class="fnote">남은 회차·진행률·예상 만기는 저장하면 자동으로 계산해 둬요.</div>' +
+    '<div class="fbtns"><button type="button" class="btn b2" data-act="formcancel">취소</button>' +
+    '<button type="submit" class="btn b1">' + (eid ? '고치기' : '저장') + '</button></div>' +
+  '</form>';
+}
+function loanCard(l, c){
+  var done = c.remain <= 0;
+  var mkLabel = (+payMonth().split('-')[1]) + '월';
+  return '<div class="loan' + (done ? ' fin' : c.paidThis ? ' paid' : '') + '">' +
+    '<div class="ln-top"><div class="ln-nm"><span class="em">🏦</span>' + esc(l.name || '대출') +
+      (c.paidThis && !done ? '<span class="ln-badge">✓ ' + mkLabel + ' 납입 완료</span>' : '') + '</div>' +
+      '<div class="ln-btns">' +
+        '<button type="button" class="ib" data-act="loanedit" data-id="' + l.id + '" aria-label="수정">✎</button>' +
+        '<button type="button" class="ib del" data-act="del" data-coll="loans" data-id="' + l.id + '" aria-label="삭제">✕</button>' +
+      '</div></div>' +
+    '<div class="ln-meta">' + c.total + '회 중 <b>' + c.paid + '회</b> 납입 · ' +
+      (done ? '<b class="rest">다 갚았어요</b>' : '잔여 <b class="rest">' + c.remain + '회</b>') + ' · ' + c.pct + '%</div>' +
+    '<div class="ln-bar"><i style="width:' + c.pct + '%"></i></div>' +
+    '<div class="ln-money">월 <b>' + won(c.amount) + '</b>원 <span class="dot">·</span> 매월 ' + c.day + '일 납입</div>' +
+    '<div class="ln-sub">' + (done ? '상환 완료 · 그동안 낸 원금 <b>' + won(c.paid * c.amount) + '원</b>'
+      : '예상 만기 <b>' + c.maturity + '</b> · 남은 원리금 <b>' + won(c.left) + '원</b>') + '</div>' +
+    (l.memo ? '<div class="ln-memo">' + esc(l.memo) + '</div>' : '') +
+    '<div class="ln-pay">' +
+      (done
+        ? '<div class="ln-done">🎉 다 갚았어요</div>' +
+          (c.paidThis ? '<button type="button" class="ln-paybtn undo" data-act="loanunpay" data-id="' + l.id + '">↩ 마지막 납입 취소</button>' : '')
+        : c.paidThis
+          ? '<button type="button" class="ln-paybtn undo" data-act="loanunpay" data-id="' + l.id + '">↩ 이번 달 납입 취소</button>'
+          : '<label class="ln-link"><input type="checkbox" data-link="' + l.id + '"' + (ui.loanLink[l.id] === false ? '' : ' checked') + '>' +
+            '<span>가계부 지출에도 같이 적기<em>고정·금융 › 대출금 · 🏦 계좌 · ' + won(c.amount) + '원</em></span></label>' +
+            '<button type="button" class="ln-paybtn" data-act="loanpay" data-id="' + l.id + '">✓ 이번 달 납입</button>') +
+    '</div></div>';
+}
+function loansBody(){
+  var ls = list('loans');
+  var calc = {}, sumMonth = 0, sumLeft = 0, doneThis = 0, active = 0;
+  ls.forEach(function(l){
+    var c = loanCalc(l); calc[l.id] = c;
+    if(c.remain > 0){ active++; sumMonth += c.amount; sumLeft += c.left; if(c.paidThis) doneThis++; }
+  });
+  var h = '<div class="lsum">' +
+    '<div class="lsum-top">' +
+      '<div class="lsum-cell"><span>등록된 대출</span><b>' + ls.length + '<i>건</i></b></div>' +
+      '<div class="lsum-cell"><span>이번 달 상환 예정</span><b>' + won(sumMonth) + '<i>원</i></b></div>' +
+    '</div>' +
+    '<div class="lsum-cell all"><span>전체 남은 상환 원리금</span><b>' + won(sumLeft) + '<i>원</i></b></div>' +
+    '<div class="lsum-note">' + (ls.length
+      ? '이번 달 납입 완료 <b>' + doneThis + '/' + active + '건</b> · 월 상환액 × 남은 회차로 계산했어요'
+      : '대출을 넣으면 <b>이번 달 상환액</b>과 <b>남은 원리금</b>을 자동으로 계산해 둬요.') + '</div>' +
+  '</div>';
+  if(ui.form.loan){
+    var src = ui.edit.loan && items('loans')[ui.edit.loan];
+    h += loanForm(src ? Object.assign({id:ui.edit.loan}, src) : {});
+  }
+  if(!ls.length){
+    h += emptyBox('🏦', '등록된 대출이 없어요', '아래 <b>+ 대출 추가</b>로 총 회차·월 상환액을 넣으면 <b>잔여 회차·만기</b>를 계산해 둬요.');
+    return h;
+  }
+  ls.slice().sort(function(a,b){
+    var ca = calc[a.id], cb = calc[b.id];
+    var ra = ca.remain > 0 ? 0 : 1, rb = cb.remain > 0 ? 0 : 1;
+    if(ra !== rb) return ra - rb;
+    if(ca.paidThis !== cb.paidThis) return ca.paidThis ? 1 : -1;
+    return ca.day - cb.day;
+  }).forEach(function(l){ h += loanCard(l, calc[l.id]); });
   return h;
 }
 
@@ -1833,6 +2058,8 @@ function footFor(room){
   if(ui.form[room]) return '';
   if(room === 'ledger'){
     if(ui.catsEdit) return '<button type="button" class="btn b2" data-act="catsback">다 됐어요</button>';
+    if(ui.form.loan) return '';
+    if(ui.tab.ledger === 'loan') return '<button type="button" class="btn b1" data-act="form" data-form="loan">+ 대출 추가</button>';
     return '<button type="button" class="btn b1" data-act="form" data-form="ledger">+ 지출 추가</button>';
   }
   if(room === 'schedule') return '<button type="button" class="btn b1" data-act="form" data-form="schedule">+ 일정 추가</button>';
@@ -1871,7 +2098,7 @@ function renderAll(){
 }
 function openRoom(room){
   ui.room = room;
-  if(room === 'ledger'){ monthKey(); ui.catsEdit = false; }
+  if(room === 'ledger'){ monthKey(); ui.catsEdit = false; ui.tab.ledger = 'spend'; }
   document.body.classList.add('open');
   var body = document.getElementById('shBody');
   body.innerHTML = '';
@@ -1881,7 +2108,7 @@ function openRoom(room){
 function closeRoom(){
   ui.room = null;
   ui.formOpen = false;
-  ui.edit.meds = null; ui.edit.pantry = null; ui.edit.ledger = null; ui.budgetEdit = false; ui.catsEdit = false;
+  ui.edit.meds = null; ui.edit.pantry = null; ui.edit.ledger = null; ui.edit.loan = null; ui.budgetEdit = false; ui.catsEdit = false;
   Object.keys(ui.form).forEach(function(k){ ui.form[k] = false; });
   document.body.classList.remove('open');
 }
@@ -1918,6 +2145,32 @@ document.addEventListener('click', function(e){
   if(act === 'tab'){
     ui.tab.schedule = el.getAttribute('data-tab');
     renderSheet(); return;
+  }
+  if(act === 'ltab'){
+    var ltv = el.getAttribute('data-v');
+    if(ltv === ui.tab.ledger) return;
+    ui.tab.ledger = ltv;
+    Object.keys(ui.form).forEach(function(k){ ui.form[k] = false; });
+    ui.formOpen = false; ui.edit.loan = null; ui.edit.ledger = null;
+    renderSheet(); return;
+  }
+  if(act === 'loanpay'){
+    var lpid = el.getAttribute('data-id');
+    var lchk = document.querySelector('input[data-link="' + lpid + '"]');
+    loanPay(lpid, lchk ? lchk.checked : true);
+    return;
+  }
+  if(act === 'loanunpay'){ loanUnpay(el.getAttribute('data-id')); return; }
+  if(act === 'loanedit'){
+    var lnid = el.getAttribute('data-id');
+    if(!items('loans')[lnid]) return;
+    ui.edit.loan = lnid;
+    Object.keys(ui.form).forEach(function(k){ ui.form[k] = false; });
+    ui.form.loan = true; ui.formOpen = true;
+    renderSheet();
+    var lnf = document.querySelector('#shBody form[data-form="loan"] input[name="name"]');
+    if(lnf) setTimeout(function(){ try{ lnf.focus({preventScroll:true}); }catch(err){} }, 60);
+    return;
   }
   if(act === 'month'){
     var d = +el.getAttribute('data-d');
@@ -2013,7 +2266,8 @@ document.addEventListener('click', function(e){
     if(f !== 'meds') ui.edit.meds = null;
     if(f !== 'pantry') ui.edit.pantry = null;
     if(f !== 'ledger') ui.edit.ledger = null;
-    if(f === 'ledger') ui.catsEdit = false;
+    if(f !== 'loan') ui.edit.loan = null;
+    if(f === 'ledger' || f === 'loan') ui.catsEdit = false;
     renderSheet();
     var first = document.querySelector('#shBody form[data-form="' + f + '"] input');
     if(first) setTimeout(function(){ try{ first.focus({preventScroll:true}); }catch(err){ first.focus(); } }, 60);
@@ -2021,7 +2275,7 @@ document.addEventListener('click', function(e){
   }
   if(act === 'formcancel'){
     Object.keys(ui.form).forEach(function(k){ ui.form[k] = false; });
-    ui.formOpen = false; ui.edit.meds = null; ui.edit.pantry = null; ui.edit.ledger = null; ui.budgetEdit = false;
+    ui.formOpen = false; ui.edit.meds = null; ui.edit.pantry = null; ui.edit.ledger = null; ui.edit.loan = null; ui.budgetEdit = false;
     renderSheet(); return;
   }
   if(act === 'edit'){
@@ -2109,6 +2363,27 @@ document.addEventListener('submit', function(e){
     ui.form.ledger = false; ui.formOpen = false; ui.edit.ledger = null;
     renderSheet();
     toast((leid ? '고쳤어요 · ' : '지출을 적었어요 · ') + PAY[payv].e + ' ' + PAY[payv].n + ' ' + won(amt) + '원');
+    return;
+  }
+  if(kind === 'loan'){
+    var lnm = g('name');
+    if(!lnm){ toast('대출 이름을 적어 주세요'); return; }
+    var ltot = parseInt(String(g('total')).replace(/[^0-9]/g,''), 10) || 0;
+    if(ltot < 1){ toast('총 회차를 숫자로 적어 주세요'); return; }
+    var lpaid = parseInt(String(g('paid')).replace(/[^0-9]/g,''), 10) || 0;
+    if(lpaid > ltot){ toast('낸 회차가 총 회차(' + ltot + '회)보다 많아요'); return; }
+    var lamt = parseInt(String(g('amount')).replace(/[^0-9]/g,''), 10) || 0;
+    if(lamt < 1){ toast('월 상환액을 숫자로 적어 주세요'); return; }
+    var lday = parseInt(String(g('day')).replace(/[^0-9]/g,''), 10) || 1;
+    lday = Math.min(31, Math.max(1, lday));
+    var leid2 = f.getAttribute('data-id');
+    var baseL = leid2 && items('loans')[leid2] ? items('loans')[leid2] : {};
+    put('loans', leid2 || newId(), Object.assign({}, baseL, {
+      name:lnm, total:ltot, paid:lpaid, amount:lamt, day:lday, memo:g('memo')
+    }));
+    ui.form.loan = false; ui.formOpen = false; ui.edit.loan = null;
+    renderSheet();
+    toast((leid2 ? '고쳤어요' : '대출을 등록했어요') + ' · 잔여 ' + (ltot - lpaid) + '회');
     return;
   }
   if(kind === 'catminor'){
@@ -2209,6 +2484,10 @@ document.addEventListener('input', function(e){
 document.addEventListener('change', function(e){
   var t = e.target;
   if(!t || !t.getAttribute) return;
+
+  /* 대출 카드의 '가계부 지출에도 같이 적기' 체크 상태 기억 */
+  var lbk = t.getAttribute('data-link');
+  if(lbk){ ui.loanLink[lbk] = !!t.checked; return; }
 
   /* 대분류를 고르면 소분류 선택지가 바로 따라온다 */
   if(t.getAttribute('data-sel') === 'major'){
