@@ -465,71 +465,114 @@ body.open #toast{bottom:104px;}
 
 /* ================= 💜 순이 비서실 (hero) ================= */
 .sooniro{
-  position:absolute;z-index:6;right:38px;top:100px;
-  display:flex;align-items:stretch;gap:13px;
-  width:min(640px, calc(100vw - 500px));
-  padding:11px 13px 11px 11px;border-radius:26px;
-  background:linear-gradient(126deg,#FFFCF7 0%,#F8F0FF 48%,#FFF2E3 100%);
-  border:1px solid #F6ECFF;
-  box-shadow:0 30px 56px -36px rgba(88,58,120,.9),0 1px 0 rgba(255,255,255,.95) inset;
+  --room:250px;--leftw:340px;
+  position:absolute;z-index:6;
+  display:flex;align-items:stretch;gap:14px;
 }
-.sr-photo{
-  position:relative;flex:0 0 auto;width:116px;border-radius:18px;overflow:hidden;
-  background:#F2EBFF;box-shadow:inset 0 0 0 1px rgba(255,255,255,.7);
+.sr-left{display:flex;flex-direction:column;justify-content:space-between;gap:10px;
+  width:var(--leftw);height:var(--room);min-width:0;}
+
+/* 말풍선 */
+.sr-bubble{
+  position:relative;min-width:0;flex:0 1 auto;min-height:0;
+  padding:11px 14px 12px;border-radius:20px;
+  background:rgba(255,255,255,.94);border:1px solid #fff;
+  box-shadow:0 22px 42px -32px rgba(88,58,120,.85),0 1px 0 rgba(255,255,255,.9) inset;
 }
-.sr-photo img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 44%;}
-.sr-live{
-  position:absolute;left:5px;bottom:5px;display:flex;align-items:center;gap:4px;
-  padding:3px 6px;border-radius:999px;background:rgba(255,255,255,.93);
-  font-size:8.8px;font-weight:820;color:#1F7D67;white-space:nowrap;letter-spacing:-0.02em;
-  box-shadow:0 5px 10px -7px rgba(30,90,70,.75);
+.sr-bubble::after{
+  content:"";position:absolute;right:-7px;top:44%;width:13px;height:13px;
+  background:rgba(255,255,255,.94);border-right:1px solid #fff;border-top:1px solid #fff;
+  transform:rotate(45deg);
 }
-.sr-live i{width:5px;height:5px;border-radius:50%;background:#22B573;box-shadow:0 0 0 2.4px rgba(34,181,115,.2);animation:srPulse 2.6s ease-in-out infinite;flex:0 0 auto;}
+.sr-eyebrow{display:flex;align-items:center;gap:5px;font-size:9.6px;font-weight:830;color:#9A7DDE;letter-spacing:.03em;}
+.sr-dot{width:5.5px;height:5.5px;border-radius:50%;background:#22B573;box-shadow:0 0 0 2.6px rgba(34,181,115,.2);animation:srPulse 2.6s ease-in-out infinite;flex:0 0 auto;}
 @keyframes srPulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.45;transform:scale(.82)}}
-.sr-panel{min-width:0;flex:1 1 auto;display:flex;flex-direction:column;justify-content:center;}
-.sr-eyebrow{display:flex;align-items:center;gap:4px;font-size:9.8px;font-weight:830;color:#9A7DDE;letter-spacing:.03em;}
-.sr-hi{margin-top:1px;font-size:15.2px;font-weight:850;color:#3B2C4E;letter-spacing:-0.042em;line-height:1.24;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
-.sr-lines{display:flex;flex-direction:column;gap:1px;margin-top:5px;}
-.sr-row{
-  display:flex;align-items:center;gap:6px;width:100%;text-align:left;
-  padding:3px 6px 3px 4px;border-radius:10px;color:#5C4B6C;
-  font-size:11.7px;font-weight:640;letter-spacing:-0.028em;line-height:1.45;
-  transition:background .12s ease;
-}
-.sr-row:hover{background:#F5EEFF;}
-.sr-row:active{background:#EFE5FF;}
-.sr-row .sr-ic{width:16px;height:16px;border-radius:6px;display:grid;place-items:center;font-size:10.4px;flex:0 0 auto;background:#F1E9FF;line-height:1;}
-.sr-row .sr-ic.mnt{background:#E4F7EF;}
-.sr-row .sr-ic.amb{background:#FFF1DF;}
-.sr-row .sr-t{min-width:0;flex:0 1 auto;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
-.sr-row .sr-t b{font-weight:830;color:#392C47;}
-.sr-row .sr-t b.hot{color:#E2455F;}
-.sr-row .sr-t b.ok{color:#1B9C79;}
-.sr-row .sr-t b.warm{color:#C4741E;}
-.sr-row .sr-pill{flex:0 0 auto;margin-left:4px;padding:2px 6px;border-radius:999px;background:#FFE6EC;color:#D2274A;font-size:9.4px;font-weight:850;letter-spacing:-0.01em;line-height:1.1;}
-.sr-row .sr-pill.n{background:#F0E9FA;color:#7E6E92;}
-.sr-row .sr-go{flex:0 0 auto;margin-left:auto;color:#CBB9DE;font-size:11px;font-weight:800;}
-.sr-chips{display:flex;flex-wrap:wrap;gap:4px;margin:4px 0 0 2px;}
-.sr-chip{
-  display:inline-flex;align-items:center;gap:3px;padding:3.5px 8px;border-radius:999px;
-  background:#F3EDFF;color:#7A66A6;font-size:9.9px;font-weight:750;white-space:nowrap;letter-spacing:-0.02em;
-}
-.sr-chip b{font-weight:850;color:#5B3FBE;}
-.sr-chip:active{background:#EBE0FF;}
-.sr-chip.amb{background:#FFF3E2;color:#A8690F;}
-.sr-chip.amb b{color:#B4630D;}
-.sr-chip.mnt{background:#E8F7F0;color:#1F7D67;}
-.sr-brief{background:#F7F2FF;border:1px dashed #DCCBFA;border-radius:11px;padding:5px 8px;margin:0 0 3px;font-size:10.6px;font-weight:640;color:#6F5C90;line-height:1.5;}
-.sr-brief .bh{font-size:9.6px;font-weight:840;color:#8B6FD8;letter-spacing:.02em;margin-bottom:2px;}
+.sr-hi{margin-top:3px;font-size:15px;font-weight:850;color:#3B2C4E;letter-spacing:-0.042em;line-height:1.26;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.sr-sum{margin-top:5px;font-size:11.2px;font-weight:640;color:#6B5A7A;line-height:1.5;letter-spacing:-0.02em;
+  display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;}
+.sr-sum b{font-weight:830;color:#392C47;}
+.sr-sum b.hot{color:#E2455F;}
+.sr-sum b.warm{color:#C4741E;}
+.sr-sum b.good{color:#1B9C79;}
+.sr-sum b.cool{color:#7B5CE6;}
+.sr-sum .sep{color:#D2C4DE;margin:0 5px;}
+.sr-brief{background:#F7F2FF;border:1px dashed #DCCBFA;border-radius:11px;padding:5px 8px;margin-top:6px;font-size:10.4px;font-weight:640;color:#6F5C90;line-height:1.5;overflow:hidden;}
+.sr-brief .bh{font-size:9.4px;font-weight:840;color:#8B6FD8;letter-spacing:.02em;margin-bottom:2px;}
 .sr-brief .bl{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
 .sr-brief .bl b{color:#5B3FBE;font-weight:820;}
 
-/* 가로가 좁은 태블릿 세로 화면(701~999px)에서는 히어로를 요약 줄 아래로 내려 폭을 준다 */
-@media (min-width:701px) and (max-width:999px) and (orientation:portrait){
-  .sooniro{left:38px;right:38px;top:218px;width:auto;}
-  .sr-photo{width:150px;}
-  .sr-hi{font-size:16.5px;}
-  .sr-row{font-size:12.4px;}
+/* 큰 토끼 방 — 낮은 크림 배경과 자연스럽게 이어지고, 오후·밤은 액자처럼 */
+.sr-stage{position:relative;flex:0 0 auto;width:var(--room);height:var(--room);border-radius:26px;}
+.sr-stage img{display:block;width:100%;height:100%;object-fit:contain;}
+.sooniro[data-mode="day"] .sr-stage{border-radius:0;background:#FDF6E9;}
+.sooniro[data-mode="day"] .sr-stage img{mix-blend-mode:multiply;}
+.sooniro[data-mode="sunset"] .sr-stage,
+.sooniro[data-mode="night"] .sr-stage{
+  overflow:hidden;
+  box-shadow:0 34px 60px -36px rgba(42,22,58,.9),0 10px 22px -16px rgba(42,22,58,.55),inset 0 0 0 1px rgba(255,255,255,.14);
+}
+.sr-mode{
+  position:absolute;right:10px;bottom:10px;z-index:2;display:flex;align-items:center;gap:3px;
+  padding:4px 9px;border-radius:999px;background:rgba(255,255,255,.94);
+  font-size:9.6px;font-weight:820;color:#6C5A82;white-space:nowrap;letter-spacing:-0.01em;
+  box-shadow:0 8px 16px -10px rgba(50,30,70,.7);transition:transform .12s ease;
+}
+.sr-mode:active{transform:scale(.95);}
+.sooniro[data-mode="night"] .sr-mode{background:rgba(48,38,64,.74);color:#F3EAFF;box-shadow:0 8px 18px -10px rgba(10,5,20,.9);}
+.sooniro[data-mode="sunset"] .sr-mode{background:rgba(255,250,244,.94);color:#8A5230;}
+
+/* 4칸 원형 아이콘 상태 바 */
+.sr-bar{
+  flex:0 0 auto;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;
+  padding:8px 4px 7px;border-radius:22px;
+  background:rgba(255,255,255,.94);border:1px solid #fff;
+  box-shadow:0 20px 38px -30px rgba(88,58,120,.85),0 1px 0 rgba(255,255,255,.9) inset;
+}
+.sr-cell{display:flex;flex-direction:column;align-items:center;gap:3px;padding:5px 1px 4px;border-radius:15px;min-width:0;
+  transition:background .12s ease;}
+.sr-cell:hover{background:#F8F3FF;}
+.sr-cell:active{background:#F1E8FF;}
+.sr-ico{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;flex:0 0 auto;font-size:15px;line-height:1;}
+.sr-ico svg{width:17px;height:17px;fill:none;stroke-width:1.85;stroke-linecap:round;stroke-linejoin:round;}
+.sr-ico.lav{background:linear-gradient(150deg,#F1E9FF,#E2D5FF);}
+.sr-ico.lav svg{stroke:#7B5CE6;}
+.sr-ico.mnt{background:linear-gradient(150deg,#E4F8F0,#CFF0E2);}
+.sr-ico.mnt svg{stroke:#1B9C79;}
+.sr-ico.amb{background:linear-gradient(150deg,#FFF2E0,#FFE3C0);}
+.sr-ico.amb svg{stroke:#D0801F;}
+.sr-ico.ros{background:linear-gradient(150deg,#FFEDF1,#FFD9E2);}
+.sr-ico.ros svg{stroke:#E2476A;}
+.sr-v{font-size:10.8px;font-weight:840;color:#3B2C4E;letter-spacing:-0.035em;white-space:nowrap;
+  max-width:100%;overflow:hidden;text-overflow:ellipsis;}
+.sr-v.hot{color:#E2455F;}
+.sr-v.warm{color:#C4741E;}
+.sr-v.good{color:#1B9C79;}
+.sr-v.cool{color:#7B5CE6;}
+.sr-lab{font-size:9.1px;font-weight:720;color:#A291AE;letter-spacing:-0.01em;}
+
+/* 알림 시트 */
+.item.ai{width:100%;text-align:left;align-items:center;}
+.item.ai .r-main{display:block;}
+.item.ai .r-t,.item.ai .r-s{display:block;}
+.item.ai .sr-go{flex:0 0 auto;margin-left:auto;color:#CBB9DE;font-size:15px;font-weight:800;}
+.item.ai:active{background:#F3EAFF;}
+
+/* desktop hero position — JS(fitSooniro)가 hero-side / hero-portrait 를 붙인다 */
+@media (min-width:701px){
+  .sooniro.hero-side{right:38px;top:96px;}
+  .sooniro.hero-portrait{left:50%;top:214px;transform:translateX(-50%);}
+  /* 좁은 말풍선 안에 브리핑은 제목 없이 두 줄까지만 */
+  .sr-brief .bh{display:none;}
+  .sr-brief .bl:nth-child(n+4){display:none;}
+  .sr-eyebrow{font-size:10.2px;}
+  .sr-hi{font-size:16.2px;margin-top:4px;}
+  .sr-sum{font-size:11.9px;margin-top:6px;}
+  .sr-v{font-size:11.4px;}
+  .sr-lab{font-size:9.6px;}
+  .sr-ico{width:37px;height:37px;}
+  .sr-ico svg{width:18px;height:18px;}
+  .sr-cell{padding:6px 1px 5px;}
 }
 
 /* ================= phone ================= */
@@ -547,30 +590,29 @@ body.open #toast{bottom:104px;}
   .tapchip{display:none;}
   .syncchip{font-size:9.6px;padding:4px 8px;}
 
-  .summary{
-    position:static;margin:9px 16px 0;display:flex;border-radius:17px;
-    padding:8px 12px;gap:9px;box-shadow:0 14px 30px -26px rgba(90,60,120,.8);
-  }
-  .summary .sav{width:23px;height:23px;font-size:11px;}
-  .summary .txt{font-size:10.9px;white-space:normal;line-height:1.5;letter-spacing:-0.03em;}
-  .summary .sep{margin:0 4px;}
+  .summary{display:none;}
 
   .sooniro{
-    position:static;right:auto;top:auto;width:auto;margin:8px 16px 0;
-    flex-direction:column;gap:9px;padding:9px;border-radius:22px;
-    box-shadow:0 20px 38px -30px rgba(88,58,120,.8),0 1px 0 rgba(255,255,255,.95) inset;
+    position:static;right:auto;top:auto;left:auto;transform:none;
+    margin:8px 14px 0;flex-direction:column;gap:9px;
   }
-  .sr-photo{width:100%;height:112px;border-radius:16px;}
-  .sr-photo img{object-position:50% 44%;}
-  .sr-live{left:7px;bottom:7px;font-size:9.2px;padding:3px 7px;}
-  .sr-panel{justify-content:flex-start;}
-  .sr-eyebrow{font-size:9.4px;}
-  .sr-hi{font-size:16px;white-space:normal;line-height:1.3;}
-  .sr-lines{margin-top:6px;gap:2px;}
-  .sr-row{padding:4px 6px 4px 5px;font-size:12.1px;line-height:1.5;}
-  .sr-row .sr-ic{width:17px;height:17px;font-size:10px;}
-  .sr-chips{margin-top:5px;}
-  .sr-chip{font-size:10.2px;padding:4px 8px;}
+  .sr-left{display:contents;}
+  .sr-bubble{order:1;padding:12px 15px 13px;border-radius:22px;}
+  .sr-bubble::after{right:auto;left:47%;top:auto;bottom:-6.5px;
+    border:0;border-right:1px solid #fff;border-bottom:1px solid #fff;}
+  .sr-eyebrow{font-size:9.8px;}
+  .sr-hi{font-size:16.2px;margin-top:4px;white-space:normal;}
+  .sr-sum{font-size:11.5px;margin-top:6px;-webkit-line-clamp:4;}
+  .sr-brief{font-size:10.6px;max-height:none;}
+  .sr-stage{order:2;width:100%;height:auto;aspect-ratio:1/1;border-radius:26px;}
+  .sooniro[data-mode="day"] .sr-stage{border-radius:0;}
+  .sr-mode{right:9px;bottom:9px;font-size:10px;padding:4px 10px;}
+  .sr-bar{order:3;padding:9px 4px 8px;border-radius:24px;box-shadow:0 18px 34px -28px rgba(88,58,120,.8),0 1px 0 rgba(255,255,255,.9) inset;}
+  .sr-cell{padding:6px 1px 5px;}
+  .sr-ico{width:38px;height:38px;font-size:16px;}
+  .sr-ico svg{width:19px;height:19px;}
+  .sr-v{font-size:11.4px;}
+  .sr-lab{font-size:9.6px;}
 
   .housewrap{
     position:relative;left:0;bottom:auto;transform:none;
@@ -652,15 +694,42 @@ body.open #toast{bottom:104px;}
     <div class="txt" id="sumTxt">불러오는 중…</div>
   </div>
 
-  <section class="sooniro" id="sooniOffice" aria-label="순이 비서실">
-    <div class="sr-photo">
-      <img src="./sooni-office.webp" alt="순이의 비서실에서 일하는 순이" width="900" height="900" decoding="async">
-      <span class="sr-live"><i></i>순이가 일하는 중</span>
+  <section class="sooniro" id="sooniOffice" data-mode="day" aria-label="순이 비서실">
+    <div class="sr-left">
+      <div class="sr-bubble">
+        <div class="sr-eyebrow"><i class="sr-dot"></i>💜 순이 비서실</div>
+        <div class="sr-hi" id="sooniHi">좋은 저녁이에요, 진순님!</div>
+        <div class="sr-sum" id="sooniSum"></div>
+        <div id="sooniBrief"></div>
+      </div>
+
+      <div class="sr-bar" role="group" aria-label="순이 비서실 상태">
+        <button type="button" class="sr-cell" data-act="open" data-room="schedule" aria-label="일정 열기">
+          <span class="sr-ico lav"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/><path d="M7.5 14h2M12 14h2M16.5 14h.5M7.5 17.5h2M12 17.5h2"/></svg></span>
+          <span class="sr-v" id="sb-sched">…</span>
+          <span class="sr-lab">일정</span>
+        </button>
+        <button type="button" class="sr-cell" data-act="open" data-room="fridge" aria-label="냉장고 열기">
+          <span class="sr-ico mnt"><svg viewBox="0 0 24 24"><rect x="6" y="2.5" width="12" height="19" rx="3"/><path d="M6 10h12"/><path d="M9.2 5.6v2.2M9.2 12.8v2.6"/></svg></span>
+          <span class="sr-v" id="sb-fridge">…</span>
+          <span class="sr-lab">냉장고</span>
+        </button>
+        <button type="button" class="sr-cell" data-act="open" data-room="ledger" aria-label="가계부 열기">
+          <span class="sr-ico amb"><svg viewBox="0 0 24 24"><path d="M4 8.5A2.5 2.5 0 0 1 6.5 6H19a1 1 0 0 1 1 1v11a2 2 0 0 1-2 2H6.5A2.5 2.5 0 0 1 4 17.5z"/><path d="M4 9.5h16"/><circle cx="16.5" cy="14.5" r="1.2"/></svg></span>
+          <span class="sr-v" id="sb-ledger">…</span>
+          <span class="sr-lab">가계부</span>
+        </button>
+        <button type="button" class="sr-cell" data-act="open" data-room="alerts" aria-label="알림 열기">
+          <span class="sr-ico ros"><svg viewBox="0 0 24 24"><path d="M6 9.4a6 6 0 0 1 12 0c0 4.2 1.6 5.8 1.6 5.8H4.4S6 13.6 6 9.4Z"/><path d="M9.8 18.6a2.3 2.3 0 0 0 4.4 0"/></svg></span>
+          <span class="sr-v" id="sb-alerts">…</span>
+          <span class="sr-lab">알림</span>
+        </button>
+      </div>
     </div>
-    <div class="sr-panel">
-      <div class="sr-eyebrow">💜 순이 비서실</div>
-      <div class="sr-hi" id="sooniHi">좋은 저녁이에요, 진순님!</div>
-      <div class="sr-lines" id="sooniLines"></div>
+
+    <div class="sr-stage">
+      <img id="sooniImg" src="./sooni-office-day.webp" alt="순이의 비서실 — 낮" width="900" height="900" decoding="async">
+      <button type="button" class="sr-mode" id="sooniMode" data-act="mode" aria-label="낮·오후·밤 모습 미리 보기"><span id="sooniModeTxt">☀️ 낮</span></button>
     </div>
   </section>
 
@@ -1238,12 +1307,12 @@ function renderClock(){
   var el = document.getElementById('clock');
   if(el) el.textContent = (d.getMonth()+1)+'월 '+d.getDate()+'일 · '+WD[d.getDay()]+'요일 · '+ap+' '+hh+':'+p2(d.getMinutes());
 }
-function renderSummary(){
+function summaryParts(){
   var parts = [];
   var tl = todayLeft();
   parts.push('오늘 일정 <b' + (tl.length ? '' : ' class="good"') + '>' + (tl.length ? tl.length+'건' : '다 끝') + '</b>');
   var fs = fridgeSoon();
-  parts.push('냉장고 임박 <b' + (fs.length ? ' class="hot"' : '') + '>' + fsum(fs) + '개</b>');
+  parts.push('냉장고 임박 <b' + (fs.length ? ' class="hot"' : ' class="good"') + '>' + fsum(fs) + '개</b>');
   var low = pantryLow();
   if(low.length){
     var x = low.sort(function(a,b){ return ((+a.qty||0)-(+a.min||0)) - ((+b.qty||0)-(+b.min||0)); })[0];
@@ -1253,8 +1322,11 @@ function renderSummary(){
     if(first) parts.push(esc(first.name) + ' <b>' + (+first.qty||0) + esc(first.unit||'') + '</b> 남음');
     else parts.push('창고 <b>비어 있어요</b>');
   }
+  return parts;
+}
+function renderSummary(){
   var el = document.getElementById('sumTxt');
-  if(el) el.innerHTML = parts.join('<span class="sep">·</span>');
+  if(el) el.innerHTML = summaryParts().join('<span class="sep">·</span>');
 }
 function setPin(room, html, n){
   var st = document.getElementById('st-'+room);
@@ -1330,21 +1402,11 @@ function nextScheduleItem(){
     return (String(a.date)+' '+(a.time||'99:99')).localeCompare(String(b.date)+' '+(b.time||'99:99'));
   })[0] || null;
 }
-function sooniDday(exp){
-  if(!exp) return '';
-  var d = daysTo(exp);
-  if(d === 9999 || d > 30) return '';
-  if(d < 0) return '<span class="sr-pill">D+' + (-d) + '</span>';
-  if(d === 0) return '<span class="sr-pill">오늘</span>';
-  return '<span class="sr-pill' + (d > 7 ? ' n' : '') + '">D-' + d + '</span>';
-}
 function sooniMonthTotals(){
   var m = today().slice(0,7), tot = 0;
   list('ledger').forEach(function(x){ if(String(x.date||'').slice(0,7) === m) tot += (+x.amount||0); });
   return tot;
 }
-/* man() 은 1만 미만일 때 이미 '원'을 붙여 주므로 두 번 붙지 않게 */
-function manWon(n){ var s = man(n); return /원$/.test(s) ? s : s + '원'; }
 function sooniBrief(){
   var b = S.briefing;
   if(!b) return '';
@@ -1369,85 +1431,197 @@ function sooniBrief(){
   return '<div class="sr-brief"><div class="bh">💌 순이 브리핑</div>' +
     out.map(function(t){ return '<div class="bl">' + esc(t) + '</div>'; }).join('') + '</div>';
 }
-function sooniRow(room, icon, cls, html, pill){
-  return '<button type="button" class="sr-row" data-act="open" data-room="' + room + '">' +
-    '<span class="sr-ic ' + (cls||'') + '">' + icon + '</span>' +
-    '<span class="sr-t">' + html + '</span>' + (pill || '') + '<span class="sr-go">›</span></button>';
+/* 방 그림 — 시각에 따라 낮 · 오후 · 밤 (토글로 미리 보기) */
+var SOONI_IMG = {day:'./sooni-office-day.webp', sunset:'./sooni-office-sunset.webp', night:'./sooni-office-night.webp'};
+var SOONI_LABEL = {day:'☀️ 낮', sunset:'🌇 오후', night:'🌙 밤'};
+var SOONI_ALT = {day:'낮', sunset:'노을 지는 오후', night:'밤'};
+var sooniOverride = null;
+function sooniAutoMode(){
+  var h = new Date().getHours();
+  if(h >= 7 && h < 16) return 'day';
+  if(h >= 16 && h < 19) return 'sunset';
+  return 'night';
 }
-function sooniRows(){
-  var h = sooniBrief();
-
-  /* 1) 오늘 일정 & D-day */
-  var tl = todayLeft(), nx = nextScheduleItem(), l1, p1 = '';
-  if(tl.length){
-    var n0 = tl[0];
-    l1 = '오늘 일정 <b>' + tl.length + '건</b> · 다음 <b>' + esc((n0.time ? n0.time + ' ' : '') + n0.title) + '</b>';
-  }else{
-    l1 = todayItems().length ? '오늘 일정 <b class="ok">다 끝냈어요</b>' : '오늘 일정 <b class="ok">없어요</b>';
-    if(nx){ l1 += ' · 다음 <b>' + shortDate(nx.date) + ' ' + esc(nx.title) + '</b>'; p1 = sooniDday(nx.date); }
+function sooniMode(){ return sooniOverride || sooniAutoMode(); }
+function applySooniMode(){
+  var m = sooniMode();
+  var sec = document.getElementById('sooniOffice'), img = document.getElementById('sooniImg');
+  if(sec && sec.getAttribute('data-mode') !== m) sec.setAttribute('data-mode', m);
+  if(img){
+    var src = SOONI_IMG[m];
+    if(img.getAttribute('src') !== src) img.setAttribute('src', src);
+    var alt = '순이의 비서실 — ' + SOONI_ALT[m];
+    if(img.getAttribute('alt') !== alt) img.setAttribute('alt', alt);
   }
-
-  /* 2) 냉장고 — 유통기한 임박(D-3 이하) · 개봉 중 */
-  var live = fridgeLive();
-  var soon = live.filter(function(x){ return x.exp && daysTo(x.exp) <= 3; })
-    .sort(function(a,b){ return daysTo(a.exp) - daysTo(b.exp); });
-  var opn = live.filter(fopened), l2;
-  if(soon.length){
-    var s0 = soon[0], d0 = daysTo(s0.exp);
-    l2 = '유통기한 임박 <b class="hot">' + fsum(soon) + '개</b> · ' + esc(s0.name) + ' ' +
-      (d0 < 0 ? 'D+' + (-d0) : d0 === 0 ? '오늘까지' : 'D-' + d0);
-  }else{
-    l2 = '임박 <b class="ok">없어요</b> · ' + fsum(live) + '개 보관';
+  var t = document.getElementById('sooniModeTxt');
+  if(t){
+    var lab = SOONI_LABEL[m] + (sooniOverride ? ' 미리' : ' 자동');
+    if(t.textContent !== lab) t.textContent = lab;
   }
-  l2 += ' · 개봉 중 <b' + (opn.length ? ' class="warm"' : '') + '>' + fsum(opn) + '개</b>';
+  var btn = document.getElementById('sooniMode');
+  if(btn) btn.setAttribute('aria-label', '지금은 ' + SOONI_ALT[m] + ' 모습이에요. 누르면 낮·오후·밤을 차례로 볼 수 있어요');
+}
+function cycleSooniMode(){
+  var order = ['day','sunset','night'], auto = sooniAutoMode();
+  if(sooniOverride === null){
+    sooniOverride = order[(order.indexOf(auto) + 1) % 3];
+  }else{
+    var nxt = order[(order.indexOf(sooniOverride) + 1) % 3];
+    sooniOverride = (nxt === auto) ? null : nxt;   /* 한 바퀴 다 보면 지금 시각으로 */
+  }
+  applySooniMode();
+  toast(sooniOverride
+    ? SOONI_LABEL[sooniMode()] + ' 모습이에요 · 한 번 더 누르면 바뀌어요'
+    : '지금 시각에 맞는 ' + SOONI_LABEL[sooniMode()] + ' 모습으로 돌아왔어요');
+}
 
-  /* 3) 이번 달 가계부 · 대출 */
-  var tot = sooniMonthTotals(), bud = budgetAmount(), rest = bud - tot;
-  var l3 = '이번 달 <b>' + manWon(tot) + '</b> 지출 · ' + (rest >= 0
-    ? '예산 <b class="ok">' + manWon(rest) + '</b> 남음'
-    : '예산 <b class="hot">' + manWon(-rest) + '</b> 넘음');
+/* 알림 — 미납 · 창고 부족 · 냉장고 임박 · 주말 행사 · 캡슐 */
+function sooniAlertRows(){
+  var out = [];
   var lns = list('loans').filter(function(l){ return loanCalc(l).remain > 0; });
-  var unpaid = 0, lsum = 0;
-  lns.forEach(function(l){ var c = loanCalc(l); lsum += c.remain; if(!c.paidThis) unpaid++; });
-  if(lns.length){
-    l3 += ' · 대출 <b>' + manWon(lsum) + '</b> 남음';
-  }else{
-    l3 += ' · 대출 <b>없어요</b>';
+  var unpaid = lns.filter(function(l){ return !loanCalc(l).paidThis; });
+  if(unpaid.length){
+    out.push({e:'🏦', cls:'amb', room:'ledger', tab:'loan', t:'대출 이번 달 ' + unpaid.length + '건 미납',
+      s: unpaid.map(function(l){ return esc(l.name || '대출'); }).join(' · ') + ' — 이번 달 납입을 확인해 주세요'});
   }
-
-  /* 4) 자동 알림 */
-  var chips = '';
-  if(unpaid) chips += '<button type="button" class="sr-chip amb" data-act="open" data-room="ledger" data-ltab="loan">🏦 대출 <b>이번 달 ' + unpaid + '건 미납</b></button>';
-  chips += '<button type="button" class="sr-chip mnt" data-act="open" data-room="pantry" title="돌체구스토 인피니시마 정품 아메리카노·아이스 아메리카노 캡슐 — 배송비(쿠팡 와우 포함) 넣어 1개당 500원 이하가 되면 알려드려요. 1시간마다 확인 중">☕ 캡슐 최저가 <b>1시간마다</b></button>';
-  chips += '<button type="button" class="sr-chip" data-act="open" data-room="travel" title="매주 목요일 저녁 8시에 이번 주말·다음 주에 아이들과 가기 좋은 광주 무료 행사를 골라 알려드려요">🎪 광주 이번 주말 행사 <b>목 20:00</b></button>';
-
-  return h +
-    sooniRow('schedule', '📅', 'lav', l1, p1) +
-    sooniRow('fridge', '🧊', 'mnt', l2) +
-    sooniRow('ledger', '💳', 'amb', l3) +
-    '<div class="sr-chips">' + chips + '</div>';
+  var low = pantryLow();
+  if(low.length){
+    out.push({e:'📦', cls:'sky', room:'pantry', t:'창고 ' + low.length + '종이 부족해요',
+      s: low.slice(0,3).map(function(x){ return esc(x.name) + ' ' + (+x.qty||0) + esc(x.unit||''); }).join(' · ')});
+  }
+  var fs = fridgeSoon().sort(function(a,b){ return daysTo(a.exp) - daysTo(b.exp); });
+  if(fs.length){
+    out.push({e:'🧊', cls:'mnt', room:'fridge', t:'냉장고 임박 ' + fsum(fs) + '개',
+      s: fs.slice(0,3).map(function(x){
+        var d = daysTo(x.exp);
+        return esc(x.name) + ' ' + (d < 0 ? 'D+' + (-d) : d === 0 ? '오늘까지' : 'D-' + d);
+      }).join(' · ')});
+  }
+  var ev = upcomingEvents();
+  if(ev.length){
+    out.push({e:'🎪', cls:'lav', room:'travel', t:'이번 주말 행사 ' + ev.length + '건',
+      s:'매주 목요일 저녁 8시에 그 주말·다음 주에 맞는 광주 무료 행사를 골라 알려드려요'});
+  }
+  out.push({e:'☕', cls:'lav', room:'pantry', t:'캡슐 최저가 확인 중',
+    s:'돌체구스토 인피니시마 정품 아메리카노·아이스 — 배송비 넣어 1개당 500원 이하가 되면 알려드려요'});
+  return out;
 }
-var sooniCache = '';
-/* 히어로 높이가 달라져도(브리핑이 올라올 때 등) 집 지붕을 가리지 않도록 집 너비을 맞춘다 */
-function fitHeroHouse(){
-  var hero = document.querySelector('.sooniro'), hw = document.querySelector('.housewrap');
-  if(!hero || !hw) return;
-  if(window.innerWidth <= 700){ hw.style.width = ''; return; }
-  var avail = window.innerHeight - hero.getBoundingClientRect().bottom - 12;
-  var w = Math.min(1440, window.innerWidth, Math.round(avail * 2));
-  hw.style.width = Math.max(w, 520) + 'px';
+function sooniAlertCount(){
+  var unpaid = list('loans').filter(function(l){ var c = loanCalc(l); return c.remain > 0 && !c.paidThis; }).length;
+  return unpaid + pantryLow().length + fridgeSoon().length;
+}
+function alertsBody(){
+  var n = sooniAlertCount();
+  var rows_ = sooniAlertRows();
+  var h = '<div class="note"><span>' + (n
+    ? '지금 챙기면 좋은 것 <b>' + n + '가지</b>를 모아 뒀어요. 누르면 바로 열려요.'
+    : '지금은 급한 알림이 없어요. 계속 지켜보고 있을게요.') + '</span></div>';
+  h += '<div class="list">';
+  rows_.forEach(function(a){
+    h += '<button type="button" class="item ai" data-act="open" data-room="' + a.room + '"' +
+      (a.tab ? ' data-ltab="' + a.tab + '"' : '') + '>' +
+      '<span class="sr-ico ' + a.cls + '">' + a.e + '</span>' +
+      '<span class="r-main"><span class="r-t">' + esc(a.t) + '</span>' +
+      '<span class="r-s">' + a.s + '</span></span>' +
+      '<span class="sr-go">›</span></button>';
+  });
+  h += '</div>';
+  return h;
+}
+
+/* 말풍선 요약 */
+function sooniSumHTML(){
+  var parts = summaryParts();
+  var nx = nextScheduleItem();
+  if(nx){
+    var d = daysTo(nx.date);
+    var ttl = String(nx.title || '').trim();
+    if(ttl.length > 12) ttl = ttl.slice(0, 12) + '…';
+    parts.push('다음 <b>' + shortDate(nx.date) + (ttl ? ' ' + esc(ttl) : '') + '</b> <b class="cool">' +
+      (d === 1 ? '내일' : 'D-' + d) + '</b>');
+  }
+  return parts.join('<span class="sep">·</span>');
+}
+
+/* 4칸 상태 바 */
+function setBar(id, val, cls){
+  var el = document.getElementById(id);
+  if(!el) return;
+  if(el.textContent !== val) el.textContent = val;
+  var cn = 'sr-v' + (cls ? ' ' + cls : '');
+  if(el.className !== cn) el.className = cn;
+}
+function renderSooniBar(){
+  /* 일정 */
+  var tl = todayLeft(), nx = nextScheduleItem();
+  var v1 = '다 끝', c1 = 'good';
+  if(tl.length){ v1 = '오늘 ' + tl.length + '건'; c1 = ''; }
+  else if(nx){ var d = daysTo(nx.date); v1 = (d === 1 ? '내일' : 'D-' + d); c1 = 'cool'; }
+  setBar('sb-sched', v1, c1);
+  /* 냉장고 */
+  var fs = fridgeSoon();
+  setBar('sb-fridge', fs.length ? '임박 ' + fsum(fs) : '정상', fs.length ? 'hot' : 'good');
+  /* 가계부 — 미납이 있으면 대출 현황 탭으로 */
+  var lns = list('loans').filter(function(l){ return loanCalc(l).remain > 0; });
+  var unpaid = lns.filter(function(l){ return !loanCalc(l).paidThis; }).length;
+  var cell = document.querySelector('.sr-cell[data-room="ledger"]');
+  if(cell){
+    if(unpaid) cell.setAttribute('data-ltab', 'loan');
+    else cell.removeAttribute('data-ltab');
+  }
+  setBar('sb-ledger', unpaid ? '미납 ' + unpaid : man(monthTotal()), unpaid ? 'hot' : '');
+  /* 알림 */
+  var n = sooniAlertCount();
+  setBar('sb-alerts', n ? n + '건' : '체크 중', n ? 'warm' : 'good');
+}
+
+/* 화면 폭·높이에 맞춰 토끼 방 크기와 집 너비를 잡는다 */
+function fitSooniro(){
+  var sec = document.getElementById('sooniOffice');
+  if(!sec) return;
+  var vw = window.innerWidth, vh = window.innerHeight;
+  if(vw <= 700){
+    sec.classList.remove('hero-side', 'hero-portrait');
+    sec.style.width = '';
+    sec.style.removeProperty('--room');
+    sec.style.removeProperty('--leftw');
+    return;
+  }
+  var hw = document.querySelector('.housewrap');
+  var hr = hw ? hw.getBoundingClientRect() : null;
+  var side = vw >= 1000;
+  var top = side ? 96 : 214;
+  var roofY = hr ? (hr.top + hr.height * 0.175) : vh;   /* 집 지붕이 시작되는 높이 */
+  var room = Math.round(Math.max(168, Math.min(410, roofY - top - 12)));
+  var leftw = Math.round(Math.min(Math.max(240, room * 1.36), Math.max(210, vw - 44 - room - 14)));
+  sec.classList.toggle('hero-side', side);
+  sec.classList.toggle('hero-portrait', !side);
+  sec.style.setProperty('--room', room + 'px');
+  sec.style.setProperty('--leftw', leftw + 'px');
+  sec.style.width = (room + 14 + leftw) + 'px';
 }
 function renderSooni(){
   var hi = sooniGreeting();
   var hiEl = document.getElementById('sooniHi');
   if(hiEl && hiEl.textContent !== hi) hiEl.textContent = hi;
-  var html = sooniRows();
-  var box = document.getElementById('sooniLines');
-  if(box && html !== sooniCache){ box.innerHTML = html; sooniCache = html; fitHeroHouse(); }
+  var sumEl = document.getElementById('sooniSum');
+  if(sumEl){
+    var sh = sooniSumHTML();
+    if(sumEl.innerHTML !== sh) sumEl.innerHTML = sh;
+  }
+  var briefEl = document.getElementById('sooniBrief');
+  if(briefEl){
+    var bh = sooniBrief();
+    if(briefEl.innerHTML !== bh) briefEl.innerHTML = bh;
+  }
+  renderSooniBar();
+  applySooniMode();
+  fitSooniro();
 }
 
 /* ---------------- room meta ---------------- */
 var ROOMS = {
+  alerts:{title:'알림', cls:'ros', svg:'<svg viewBox="0 0 24 24"><path d="M6 9.4a6 6 0 0 1 12 0c0 4.2 1.6 5.8 1.6 5.8H4.4S6 13.6 6 9.4Z"/><path d="M9.8 18.6a2.3 2.3 0 0 0 4.4 0"/></svg>'},
   schedule:{title:'일정 · 스케줄', cls:'lav', svg:'<svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/><path d="M7.5 14h2M12 14h2M16.5 14h.5M7.5 17.5h2M12 17.5h2"/></svg>'},
   ledger:{title:'가계부', cls:'amb', svg:'<svg viewBox="0 0 24 24"><path d="M4 8.5A2.5 2.5 0 0 1 6.5 6H19a1 1 0 0 1 1 1v11a2 2 0 0 1-2 2H6.5A2.5 2.5 0 0 1 4 17.5z"/><path d="M4 9.5h16"/><circle cx="16.5" cy="14.5" r="1.2"/></svg>'},
   fridge:{title:'냉장고', cls:'mnt', svg:'<svg viewBox="0 0 24 24"><rect x="6" y="2.5" width="12" height="19" rx="3"/><path d="M6 10h12"/><path d="M9.2 5.6v2.2M9.2 12.8v2.6"/></svg>'},
@@ -1457,6 +1631,10 @@ var ROOMS = {
 };
 
 function subFor(room){
+  if(room === 'alerts'){
+    var n = sooniAlertCount();
+    return n ? '지금 챙길 것 ' + n + '가지 · 누르면 바로 열려요' : '지금은 급한 알림이 없어요';
+  }
   if(room === 'schedule'){
     var tab = ui.tab.schedule;
     var n = tab === 'today' ? todayItems().length : schedList().length;
@@ -2344,6 +2522,7 @@ function travelBody(){
 
 /* ---------------- sheet ---------------- */
 function bodyFor(room){
+  if(room === 'alerts') return alertsBody();
   if(room === 'schedule') return schedBody();
   if(room === 'ledger') return ledgerBody();
   if(room === 'fridge') return fridgeBody();
@@ -2444,6 +2623,7 @@ document.addEventListener('click', function(e){
     openRoom(el.getAttribute('data-room'), ltab ? {tab:ltab} : null);
     return;
   }
+  if(act === 'mode'){ e.preventDefault(); cycleSooniMode(); return; }
   if(act === 'close'){ e.preventDefault(); closeRoom(); return; }
 
   if(act === 'tab'){
@@ -2947,13 +3127,13 @@ document.addEventListener('visibilitychange', function(){
 var fitT = null;
 window.addEventListener('resize', function(){
   clearTimeout(fitT);
-  fitT = setTimeout(fitHeroHouse, 120);
+  fitT = setTimeout(fitSooniro, 120);
 });
 window.addEventListener('online', function(){ flush().then(pull); });
 window.addEventListener('offline', function(){ setSync('off'); });
 
 /* render once fonts are ready so the first paint is not a flash of fallback */
-if(document.fonts && document.fonts.ready) document.fonts.ready.then(function(){ renderAll(); fitHeroHouse(); });
+if(document.fonts && document.fonts.ready) document.fonts.ready.then(function(){ renderAll(); fitSooniro(); });
 })();
 </script>
 </body>
