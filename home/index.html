@@ -107,6 +107,10 @@ h1{margin:4px 0 0;font-size:25px;font-weight:840;letter-spacing:-0.045em;line-he
 }
 .house{display:block;width:100%;height:100%;}
 .house.tall{display:none;}
+/* 순이 비서실 카드가 지붕을 가리지 않도록 넓은 화면에서는 집을 조금 줄여 아래에 둔다 */
+@media (min-width:701px){
+  .housewrap{width:min(1440px,100vw,calc((100vh - 268px) * 2));}
+}
 
 .pin{
   position:absolute;z-index:4;
@@ -182,7 +186,7 @@ body.open{overflow:hidden;}
   align-items:center;justify-content:center;padding:22px;
 }
 body.open .sheetwrap{display:flex;}
-body.open .pin,body.open .hint,body.open .summary{filter:blur(1.5px);opacity:.5;}
+body.open .pin,body.open .hint,body.open .summary,body.open .sooniro{filter:blur(1.5px);opacity:.5;}
 .sheet{
   width:740px;max-width:100%;max-height:calc(100vh - 44px);
   background:#FFFDFB;border-radius:30px;border:1px solid #fff;
@@ -459,6 +463,75 @@ body.open .pin,body.open .hint,body.open .summary{filter:blur(1.5px);opacity:.5;
 body.open #toast{bottom:104px;}
 #toast button{color:#C9B3FF;font-weight:850;font-size:12.8px;flex:0 0 auto;pointer-events:auto;padding:2px 2px;}
 
+/* ================= 💜 순이 비서실 (hero) ================= */
+.sooniro{
+  position:absolute;z-index:6;right:38px;top:100px;
+  display:flex;align-items:stretch;gap:13px;
+  width:min(640px, calc(100vw - 500px));
+  padding:11px 13px 11px 11px;border-radius:26px;
+  background:linear-gradient(126deg,#FFFCF7 0%,#F8F0FF 48%,#FFF2E3 100%);
+  border:1px solid #F6ECFF;
+  box-shadow:0 30px 56px -36px rgba(88,58,120,.9),0 1px 0 rgba(255,255,255,.95) inset;
+}
+.sr-photo{
+  position:relative;flex:0 0 auto;width:116px;border-radius:18px;overflow:hidden;
+  background:#F2EBFF;box-shadow:inset 0 0 0 1px rgba(255,255,255,.7);
+}
+.sr-photo img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 44%;}
+.sr-live{
+  position:absolute;left:5px;bottom:5px;display:flex;align-items:center;gap:4px;
+  padding:3px 6px;border-radius:999px;background:rgba(255,255,255,.93);
+  font-size:8.8px;font-weight:820;color:#1F7D67;white-space:nowrap;letter-spacing:-0.02em;
+  box-shadow:0 5px 10px -7px rgba(30,90,70,.75);
+}
+.sr-live i{width:5px;height:5px;border-radius:50%;background:#22B573;box-shadow:0 0 0 2.4px rgba(34,181,115,.2);animation:srPulse 2.6s ease-in-out infinite;flex:0 0 auto;}
+@keyframes srPulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.45;transform:scale(.82)}}
+.sr-panel{min-width:0;flex:1 1 auto;display:flex;flex-direction:column;justify-content:center;}
+.sr-eyebrow{display:flex;align-items:center;gap:4px;font-size:9.8px;font-weight:830;color:#9A7DDE;letter-spacing:.03em;}
+.sr-hi{margin-top:1px;font-size:15.2px;font-weight:850;color:#3B2C4E;letter-spacing:-0.042em;line-height:1.24;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.sr-lines{display:flex;flex-direction:column;gap:1px;margin-top:5px;}
+.sr-row{
+  display:flex;align-items:center;gap:6px;width:100%;text-align:left;
+  padding:3px 6px 3px 4px;border-radius:10px;color:#5C4B6C;
+  font-size:11.7px;font-weight:640;letter-spacing:-0.028em;line-height:1.45;
+  transition:background .12s ease;
+}
+.sr-row:hover{background:#F5EEFF;}
+.sr-row:active{background:#EFE5FF;}
+.sr-row .sr-ic{width:16px;height:16px;border-radius:6px;display:grid;place-items:center;font-size:10.4px;flex:0 0 auto;background:#F1E9FF;line-height:1;}
+.sr-row .sr-ic.mnt{background:#E4F7EF;}
+.sr-row .sr-ic.amb{background:#FFF1DF;}
+.sr-row .sr-t{min-width:0;flex:0 1 auto;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.sr-row .sr-t b{font-weight:830;color:#392C47;}
+.sr-row .sr-t b.hot{color:#E2455F;}
+.sr-row .sr-t b.ok{color:#1B9C79;}
+.sr-row .sr-t b.warm{color:#C4741E;}
+.sr-row .sr-pill{flex:0 0 auto;margin-left:4px;padding:2px 6px;border-radius:999px;background:#FFE6EC;color:#D2274A;font-size:9.4px;font-weight:850;letter-spacing:-0.01em;line-height:1.1;}
+.sr-row .sr-pill.n{background:#F0E9FA;color:#7E6E92;}
+.sr-row .sr-go{flex:0 0 auto;margin-left:auto;color:#CBB9DE;font-size:11px;font-weight:800;}
+.sr-chips{display:flex;flex-wrap:wrap;gap:4px;margin:4px 0 0 2px;}
+.sr-chip{
+  display:inline-flex;align-items:center;gap:3px;padding:3.5px 8px;border-radius:999px;
+  background:#F3EDFF;color:#7A66A6;font-size:9.9px;font-weight:750;white-space:nowrap;letter-spacing:-0.02em;
+}
+.sr-chip b{font-weight:850;color:#5B3FBE;}
+.sr-chip:active{background:#EBE0FF;}
+.sr-chip.amb{background:#FFF3E2;color:#A8690F;}
+.sr-chip.amb b{color:#B4630D;}
+.sr-chip.mnt{background:#E8F7F0;color:#1F7D67;}
+.sr-brief{background:#F7F2FF;border:1px dashed #DCCBFA;border-radius:11px;padding:5px 8px;margin:0 0 3px;font-size:10.6px;font-weight:640;color:#6F5C90;line-height:1.5;}
+.sr-brief .bh{font-size:9.6px;font-weight:840;color:#8B6FD8;letter-spacing:.02em;margin-bottom:2px;}
+.sr-brief .bl{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.sr-brief .bl b{color:#5B3FBE;font-weight:820;}
+
+/* 가로가 좁은 태블릿 세로 화면(701~999px)에서는 히어로를 요약 줄 아래로 내려 폭을 준다 */
+@media (min-width:701px) and (max-width:999px) and (orientation:portrait){
+  .sooniro{left:38px;right:38px;top:218px;width:auto;}
+  .sr-photo{width:150px;}
+  .sr-hi{font-size:16.5px;}
+  .sr-row{font-size:12.4px;}
+}
+
 /* ================= phone ================= */
 @media (max-width:700px){
   .stage{display:flex;flex-direction:column;height:auto;min-height:100vh;overflow:visible;
@@ -481,6 +554,23 @@ body.open #toast{bottom:104px;}
   .summary .sav{width:23px;height:23px;font-size:11px;}
   .summary .txt{font-size:10.9px;white-space:normal;line-height:1.5;letter-spacing:-0.03em;}
   .summary .sep{margin:0 4px;}
+
+  .sooniro{
+    position:static;right:auto;top:auto;width:auto;margin:8px 16px 0;
+    flex-direction:column;gap:9px;padding:9px;border-radius:22px;
+    box-shadow:0 20px 38px -30px rgba(88,58,120,.8),0 1px 0 rgba(255,255,255,.95) inset;
+  }
+  .sr-photo{width:100%;height:112px;border-radius:16px;}
+  .sr-photo img{object-position:50% 44%;}
+  .sr-live{left:7px;bottom:7px;font-size:9.2px;padding:3px 7px;}
+  .sr-panel{justify-content:flex-start;}
+  .sr-eyebrow{font-size:9.4px;}
+  .sr-hi{font-size:16px;white-space:normal;line-height:1.3;}
+  .sr-lines{margin-top:6px;gap:2px;}
+  .sr-row{padding:4px 6px 4px 5px;font-size:12.1px;line-height:1.5;}
+  .sr-row .sr-ic{width:17px;height:17px;font-size:10px;}
+  .sr-chips{margin-top:5px;}
+  .sr-chip{font-size:10.2px;padding:4px 8px;}
 
   .housewrap{
     position:relative;left:0;bottom:auto;transform:none;
@@ -561,6 +651,18 @@ body.open #toast{bottom:104px;}
     <div class="sav">ㅅ</div>
     <div class="txt" id="sumTxt">불러오는 중…</div>
   </div>
+
+  <section class="sooniro" id="sooniOffice" aria-label="순이 비서실">
+    <div class="sr-photo">
+      <img src="./sooni-office.webp" alt="순이의 비서실에서 일하는 순이" width="900" height="900" decoding="async">
+      <span class="sr-live"><i></i>순이가 일하는 중</span>
+    </div>
+    <div class="sr-panel">
+      <div class="sr-eyebrow">💜 순이 비서실</div>
+      <div class="sr-hi" id="sooniHi">좋은 저녁이에요, 진순님!</div>
+      <div class="sr-lines" id="sooniLines"></div>
+    </div>
+  </section>
 
   <div class="housewrap">
     <img class="house wide" src="house-wide.webp" alt="">
@@ -735,7 +837,8 @@ var S = {
   travel:{events:{},checks:{}},
   budget:{amount:800000,updatedAt:0},
   ledgerCats:{v:1,list:[],updatedAt:0},
-  meta:{}
+  meta:{},
+  briefing:null
 };
 var PENDING = [];
 var lastSync = '';
@@ -749,7 +852,7 @@ var ui = {
 };
 
 function blankState(){
-  return {schedule:{},ledger:{},loans:{},fridge:{},meds:{},pantry:{},travel:{events:{},checks:{}},budget:{amount:800000,updatedAt:0},ledgerCats:{v:1,list:[],updatedAt:0},meta:{}};
+  return {schedule:{},ledger:{},loans:{},fridge:{},meds:{},pantry:{},travel:{events:{},checks:{}},budget:{amount:800000,updatedAt:0},ledgerCats:{v:1,list:[],updatedAt:0},meta:{},briefing:null};
 }
 function obj(v){ return (v && typeof v === 'object' && !Array.isArray(v)) ? v : {}; }
 function normalize(raw){
@@ -765,6 +868,7 @@ function normalize(raw){
     o.ledgerCats = {v:raw.ledgerCats.v||1, list:raw.ledgerCats.list.filter(function(c){ return c && c.key && c.name; }), updatedAt:+raw.ledgerCats.updatedAt||0};
   }
   if(raw.meta && typeof raw.meta === 'object') o.meta = raw.meta;
+  if(raw.briefing) o.briefing = raw.briefing;   /* /home/briefing — 읽기만 한다 */
   return o;
 }
 function clean(m){
@@ -931,6 +1035,7 @@ function mergeRemote(raw, t0){
   else if(fresh('ledgerCats/c')){ /* 내가 방금 바꿨다 */ }
   else if(r.ledgerCats && (+r.ledgerCats.updatedAt||0) >= (+S.ledgerCats.updatedAt||0)) S.ledgerCats = r.ledgerCats;
   if(r.meta && Object.keys(r.meta).length) S.meta = r.meta;
+  S.briefing = (r.briefing === undefined ? null : r.briefing);
 }
 function items2(stateObj, coll){
   if(coll === 'travel.events') return stateObj.travel.events;
@@ -1207,6 +1312,138 @@ function renderPins(){
   var ev = upcomingEvents(), ck = list('travel.checks');
   var ckd = ck.filter(function(c){ return c.done; }).length;
   setPin('travel', '주말 행사 <b class="good">' + ev.length + '건</b>' + (ck.length ? ' · 체크 ' + ckd + '/' + ck.length : ''), 0);
+}
+
+/* ---------------- 💜 순이 비서실 ---------------- */
+function sooniGreeting(){
+  var h = new Date().getHours();
+  if(h >= 5 && h < 11) return '좋은 아침이에요, 진순님!';
+  if(h >= 11 && h < 17) return '좋은 오후예요, 진순님!';
+  if(h >= 17 && h < 23) return '오늘 하루도 수고했어요, 진순님!';
+  return '늦은 밤이에요, 진순님. 푹 쉬세요';
+}
+function nextScheduleItem(){
+  var t = today();
+  return list('schedule').filter(function(x){
+    return !x.done && String(x.date||'').slice(0,10) > t;
+  }).sort(function(a,b){
+    return (String(a.date)+' '+(a.time||'99:99')).localeCompare(String(b.date)+' '+(b.time||'99:99'));
+  })[0] || null;
+}
+function sooniDday(exp){
+  if(!exp) return '';
+  var d = daysTo(exp);
+  if(d === 9999 || d > 30) return '';
+  if(d < 0) return '<span class="sr-pill">D+' + (-d) + '</span>';
+  if(d === 0) return '<span class="sr-pill">오늘</span>';
+  return '<span class="sr-pill' + (d > 7 ? ' n' : '') + '">D-' + d + '</span>';
+}
+function sooniMonthTotals(){
+  var m = today().slice(0,7), tot = 0;
+  list('ledger').forEach(function(x){ if(String(x.date||'').slice(0,7) === m) tot += (+x.amount||0); });
+  return tot;
+}
+/* man() 은 1만 미만일 때 이미 '원'을 붙여 주므로 두 번 붙지 않게 */
+function manWon(n){ var s = man(n); return /원$/.test(s) ? s : s + '원'; }
+function sooniBrief(){
+  var b = S.briefing;
+  if(!b) return '';
+  var out = [];
+  function push(v){ v = String(v == null ? '' : v).trim(); if(v && out.indexOf(v) < 0) out.push(v); }
+  if(typeof b === 'string') push(b);
+  else if(typeof b === 'object'){
+    ['lines','items','checks'].forEach(function(k){
+      if(Array.isArray(b[k])) b[k].forEach(function(v){
+        push(typeof v === 'string' ? v : (v && (v.text || v.title || v.name)));
+      });
+    });
+    ['text','body','summary','message','title','note'].forEach(function(k){ if(typeof b[k] === 'string') push(b[k]); });
+    if(!out.length) Object.keys(b).forEach(function(k){
+      if(k === 'updatedAt' || k === 'date' || k === 'ts' || k === 'at') return;
+      var v = b[k];
+      push(typeof v === 'string' ? v : (v && (v.text || v.title)));
+    });
+  }
+  out = out.slice(0, 3);
+  if(!out.length) return '';
+  return '<div class="sr-brief"><div class="bh">💌 순이 브리핑</div>' +
+    out.map(function(t){ return '<div class="bl">' + esc(t) + '</div>'; }).join('') + '</div>';
+}
+function sooniRow(room, icon, cls, html, pill){
+  return '<button type="button" class="sr-row" data-act="open" data-room="' + room + '">' +
+    '<span class="sr-ic ' + (cls||'') + '">' + icon + '</span>' +
+    '<span class="sr-t">' + html + '</span>' + (pill || '') + '<span class="sr-go">›</span></button>';
+}
+function sooniRows(){
+  var h = sooniBrief();
+
+  /* 1) 오늘 일정 & D-day */
+  var tl = todayLeft(), nx = nextScheduleItem(), l1, p1 = '';
+  if(tl.length){
+    var n0 = tl[0];
+    l1 = '오늘 일정 <b>' + tl.length + '건</b> · 다음 <b>' + esc((n0.time ? n0.time + ' ' : '') + n0.title) + '</b>';
+  }else{
+    l1 = todayItems().length ? '오늘 일정 <b class="ok">다 끝냈어요</b>' : '오늘 일정 <b class="ok">없어요</b>';
+    if(nx){ l1 += ' · 다음 <b>' + shortDate(nx.date) + ' ' + esc(nx.title) + '</b>'; p1 = sooniDday(nx.date); }
+  }
+
+  /* 2) 냉장고 — 유통기한 임박(D-3 이하) · 개봉 중 */
+  var live = fridgeLive();
+  var soon = live.filter(function(x){ return x.exp && daysTo(x.exp) <= 3; })
+    .sort(function(a,b){ return daysTo(a.exp) - daysTo(b.exp); });
+  var opn = live.filter(fopened), l2;
+  if(soon.length){
+    var s0 = soon[0], d0 = daysTo(s0.exp);
+    l2 = '유통기한 임박 <b class="hot">' + fsum(soon) + '개</b> · ' + esc(s0.name) + ' ' +
+      (d0 < 0 ? 'D+' + (-d0) : d0 === 0 ? '오늘까지' : 'D-' + d0);
+  }else{
+    l2 = '임박 <b class="ok">없어요</b> · ' + fsum(live) + '개 보관';
+  }
+  l2 += ' · 개봉 중 <b' + (opn.length ? ' class="warm"' : '') + '>' + fsum(opn) + '개</b>';
+
+  /* 3) 이번 달 가계부 · 대출 */
+  var tot = sooniMonthTotals(), bud = budgetAmount(), rest = bud - tot;
+  var l3 = '이번 달 <b>' + manWon(tot) + '</b> 지출 · ' + (rest >= 0
+    ? '예산 <b class="ok">' + manWon(rest) + '</b> 남음'
+    : '예산 <b class="hot">' + manWon(-rest) + '</b> 넘음');
+  var lns = list('loans').filter(function(l){ return loanCalc(l).remain > 0; });
+  var unpaid = 0, lsum = 0;
+  lns.forEach(function(l){ var c = loanCalc(l); lsum += c.remain; if(!c.paidThis) unpaid++; });
+  if(lns.length){
+    l3 += ' · 대출 <b>' + manWon(lsum) + '</b> 남음';
+  }else{
+    l3 += ' · 대출 <b>없어요</b>';
+  }
+
+  /* 4) 자동 알림 */
+  var chips = '';
+  if(unpaid) chips += '<button type="button" class="sr-chip amb" data-act="open" data-room="ledger" data-ltab="loan">🏦 대출 <b>이번 달 ' + unpaid + '건 미납</b></button>';
+  chips += '<button type="button" class="sr-chip mnt" data-act="open" data-room="pantry" title="돌체구스토 인피니시마 정품 아메리카노·아이스 아메리카노 캡슐 — 배송비(쿠팡 와우 포함) 넣어 1개당 500원 이하가 되면 알려드려요. 1시간마다 확인 중">☕ 캡슐 최저가 <b>1시간마다</b></button>';
+  chips += '<button type="button" class="sr-chip" data-act="open" data-room="travel" title="매주 목요일 저녁 8시에 이번 주말·다음 주에 아이들과 가기 좋은 광주 무료 행사를 골라 알려드려요">🎪 광주 이번 주말 행사 <b>목 20:00</b></button>';
+
+  return h +
+    sooniRow('schedule', '📅', 'lav', l1, p1) +
+    sooniRow('fridge', '🧊', 'mnt', l2) +
+    sooniRow('ledger', '💳', 'amb', l3) +
+    '<div class="sr-chips">' + chips + '</div>';
+}
+var sooniCache = '';
+/* 히어로 높이가 달라져도(브리핑이 올라올 때 등) 집 지붕을 가리지 않도록 집 너비을 맞춘다 */
+function fitHeroHouse(){
+  var hero = document.querySelector('.sooniro'), hw = document.querySelector('.housewrap');
+  if(!hero || !hw) return;
+  if(window.innerWidth <= 700){ hw.style.width = ''; return; }
+  var avail = window.innerHeight - hero.getBoundingClientRect().bottom - 12;
+  var w = Math.min(1440, window.innerWidth, Math.round(avail * 2));
+  hw.style.width = Math.max(w, 520) + 'px';
+}
+function renderSooni(){
+  var hi = sooniGreeting();
+  var hiEl = document.getElementById('sooniHi');
+  if(hiEl && hiEl.textContent !== hi) hiEl.textContent = hi;
+  var html = sooniRows();
+  var box = document.getElementById('sooniLines');
+  if(box && html !== sooniCache){ box.innerHTML = html; sooniCache = html; fitHeroHouse(); }
 }
 
 /* ---------------- room meta ---------------- */
@@ -2154,12 +2391,13 @@ function hasFocusedInput(){
 function renderAll(){
   renderSummary();
   renderPins();
+  renderSooni();
   if(ui.formOpen || hasFocusedInput()) return;   /* 입력 중에는 시트를 건드리지 않는다 */
   renderSheet();
 }
-function openRoom(room){
+function openRoom(room, opts){
   ui.room = room;
-  if(room === 'ledger'){ monthKey(); ui.catsEdit = false; ui.tab.ledger = 'spend'; }
+  if(room === 'ledger'){ monthKey(); ui.catsEdit = false; ui.tab.ledger = (opts && opts.tab === 'loan') ? 'loan' : 'spend'; }
   document.body.classList.add('open');
   var body = document.getElementById('shBody');
   body.innerHTML = '';
@@ -2200,7 +2438,12 @@ document.addEventListener('click', function(e){
   if(!el) return;
   var act = el.getAttribute('data-act');
 
-  if(act === 'open'){ e.preventDefault(); openRoom(el.getAttribute('data-room')); return; }
+  if(act === 'open'){
+    e.preventDefault();
+    var ltab = el.getAttribute('data-ltab');
+    openRoom(el.getAttribute('data-room'), ltab ? {tab:ltab} : null);
+    return;
+  }
   if(act === 'close'){ e.preventDefault(); closeRoom(); return; }
 
   if(act === 'tab'){
@@ -2701,11 +2944,16 @@ setInterval(function(){
 document.addEventListener('visibilitychange', function(){
   if(!document.hidden) pull();
 });
+var fitT = null;
+window.addEventListener('resize', function(){
+  clearTimeout(fitT);
+  fitT = setTimeout(fitHeroHouse, 120);
+});
 window.addEventListener('online', function(){ flush().then(pull); });
 window.addEventListener('offline', function(){ setSync('off'); });
 
 /* render once fonts are ready so the first paint is not a flash of fallback */
-if(document.fonts && document.fonts.ready) document.fonts.ready.then(renderAll);
+if(document.fonts && document.fonts.ready) document.fonts.ready.then(function(){ renderAll(); fitHeroHouse(); });
 })();
 </script>
 </body>
