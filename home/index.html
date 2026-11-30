@@ -1339,7 +1339,7 @@ function payBtns(sel){
 }
 function payChip(x){
   var k = payKey(x);
-  if(!k) return '<span class="chip pnone">결제수단 ?</span>';
+  if(!k) return '<span class="chip pnone">결제수단 미정</span>';
   return '<span class="chip ' + (k === 'card' ? 'pcard' : k === 'bank' ? 'pbank' : 'pcash') + '">' + PAY[k].e + ' ' + PAY[k].n + '</span>';
 }
 function ledgerForm(x){
