@@ -298,13 +298,52 @@ body.open .pin,body.open .hint,body.open .summary{filter:blur(1.5px);opacity:.5;
 .m-foot b{font-weight:830;color:#6C52C7;}
 .m-foot.over b{color:#D2274A;}
 .cats{display:flex;flex-direction:column;gap:7px;margin:0 0 14px;}
-.cat{display:grid;grid-template-columns:64px 1fr 78px;align-items:center;gap:9px;}
-.cat-n{font-size:11.5px;font-weight:760;color:#6A5A7C;}
+.cat{display:grid;grid-template-columns:74px 1fr 80px;align-items:center;gap:9px;}
+.cat-n{font-size:11.5px;font-weight:760;color:#6A5A7C;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
 .cat-bar{height:7px;border-radius:999px;background:#F4EEFA;overflow:hidden;}
 .cat-bar i{display:block;height:100%;border-radius:999px;transition:width .35s ease;}
 .cat-v{font-size:11.5px;font-weight:760;color:#8B7C99;text-align:right;font-variant-numeric:tabular-nums;}
 .amt{font-size:14.5px;font-weight:840;color:#4A3A5C;white-space:nowrap;letter-spacing:-0.03em;align-self:center;}
 .amt span{font-size:11px;font-weight:740;color:#A291AE;margin-left:2px;}
+
+/* ledger · 결제수단 · 대분류/소분류 */
+.split{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin:12px 0 0;}
+.split button{display:flex;flex-direction:column;gap:2px;padding:8px 8px 7px;border-radius:13px;background:#fff;border:1px solid #EFE7FA;text-align:left;min-width:0;}
+.split button.on{border-color:#C7B0F3;background:#FAF5FF;box-shadow:0 8px 16px -14px rgba(104,71,214,.9);}
+.split .sk{display:flex;align-items:center;gap:4px;font-size:10.4px;font-weight:790;color:#9C8DA8;white-space:nowrap;}
+.split .sv{font-size:12.8px;font-weight:840;color:#4A3A5C;letter-spacing:-0.03em;font-variant-numeric:tabular-nums;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.split .sv span{font-size:10px;font-weight:730;color:#A291AE;margin-left:1px;}
+.split .sv.dim{color:#BDB0CA;}
+.splitnote{font-size:10.7px;font-weight:660;color:#A291AE;margin:8px 0 0;line-height:1.55;}
+.splitnote b{color:#7B5CE6;font-weight:820;}
+.splitnote button{font-size:10.7px;font-weight:820;color:#6A4FD4;text-decoration:underline;text-underline-offset:2px;text-decoration-color:#D6C4F8;}
+.chips.ledger{margin:0 0 9px;}
+.chips.ledger:last-of-type{margin-bottom:13px;}
+.fchip.fcat.on{background:var(--c,#7B5CE6);color:#fff;box-shadow:0 10px 18px -14px rgba(60,40,90,.9);}
+.fchip .n{font-weight:820;opacity:.72;margin-left:3px;font-variant-numeric:tabular-nums;}
+.chip.pcat{background:#F4EEFF;color:#6E56C8;}
+.chip.pcard{background:#ECE8FF;color:#5A45C4;}
+.chip.pbank{background:#E2F6EE;color:#1F7D67;}
+.chip.pcash{background:#FFF0DA;color:#A8690F;}
+.chip.pnone{background:#F3F0F7;color:#A291AE;font-weight:720;}
+.payrow{display:flex;gap:7px;margin:2px 0 0;}
+.paybtn{flex:1;padding:10px 4px;border-radius:13px;background:#fff;border:1px solid #E9DFF8;font-size:12.3px;font-weight:790;color:#8C7BA0;white-space:nowrap;}
+.paybtn.card.on{background:#6E56D8;border-color:#6E56D8;color:#fff;box-shadow:0 12px 22px -16px rgba(90,60,190,.95);}
+.paybtn.bank.on{background:#2C8E76;border-color:#2C8E76;color:#fff;box-shadow:0 12px 22px -16px rgba(30,120,95,.95);}
+.paybtn.cash.on{background:#C4801C;border-color:#C4801C;color:#fff;box-shadow:0 12px 22px -16px rgba(160,100,20,.95);}
+.cedit{background:#FBF7FF;border:1px solid #F1E8FF;border-radius:16px;padding:12px 13px;margin:0 0 9px;}
+.ce-top{display:flex;align-items:center;gap:8px;}
+.ce-dot{width:11px;height:11px;border-radius:50%;flex:0 0 auto;}
+.ce-top input{flex:1 1 auto;padding:7px 10px;font-size:13px;font-weight:790;min-width:0;}
+.ce-minors{display:flex;flex-wrap:wrap;gap:6px;margin:9px 0 0;}
+.ce-min{display:inline-flex;align-items:center;gap:4px;background:#F4EEFF;border-radius:999px;padding:4px 5px 4px 6px;}
+.ce-min input{padding:3px 7px;font-size:11.5px;font-weight:770;border-radius:999px;width:auto;max-width:126px;background:#fff;border-color:#E8DCFB;color:#6E56C8;}
+.ce-min .x{width:23px;height:23px;border-radius:50%;display:grid;place-items:center;font-size:11px;font-weight:800;color:#B49FD6;background:#fff;flex:0 0 auto;}
+.ce-add{display:flex;gap:6px;margin:9px 0 0;}
+.ce-add input{padding:7px 10px;font-size:12px;min-width:0;}
+.ce-add button{padding:0 13px;border-radius:11px;background:#EEE6FB;color:#6A4FD4;font-size:11.6px;font-weight:820;white-space:nowrap;flex:0 0 auto;}
+.ce-add button:active{background:#E4D8F8;}
+.ce-hint{font-size:10.7px;font-weight:650;color:#A79AB6;margin:9px 0 2px 2px;line-height:1.55;}
 
 /* fridge / pantry */
 .chips{display:flex;gap:6px;margin:4px 0 12px;flex-wrap:wrap;}
@@ -524,7 +563,8 @@ body.open #toast{bottom:104px;}
    진순님의 마이 홈 — 살림 보드
    저장 위치: Firebase Realtime Database  /home
      /home/schedule/<id>      {date,time,title,memo,cat,done,updatedAt}
-     /home/ledger/<id>        {date,item,amount,cat,updatedAt}
+     /home/ledger/<id>        {date,item,amount,major,majorName,minor,minorName,pay,updatedAt}
+     /home/ledgerCats         {v,list:[{key,name,color,minors:[{key,name}]}],updatedAt}
      /home/fridge/<id>        {name,place,exp,done,updatedAt}
      /home/meds/<id>          {name,use,exp,amount,updatedAt}
      /home/pantry/<id>        {name,qty,unit,min,updatedAt}
@@ -577,12 +617,43 @@ var SCHED_CAT = {
   meet:{n:'약속',bg:'#EFE9FF',fg:'#7B5CE6'},
   etc:{n:'기타',bg:'#F1EFF5',fg:'#8B7C99'}
 };
-var LEDGER_CAT = {
-  food:{n:'식비',c:'#F0A45C'},
-  living:{n:'생활용품',c:'#4FB3A0'},
-  kids:{n:'아이들',c:'#EC7A9A'},
-  etc:{n:'기타',c:'#8E7BD6'}
+/* 가계부: 결제수단 · 대분류/소분류 기본 틀 */
+var PAY = {
+  card:{n:'카드', e:'💳'},
+  bank:{n:'계좌', e:'🏦'},
+  cash:{n:'현금', e:'💵'}
 };
+var CAT_COLORS = ['#F0A45C','#EC7A9A','#7C8BE8','#8E7BD6','#4FB3A0','#5AA9E6','#C2679E','#D9A227'];
+function defCats(){
+  return [
+    {key:'food',   name:'식비',      color:'#F0A45C', minors:[
+      {key:'grocery',name:'장보기'},{key:'delivery',name:'배달'},{key:'snack',name:'간식'},
+      {key:'dining',name:'외식'},{key:'cafe',name:'카페'}]},
+    {key:'medical',name:'의료',      color:'#EC7A9A', minors:[
+      {key:'hospital',name:'병원'},{key:'pharmacy',name:'약국'}]},
+    {key:'edu',    name:'학비',      color:'#7C8BE8', minors:[
+      {key:'kinder',name:'유치원'},{key:'taekwondo',name:'태권도'},{key:'supply',name:'준비물·교재'}]},
+    {key:'fixed',  name:'고정·금융', color:'#8E7BD6', minors:[
+      {key:'insurance',name:'보험료'},{key:'pension',name:'국민연금'},{key:'loan',name:'대출금'},
+      {key:'cardpay',name:'카드값'},{key:'utility',name:'공과금·통신비'}]},
+    {key:'living', name:'생활·기타', color:'#4FB3A0', minors:[
+      {key:'living',name:'생활용품'},{key:'car',name:'자동차·주유'},{key:'outing',name:'나들이·기타'}]}
+  ];
+}
+/* 옛 분류(cat)만 있는 지출을 새 대분류로 보여 주기 위한 규칙 (저장된 값을 바꾸지 않고 화면에서만 맞춘다) */
+var OLD_CAT = {food:'식비', living:'생활용품', kids:'아이들', etc:'기타'};
+var OLD_RULES = [
+  [/태권도/, 'edu','taekwondo'], [/유치원|원비/, 'edu','kinder'],
+  [/보험|생명|실비|화재/, 'fixed','insurance'], [/연금/, 'fixed','pension'],
+  [/대출|이자/, 'fixed','loan'], [/카드값|카드대금|결제대금/, 'fixed','cardpay'],
+  [/통신|휴대폰|인터넷|전기|가스|수도|공과금|관리비/, 'fixed','utility'],
+  [/주유|기름|주차|세차/, 'living','car'],
+  [/약국/, 'medical','pharmacy'], [/병원|의원|치과|한의원/, 'medical','hospital'],
+  [/마트|장보기|이마트|코스트코|쿠팡/, 'food','grocery'],
+  [/배달|치킨|피자|족발/, 'food','delivery'], [/카페|커피/, 'food','cafe'],
+  [/간식|김밥|분식|과자/, 'food','snack'], [/외식|식당|식사|점심|저녁/, 'food','dining']
+];
+var OLD_CAT_MAJOR = {food:'food', living:'living', kids:'edu', etc:'living'};
 var FRIDGE_PLACE = { fridge:'냉장', freezer:'냉동', room:'실온' };
 var MED_USE = { fever:'해열제', cold:'감기약', oint:'연고', band:'밴드', etc:'기타' };
 var MED_AMT = { enough:{n:'충분',c:'q-good'}, some:{n:'보통',c:'q-mid'}, low:{n:'부족',c:'q-low'} };
@@ -594,6 +665,7 @@ var S = {
   schedule:{}, ledger:{}, fridge:{}, meds:{}, pantry:{},
   travel:{events:{},checks:{}},
   budget:{amount:800000,updatedAt:0},
+  ledgerCats:{v:1,list:[],updatedAt:0},
   meta:{}
 };
 var PENDING = [];
@@ -601,14 +673,14 @@ var lastSync = '';
 var pulling = false;
 var writeTs = {};   /* 'coll/id' → 방금 내가 쓴 시각 (늦게 도착한 옛 스냅샷을 무시) */
 var ui = {
-  room:null, tab:{schedule:'today'}, month:'', filter:{fridge:'all'},
+  room:null, tab:{schedule:'today'}, month:'', filter:{fridge:'all', ledger:{pay:'all',major:'all'}},
   form:{schedule:false,ledger:false,fridge:false,meds:false,pantry:false,travel:false,travelcheck:false},
-  edit:{meds:null,pantry:null}, budgetEdit:false, showDone:false,
+  edit:{meds:null,pantry:null,ledger:null}, budgetEdit:false, showDone:false, catsEdit:false,
   hideNote:{}, formOpen:false, busy:false
 };
 
 function blankState(){
-  return {schedule:{},ledger:{},fridge:{},meds:{},pantry:{},travel:{events:{},checks:{}},budget:{amount:800000,updatedAt:0},meta:{}};
+  return {schedule:{},ledger:{},fridge:{},meds:{},pantry:{},travel:{events:{},checks:{}},budget:{amount:800000,updatedAt:0},ledgerCats:{v:1,list:[],updatedAt:0},meta:{}};
 }
 function obj(v){ return (v && typeof v === 'object' && !Array.isArray(v)) ? v : {}; }
 function normalize(raw){
@@ -620,6 +692,9 @@ function normalize(raw){
   o.travel.events = clean(tr.events); o.travel.checks = clean(tr.checks);
   if(raw.budget && typeof raw.budget === 'object' && raw.budget.amount) o.budget = raw.budget;
   else if(typeof raw.budget === 'number') o.budget = {amount:raw.budget, updatedAt:0};
+  if(raw.ledgerCats && typeof raw.ledgerCats === 'object' && Array.isArray(raw.ledgerCats.list)){
+    o.ledgerCats = {v:raw.ledgerCats.v||1, list:raw.ledgerCats.list.filter(function(c){ return c && c.key && c.name; }), updatedAt:+raw.ledgerCats.updatedAt||0};
+  }
   if(raw.meta && typeof raw.meta === 'object') o.meta = raw.meta;
   return o;
 }
@@ -676,6 +751,7 @@ function loadLocal(){
 /* ---------------- firebase REST ---------------- */
 function url(coll, id){
   if(coll === 'budget') return FB+'/budget.json';
+  if(coll === 'ledgerCats') return FB+'/ledgerCats.json';
   return FB + fbPath(coll) + (id ? '/'+encodeURIComponent(id) : '') + '.json';
 }
 function req(method, u, body){
@@ -781,6 +857,10 @@ function mergeRemote(raw, t0){
   if(pb && pb.body) S.budget = pb.body;
   else if(fresh('budget/b')){ /* 내가 방금 바꿨다 */ }
   else if(r.budget && r.budget.amount && (+r.budget.updatedAt||0) >= (+S.budget.updatedAt||0)) S.budget = r.budget;
+  var pc = pendingFor('ledgerCats','c');
+  if(pc && pc.body) S.ledgerCats = pc.body;
+  else if(fresh('ledgerCats/c')){ /* 내가 방금 바꿨다 */ }
+  else if(r.ledgerCats && (+r.ledgerCats.updatedAt||0) >= (+S.ledgerCats.updatedAt||0)) S.ledgerCats = r.ledgerCats;
   if(r.meta && Object.keys(r.meta).length) S.meta = r.meta;
 }
 function items2(stateObj, coll){
@@ -823,7 +903,7 @@ function stripIds(st){
   return {
     schedule:c(st.schedule), ledger:c(st.ledger), fridge:c(st.fridge), meds:c(st.meds), pantry:c(st.pantry),
     travel:{events:c(st.travel.events), checks:c(st.travel.checks)},
-    budget:st.budget, meta:st.meta
+    budget:st.budget, ledgerCats:st.ledgerCats, meta:st.meta
   };
 }
 
@@ -885,14 +965,20 @@ function seed(){
 
   S.ledger = {};
   [
-    ['-24','유치원 원비','kids',320000],
-    ['-21','이마트 장보기','food',128400],
-    ['-17','휴지·세제','living',39800],
-    ['-11','아이들 겨울 내복','kids',45000],
-    ['-6','김밥·간식','food',12500],
-    ['-2','주유','etc',60000]
+    ['-24','유치원 원비','edu','kinder',320000,'bank'],
+    ['-21','이마트 장보기','food','grocery',128400,'card'],
+    ['-17','휴지·세제','living','living',39800,'card'],
+    ['-11','아이들 겨울 내복','living','living',45000,'card'],
+    ['-6','김밥·간식','food','snack',12500,'cash'],
+    ['-2','주유','living','car',60000,'card'],
+    ['-1','보험료','fixed','insurance',89000,'bank']
   ].forEach(function(a){
-    S.ledger[newId()] = {date:shift(+a[0]), item:a[1], cat:a[2], amount:a[3], sample:true, updatedAt:Date.now()};
+    var cl = defCats(), mm = null, qq = null;
+    cl.forEach(function(c){ if(c.key === a[2]) mm = c; });
+    if(mm) (mm.minors||[]).forEach(function(q){ if(q.key === a[3]) qq = q; });
+    S.ledger[newId()] = {date:shift(+a[0]), item:a[1], amount:a[4],
+      major:a[2], majorName:mm?mm.name:'', minor:a[3], minorName:qq?qq.name:'', pay:a[5],
+      sample:true, updatedAt:Date.now()};
   });
 
   S.fridge = {};
@@ -1068,8 +1154,9 @@ function subFor(room){
     return (tab === 'today' ? '오늘' : tab === 'week' ? '이번 주' : '전체') + ' · ' + n + '건' + (tab === 'today' ? (tl ? ' · ' + tl + '개 남았어요' : ' · 다 끝냈어요') : '');
   }
   if(room === 'ledger'){
+    if(ui.catsEdit) return '대분류·소분류 편집 · 저장돼요';
     var m = monthKey().split('-');
-    return m[0] + '년 ' + (+m[1]) + '월 · 지출 ' + monthRows().length + '건';
+    return m[0] + '년 ' + (+m[1]) + '월 · 지출 ' + monthRows().length + '건 · ' + won(monthTotal()) + '원';
   }
   if(room === 'fridge'){
     var l = fridgeLive();
@@ -1179,16 +1266,162 @@ function schedRow(x){
 }
 
 /* ---------------- ledger ---------------- */
-function ledgerBody(){
-  var m = monthKey(), sp = m.split('-');
-  var rs = monthRows().sort(function(a,b){
-    return (String(b.date||'')).localeCompare(String(a.date||'')) || ((+b.updatedAt||0) - (+a.updatedAt||0));
+function cats(){
+  var lc = S.ledgerCats;
+  var saved = lc && Array.isArray(lc.list) && (lc.list.length > 0 || (+lc.updatedAt || 0) > 0);
+  var src = saved ? lc.list : defCats();
+  return src.map(function(c){
+    return {key:c.key, name:String(c.name||''), color:c.color || '#8E7BD6',
+      minors:(Array.isArray(c.minors) ? c.minors : []).filter(function(q){ return q && q.key; })
+        .map(function(q){ return {key:q.key, name:String(q.name||'')}; })};
   });
-  var total = rs.reduce(function(s,x){ return s + (+x.amount||0); }, 0);
+}
+function findMajor(cl, key){
+  for(var i=0;i<cl.length;i++) if(cl[i].key === key) return cl[i];
+  return null;
+}
+/* 지출 한 건의 대분류·소분류 이름. 옛 지출(cat 만 있는 것)은 이름으로 짐작해 보여 준다 */
+function itemCat(x){
+  x = x || {};
+  var mk = x.major || '', mik = x.minor || '';
+  if(!mk && x.cat){
+    var nm = String(x.item || '');
+    for(var i=0;i<OLD_RULES.length;i++){
+      if(OLD_RULES[i][0].test(nm)){ mk = OLD_RULES[i][1]; mik = OLD_RULES[i][2]; break; }
+    }
+    if(!mk) mk = OLD_CAT_MAJOR[x.cat] || '';
+  }
+  var cl = cats(), m = findMajor(cl, mk);
+  if(m){
+    var q = null;
+    (m.minors || []).forEach(function(z){ if(z.key === mik) q = z; });
+    return {mname:m.name, miname:q ? q.name : '', color:m.color, mkey:m.key, mik:q ? q.key : ''};
+  }
+  return {mname:x.majorName || (x.cat ? OLD_CAT[x.cat] : '') || '분류 없음',
+    miname:x.minorName || '', color:'#9C8DA8', mkey:'', mik:''};
+}
+function payKey(x){ return (x && PAY[x.pay]) ? x.pay : ''; }
+function paySums(arr){
+  var o = {card:{amt:0,n:0}, bank:{amt:0,n:0}, cash:{amt:0,n:0}, none:{amt:0,n:0}};
+  arr.forEach(function(x){ var k = payKey(x) || 'none'; o[k].amt += (+x.amount || 0); o[k].n++; });
+  return o;
+}
+function saveCats(l){
+  var o = {v:1, list:l, updatedAt:Date.now()};
+  writeTs['ledgerCats/c'] = o.updatedAt;
+  S.ledgerCats = o; saveLocal();
+  send({coll:'ledgerCats', id:'c', method:'PUT', body:o, ts:Date.now()});
+}
+function nextColor(cl){
+  var used = {};
+  cl.forEach(function(c){ used[c.color] = 1; });
+  for(var i=0;i<CAT_COLORS.length;i++) if(!used[CAT_COLORS[i]]) return CAT_COLORS[i];
+  return CAT_COLORS[cl.length % CAT_COLORS.length];
+}
+function majorOpts(cl, sel){
+  return cl.map(function(c){
+    return '<option value="' + c.key + '"' + (c.key === sel ? ' selected' : '') + '>' + esc(c.name) + '</option>';
+  }).join('');
+}
+function minorOpts(m, sel){
+  var l = (m && m.minors) ? m.minors : [];
+  var h = '<option value=""' + (sel ? '' : ' selected') + '>소분류 없음</option>';
+  h += l.map(function(q){
+    return '<option value="' + q.key + '"' + (q.key === sel ? ' selected' : '') + '>' + esc(q.name) + '</option>';
+  }).join('');
+  return h;
+}
+function payBtns(sel){
+  return ['card','bank','cash'].map(function(k){
+    return '<button type="button" class="paybtn ' + k + (sel === k ? ' on' : '') + '" data-act="pay" data-v="' + k + '">' +
+      PAY[k].e + ' ' + PAY[k].n + '</button>';
+  }).join('');
+}
+function payChip(x){
+  var k = payKey(x);
+  if(!k) return '<span class="chip pnone">결제수단 ?</span>';
+  return '<span class="chip ' + (k === 'card' ? 'pcard' : k === 'bank' ? 'pbank' : 'pcash') + '">' + PAY[k].e + ' ' + PAY[k].n + '</span>';
+}
+function ledgerForm(x){
+  x = x || {};
+  var cl = cats();
+  var eid = x.id || '';
+  var mk = x.major || (cl[0] ? cl[0].key : '');
+  var mm = findMajor(cl, mk);
+  var h = '<form class="form" data-form="ledger"' + (eid ? ' data-id="' + eid + '"' : '') + '>';
+  if(eid) h += '<div class="fnote">✎ ' + esc(x.item || '') + ' 고치는 중</div>';
+  h += '<div class="fl">' +
+      '<label><span class="flbl">날짜</span><input type="date" name="date" value="' + esc(x.date || today()) + '" required></label>' +
+      '<label><span class="flbl">금액(원)</span><input name="amount" inputmode="numeric" placeholder="예) 32000" value="' + (x.amount || '') + '" required></label>' +
+    '</div>' +
+    '<label><span class="flbl">어디에 썼나요</span><input name="item" maxlength="50" placeholder="예) 이마트 장보기" value="' + esc(x.item || '') + '" required></label>';
+  if(!cl.length){
+    h += '<div class="fnote">대분류가 하나도 없어요. 위 <b>⚙️ 분류 편집</b>에서 먼저 만들어 주세요.</div>';
+  }else{
+    h += '<div class="fl">' +
+      '<label><span class="flbl">대분류</span><select name="major" data-sel="major">' + majorOpts(cl, mk) + '</select></label>' +
+      '<label><span class="flbl">소분류</span><select name="minor" data-sel="minor">' + minorOpts(mm, x.minor || '') + '</select></label>' +
+    '</div>';
+  }
+  h += '<div><span class="flbl">결제수단</span><div class="payrow">' + payBtns(payKey(x)) + '</div>' +
+    '<input type="hidden" name="pay" value="' + payKey(x) + '"></div>' +
+    '<div class="fbtns"><button type="button" class="btn b2" data-act="formcancel">취소</button>' +
+    '<button type="submit" class="btn b1">' + (eid ? '고치기' : '저장') + '</button></div>' +
+    '</form>';
+  return h;
+}
+function ledgerRow(x){
+  var c = itemCat(x);
+  var badge = '<span class="chip pcat" style="background:' + c.color + '1C;color:' + c.color + '">' +
+    esc(c.mname) + (c.miname ? ' › ' + esc(c.miname) : '') + '</span>';
+  return '<div class="item">' +
+    '<div class="r-main"><div class="r-t">' + esc(x.item || '(내용 없음)') + '</div>' +
+      '<div class="r-s">' + esc(shortDate(x.date)) + ' · ' + badge + ' ' + payChip(x) +
+      (x.sample ? ' <span class="chip sample">예시</span>' : '') + '</div></div>' +
+    '<div class="amt">' + won(x.amount) + '<span>원</span></div>' +
+    '<div class="racts">' +
+      '<button type="button" class="ib" data-act="ledit" data-id="' + x.id + '" aria-label="수정">✎</button>' +
+      '<button type="button" class="ib del" data-act="del" data-coll="ledger" data-id="' + x.id + '" aria-label="삭제">✕</button>' +
+    '</div></div>';
+}
+function catsEditorBody(){
+  var cl = cats();
+  var h = '<button type="button" class="more" data-act="catsback">‹ 가계부로 돌아가기</button>';
+  h += '<div class="note"><span><b>대분류</b> 이름을 고치고, <b>소분류</b>를 넣거나 뺄 수 있어요. 여기서 고친 이름은 이미 적어 둔 지출에도 그대로 보여요.</span></div>';
+  cl.forEach(function(c){
+    h += '<div class="cedit">' +
+      '<div class="ce-top"><span class="ce-dot" style="background:' + c.color + '"></span>' +
+        '<input class="ce-name" data-e="major" data-key="' + c.key + '" value="' + esc(c.name) + '" maxlength="12" aria-label="대분류 이름">' +
+        '<button type="button" class="ib del" data-act="catmajordel" data-key="' + c.key + '" aria-label="대분류 지우기">✕</button></div>' +
+      '<div class="ce-minors">' +
+        (c.minors || []).map(function(q){
+          return '<span class="ce-min"><input data-e="minor" data-key="' + c.key + '" data-k="' + q.key + '" value="' + esc(q.name) + '" maxlength="14" aria-label="소분류 이름">' +
+            '<button type="button" class="x" data-act="catminordel" data-key="' + c.key + '" data-k="' + q.key + '" aria-label="소분류 지우기">✕</button></span>';
+        }).join('') +
+      '</div>' +
+      '<form class="ce-add" data-form="catminor" data-key="' + c.key + '">' +
+        '<input name="name" maxlength="14" placeholder="소분류 추가 (예) 세탁"><button type="submit">추가</button></form>' +
+      '</div>';
+  });
+  h += '<form class="ce-add" data-form="catmajor" style="margin-top:4px">' +
+    '<input name="name" maxlength="12" placeholder="새 대분류 (예) 저축"><button type="submit">대분류 추가</button></form>';
+  h += '<div class="ce-hint">분류를 지우면 그 분류로 적어 둔 지출은 이름만 남아요. ✎로 다시 골라 주면 돼요.</div>';
+  return h;
+}
+function ledgerBody(){
+  if(ui.catsEdit) return catsEditorBody();
+  var m = monthKey(), sp = m.split('-');
+  var all = monthRows().sort(function(a,b){
+    return (String(b.date || '')).localeCompare(String(a.date || '')) || ((+b.updatedAt || 0) - (+a.updatedAt || 0));
+  });
+  var total = all.reduce(function(s,x){ return s + (+x.amount || 0); }, 0);
   var bud = budgetAmount();
   var pct = bud > 0 ? Math.min(100, total / bud * 100) : 0;
   var over = total > bud;
   var warn = !over && pct >= 70;
+  var ps = paySums(all);
+  var fl = ui.filter.ledger;
+  var cl = cats();
 
   var h = '<div class="mbar">' +
     '<button type="button" data-act="month" data-d="-1" aria-label="이전 달">‹</button>' +
@@ -1209,52 +1442,93 @@ function ledgerBody(){
       '<button type="button" class="mini" data-act="budgetcancel">취소</button>' +
     '</form>';
   }
+  /* 결제수단별 합계 — 누르면 그 수단만 보기 */
+  h += '<div class="split">' + ['card','bank','cash'].map(function(k){
+    var v = ps[k], on = fl.pay === k;
+    return '<button type="button" class="' + k + (on ? ' on' : '') + '" data-act="lspay" data-v="' + k + '" aria-label="' + PAY[k].n + '만 보기">' +
+      '<span class="sk">' + PAY[k].e + ' ' + PAY[k].n + (v.n ? ' ' + v.n + '건' : '') + '</span>' +
+      '<span class="sv' + (v.amt ? '' : ' dim') + '">' + won(v.amt) + '<span>원</span></span></button>';
+  }).join('') + '</div>';
+  if(ps.none.n){
+    h += '<div class="splitnote">결제수단을 안 고른 지출 <b>' + ps.none.n + '건 · ' + won(ps.none.amt) + '원</b> · ' +
+      '<button type="button" data-act="lspay" data-v="none">' + (fl.pay === 'none' ? '전체 보기' : '✎ 눌러서 카드/계좌 정하기') + '</button></div>';
+  }
   h += '<div class="bar' + (over ? ' over' : warn ? ' warn' : '') + '"><i style="width:' + pct.toFixed(1) + '%"></i></div>';
   h += '<div class="m-foot' + (over ? ' over' : '') + '">' + (bud > 0 ? '예산의 <b>' + Math.round(total / bud * 100) + '%</b> · ' :
       '') + (over ? '예산보다 <b>' + won(total - bud) + '원</b> 더 썼어요' : '남은 <b>' + won(Math.max(0, bud - total)) + '원</b>') + '</div>';
   h += '</div>';
 
-  var sums = {};
-  Object.keys(LEDGER_CAT).forEach(function(k){ sums[k] = 0; });
-  rs.forEach(function(x){ sums[x.cat] = (sums[x.cat] || 0) + (+x.amount || 0); });
-  var mx = Math.max(1, total);
-  h += '<div class="cats">';
-  Object.keys(LEDGER_CAT).forEach(function(k){
-    var c = LEDGER_CAT[k], v = sums[k] || 0;
-    h += '<div class="cat"><span class="cat-n">' + c.n + '</span>' +
-      '<span class="cat-bar"><i style="width:' + (v / mx * 100).toFixed(1) + '%;background:' + c.c + '"></i></span>' +
-      '<span class="cat-v">' + (v ? won(v) : '–') + '</span></div>';
-  });
-  h += '</div>';
+  /* 대분류(고른 대분류가 있으면 소분류) 별 막대 */
+  var mmOn = fl.major !== 'all' ? findMajor(cl, fl.major) : null;
+  var bars = [];
+  if(mmOn){
+    var mv = {};
+    all.forEach(function(x){
+      var c = itemCat(x);
+      if(c.mkey === mmOn.key) mv[c.mik] = (mv[c.mik] || 0) + (+x.amount || 0);
+    });
+    (mmOn.minors || []).forEach(function(q){ bars.push({name:q.name, color:mmOn.color, v:mv[q.key] || 0}); });
+    if(mv['']) bars.push({name:'소분류 없음', color:'#C6B9D4', v:mv['']});
+  }else{
+    bars = cl.map(function(c){ return {name:c.name, color:c.color, v:0, key:c.key}; });
+    var orphan = 0;
+    all.forEach(function(x){
+      var c = itemCat(x), hit = null;
+      bars.forEach(function(b){ if(b.key === c.mkey) hit = b; });
+      if(hit) hit.v += (+x.amount || 0); else orphan += (+x.amount || 0);
+    });
+    if(orphan) bars.push({name:'옛 분류', color:'#C6B9D4', v:orphan});
+    bars.sort(function(a,b){ return b.v - a.v; });
+  }
+  var mx = 1;
+  bars.forEach(function(b){ if(b.v > mx) mx = b.v; });
+  h += '<div class="sect"><h4>' + (mmOn ? esc(mmOn.name) + ' 소분류' : '대분류별 지출') + '<em>' + all.length + '건</em></h4>' +
+    '<button type="button" data-act="cats">⚙️ 분류 편집</button></div>';
+  if(bars.length){
+    h += '<div class="cats">' + bars.map(function(b){
+      return '<div class="cat"><span class="cat-n">' + esc(b.name) + '</span>' +
+        '<span class="cat-bar"><i style="width:' + (b.v / mx * 100).toFixed(1) + '%;background:' + b.color + '"></i></span>' +
+        '<span class="cat-v">' + (b.v ? won(b.v) : '–') + '</span></div>';
+    }).join('') + '</div>';
+  }
+
+  /* 대분류 고르기 (지출을 적는 중에는 숨김) */
+  if(!ui.form.ledger){
+    var cnt = {};
+    all.forEach(function(x){ var c = itemCat(x); if(c.mkey) cnt[c.mkey] = (cnt[c.mkey] || 0) + 1; });
+    h += '<div class="chips ledger">' +
+      '<button type="button" class="fchip' + (fl.major === 'all' && fl.pay === 'all' ? ' on' : '') + '" data-act="lsmajor" data-v="all">전체</button>' +
+      cl.map(function(c){
+        return '<button type="button" class="fchip fcat' + (fl.major === c.key ? ' on' : '') + '" style="--c:' + c.color + '" ' +
+          'data-act="lsmajor" data-v="' + c.key + '">' + esc(c.name) + (cnt[c.key] ? '<span class="n">' + cnt[c.key] + '</span>' : '') + '</button>';
+      }).join('') + '</div>';
+  }
 
   if(ui.form.ledger){
-    h += '<form class="form" data-form="ledger">' +
-      '<div class="fl"><label><span class="flbl">날짜</span><input type="date" name="date" value="' + esc(today()) + '" required></label>' +
-      '<label><span class="flbl">금액(원)</span><input name="amount" inputmode="numeric" placeholder="예) 32000" required></label></div>' +
-      '<label><span class="flbl">어디에 썼나요</span><input name="item" maxlength="50" placeholder="예) 이마트 장보기" required></label>' +
-      '<label><span class="flbl">분류</span><select name="cat">' + Object.keys(LEDGER_CAT).map(function(k){
-        return '<option value="' + k + '"' + (k === 'food' ? ' selected' : '') + '>' + LEDGER_CAT[k].n + '</option>';
-      }).join('') + '</select></label>' +
-      '<div class="fbtns"><button type="button" class="btn b2" data-act="formcancel">취소</button><button type="submit" class="btn b1">저장</button></div>' +
-    '</form>';
+    var src = ui.edit.ledger && items('ledger')[ui.edit.ledger];
+    var ed = src ? Object.assign({id:ui.edit.ledger}, src) : null;
+    if(ed && !ed.major){ var ic = itemCat(ed); ed.major = ic.mkey; ed.minor = ic.mik; }
+    h += ledgerForm(ed || {});
   }
 
   h += sampleNote('ledger');
-  if(!rs.length){
+
+  var shown = all.filter(function(x){
+    if(fl.pay !== 'all' && (payKey(x) || 'none') !== fl.pay) return false;
+    if(fl.major !== 'all' && itemCat(x).mkey !== fl.major) return false;
+    return true;
+  });
+  var shownSum = shown.reduce(function(s,x){ return s + (+x.amount || 0); }, 0);
+  if(!all.length){
     h += emptyBox('🧾', '이 달에 적은 지출이 없어요', '영수증을 순이에게 보내도 되고, 아래 <b>+ 지출 추가</b>로 직접 적어도 돼요.');
   }else{
-    h += '<div class="list">';
-    rs.forEach(function(x){
-      var c = LEDGER_CAT[x.cat] || LEDGER_CAT.etc;
-      h += '<div class="item">' +
-        '<div class="r-main"><div class="r-t">' + esc(x.item || '(내용 없음)') + '</div>' +
-        '<div class="r-s">' + esc(shortDate(x.date)) + ' · <span class="chip" style="background:' + c.c + '22;color:' + c.c + '">' + c.n + '</span>' +
-        (x.sample ? ' <span class="chip sample">예시</span>' : '') + '</div></div>' +
-        '<div class="amt">' + won(x.amount) + '<span>원</span></div>' +
-        '<button type="button" class="ib del" data-act="del" data-coll="ledger" data-id="' + x.id + '" aria-label="삭제">✕</button>' +
-      '</div>';
-    });
-    h += '</div>';
+    h += '<div class="sect"><h4>지출 내역<em>' + shown.length + '건' + (fl.pay !== 'all' || fl.major !== 'all' ? ' / 전체 ' + all.length + '건' : '') + '</em></h4>' +
+      '<span class="amt" style="font-size:12.5px">' + won(shownSum) + '<span>원</span></span></div>';
+    if(!shown.length){
+      h += emptyBox('🔍', '이 조건에 맞는 지출이 없어요', '위에서 <b>전체</b>를 누르면 다 보여요.');
+    }else{
+      h += '<div class="list">' + shown.map(ledgerRow).join('') + '</div>';
+    }
   }
   return h;
 }
@@ -1481,8 +1755,11 @@ function bodyFor(room){
 }
 function footFor(room){
   if(ui.form[room]) return '';
+  if(room === 'ledger'){
+    if(ui.catsEdit) return '<button type="button" class="btn b2" data-act="catsback">다 됐어요</button>';
+    return '<button type="button" class="btn b1" data-act="form" data-form="ledger">+ 지출 추가</button>';
+  }
   if(room === 'schedule') return '<button type="button" class="btn b1" data-act="form" data-form="schedule">+ 일정 추가</button>';
-  if(room === 'ledger') return '<button type="button" class="btn b1" data-act="form" data-form="ledger">+ 지출 추가</button>';
   if(room === 'fridge') return '<button type="button" class="btn b1" data-act="form" data-form="fridge">+ 품목 추가</button>';
   if(room === 'meds') return '<button type="button" class="btn b1" data-act="form" data-form="meds">+ 약 추가</button>';
   if(room === 'pantry') return '<button type="button" class="btn b1" data-act="form" data-form="pantry">+ 품목 추가</button>';
@@ -1518,7 +1795,7 @@ function renderAll(){
 }
 function openRoom(room){
   ui.room = room;
-  if(room === 'ledger') monthKey();
+  if(room === 'ledger'){ monthKey(); ui.catsEdit = false; }
   document.body.classList.add('open');
   var body = document.getElementById('shBody');
   body.innerHTML = '';
@@ -1528,7 +1805,7 @@ function openRoom(room){
 function closeRoom(){
   ui.room = null;
   ui.formOpen = false;
-  ui.edit.meds = null; ui.edit.pantry = null; ui.budgetEdit = false;
+  ui.edit.meds = null; ui.edit.pantry = null; ui.edit.ledger = null; ui.budgetEdit = false; ui.catsEdit = false;
   Object.keys(ui.form).forEach(function(k){ ui.form[k] = false; });
   document.body.classList.remove('open');
 }
@@ -1578,6 +1855,74 @@ document.addEventListener('click', function(e){
   if(act === 'budgetcancelx'){ return; }
 
   if(act === 'filter'){ ui.filter.fridge = el.getAttribute('data-f'); renderSheet(); return; }
+  if(act === 'lspay'){
+    if(ui.form.ledger) return;
+    var pv = el.getAttribute('data-v');
+    ui.filter.ledger.pay = (ui.filter.ledger.pay === pv ? 'all' : pv);
+    ui.formOpen = false; renderSheet(); return;
+  }
+  if(act === 'lsmajor'){
+    if(ui.form.ledger) return;
+    var cv = el.getAttribute('data-v');
+    ui.filter.ledger.major = cv;
+    if(cv === 'all') ui.filter.ledger.pay = 'all';
+    ui.formOpen = false; renderSheet(); return;
+  }
+  if(act === 'pay'){
+    var pvv = el.getAttribute('data-v');
+    var form = el.closest('form');
+    if(form){
+      var inp = form.querySelector('input[name="pay"]');
+      if(inp) inp.value = pvv;
+      Array.prototype.forEach.call(form.querySelectorAll('.paybtn'), function(b){
+        b.classList.toggle('on', b.getAttribute('data-v') === pvv);
+      });
+    }
+    return;
+  }
+  if(act === 'cats'){
+    ui.catsEdit = true;
+    Object.keys(ui.form).forEach(function(k){ ui.form[k] = false; });
+    ui.formOpen = false; ui.edit.ledger = null;
+    renderSheet(); return;
+  }
+  if(act === 'catsback'){
+    ui.catsEdit = false; renderSheet(); return;
+  }
+  if(act === 'catmajordel'){
+    var ck = el.getAttribute('data-key');
+    var cls = cats(), cm = findMajor(cls, ck);
+    if(!cm) return;
+    var used = list('ledger').filter(function(x){ return itemCat(x).mkey === ck; }).length;
+    var snap = cls;
+    saveCats(cls.filter(function(c){ return c.key !== ck; }));
+    renderSheet();
+    toast(used ? '분류를 지웠어요 · 지출 ' + used + '건은 이름만 남겼어요' : '분류를 지웠어요', '되돌리기', function(){
+      saveCats(snap); renderSheet();
+    });
+    return;
+  }
+  if(act === 'catminordel'){
+    var mkr = el.getAttribute('data-key'), qkr = el.getAttribute('data-k');
+    var snap2 = cats();
+    var cl2 = cats(), mm2 = findMajor(cl2, mkr);
+    if(!mm2) return;
+    mm2.minors = (mm2.minors || []).filter(function(q){ return q.key !== qkr; });
+    saveCats(cl2); renderSheet();
+    toast('소분류를 지웠어요', '되돌리기', function(){ saveCats(snap2); renderSheet(); });
+    return;
+  }
+  if(act === 'ledit'){
+    var lid = el.getAttribute('data-id');
+    if(!items('ledger')[lid]) return;
+    ui.edit.ledger = lid;
+    Object.keys(ui.form).forEach(function(k){ ui.form[k] = false; });
+    ui.form.ledger = true; ui.formOpen = true;
+    renderSheet();
+    var li = document.querySelector('#shBody form[data-form="ledger"] input[name="item"]');
+    if(li) setTimeout(function(){ try{ li.focus({preventScroll:true}); }catch(err){} }, 60);
+    return;
+  }
   if(act === 'showdone'){ ui.showDone = !ui.showDone; renderSheet(); return; }
   if(act === 'notehide'){
     ui.hideNote[el.getAttribute('data-room')] = 1;
@@ -1591,6 +1936,8 @@ document.addEventListener('click', function(e){
     ui.form[f] = true; ui.formOpen = true;
     if(f !== 'meds') ui.edit.meds = null;
     if(f !== 'pantry') ui.edit.pantry = null;
+    if(f !== 'ledger') ui.edit.ledger = null;
+    if(f === 'ledger') ui.catsEdit = false;
     renderSheet();
     var first = document.querySelector('#shBody form[data-form="' + f + '"] input');
     if(first) setTimeout(function(){ try{ first.focus({preventScroll:true}); }catch(err){ first.focus(); } }, 60);
@@ -1598,7 +1945,7 @@ document.addEventListener('click', function(e){
   }
   if(act === 'formcancel'){
     Object.keys(ui.form).forEach(function(k){ ui.form[k] = false; });
-    ui.formOpen = false; ui.edit.meds = null; ui.edit.pantry = null; ui.budgetEdit = false;
+    ui.formOpen = false; ui.edit.meds = null; ui.edit.pantry = null; ui.edit.ledger = null; ui.budgetEdit = false;
     renderSheet(); return;
   }
   if(act === 'edit'){
@@ -1671,9 +2018,48 @@ document.addEventListener('submit', function(e){
   if(kind === 'ledger'){
     var amt = parseInt(String(g('amount')).replace(/[^0-9]/g,''), 10);
     if(!amt){ toast('금액을 숫자로 적어 주세요'); return; }
-    put('ledger', newId(), {date:g('date') || today(), item:g('item') || '지출', amount:amt, cat:g('cat') || 'etc'});
-    ui.form.ledger = false; ui.formOpen = false;
-    renderSheet(); toast('지출을 적었어요 · ' + won(amt) + '원');
+    var payv = g('pay');
+    if(!PAY[payv]){ toast('카드인지 계좌인지 골라 주세요'); return; }
+    var mk = g('major'), mik = g('minor');
+    var cl = cats(), mm = findMajor(cl, mk);
+    if(!mm){ toast('대분류를 골라 주세요'); return; }
+    var qq = null;
+    (mm.minors || []).forEach(function(z){ if(z.key === mik) qq = z; });
+    var leid = f.getAttribute('data-id');
+    put('ledger', leid || newId(), {
+      date:g('date') || today(), item:g('item') || '지출', amount:amt,
+      major:mm.key, majorName:mm.name, minor:qq ? qq.key : '', minorName:qq ? qq.name : '', pay:payv
+    });
+    ui.form.ledger = false; ui.formOpen = false; ui.edit.ledger = null;
+    renderSheet();
+    toast((leid ? '고쳤어요 · ' : '지출을 적었어요 · ') + PAY[payv].e + ' ' + PAY[payv].n + ' ' + won(amt) + '원');
+    return;
+  }
+  if(kind === 'catminor'){
+    var cmk = f.getAttribute('data-key');
+    var nm = g('name');
+    if(!nm) return;
+    var ccl = cats(), cmm = findMajor(ccl, cmk);
+    if(!cmm) return;
+    if((cmm.minors || []).some(function(q){ return q.name === nm; })){ toast('이미 있는 소분류예요'); return; }
+    cmm.minors = cmm.minors || [];
+    cmm.minors.push({key:'q' + Date.now().toString(36), name:nm});
+    saveCats(ccl); renderSheet();
+    var again = document.querySelector('form[data-form="catminor"][data-key="' + cmk + '"] input');
+    if(again) setTimeout(function(){ try{ again.focus({preventScroll:true}); }catch(err){} }, 40);
+    toast('소분류 “' + nm + '”를 넣었어요');
+    return;
+  }
+  if(kind === 'catmajor'){
+    var mn = g('name');
+    if(!mn) return;
+    var mcl = cats();
+    if(mcl.some(function(c){ return c.name === mn; })){ toast('이미 있는 대분류예요'); return; }
+    mcl.push({key:'m' + Date.now().toString(36), name:mn, color:nextColor(mcl), minors:[]});
+    saveCats(mcl); renderSheet();
+    var ni = document.querySelector('form[data-form="catmajor"] input');
+    if(ni) setTimeout(function(){ try{ ni.focus({preventScroll:true}); }catch(err){} }, 40);
+    toast('대분류 “' + mn + '”를 넣었어요');
     return;
   }
   if(kind === 'budget'){
@@ -1728,6 +2114,49 @@ document.addEventListener('submit', function(e){
     renderSheet();
     var ni = document.querySelector('form[data-form="travelcheck"] input');
     if(ni) setTimeout(function(){ try{ ni.focus({preventScroll:true}); }catch(err){} }, 30);
+    return;
+  }
+});
+
+/* select · 이름 고치기 */
+document.addEventListener('change', function(e){
+  var t = e.target;
+  if(!t || !t.getAttribute) return;
+
+  /* 대분류를 고르면 소분류 선택지가 바로 따라온다 */
+  if(t.getAttribute('data-sel') === 'major'){
+    var form = t.closest('form[data-form="ledger"]');
+    if(!form) return;
+    var mm = findMajor(cats(), t.value);
+    var sel = form.querySelector('select[data-sel="minor"]');
+    if(sel) sel.innerHTML = minorOpts(mm, '');
+    return;
+  }
+
+  var ek = t.getAttribute('data-e');
+  if(ek === 'major'){
+    var key = t.getAttribute('data-key');
+    var nm = String(t.value || '').trim();
+    if(!nm){ renderSheet(); return; }
+    var cl = cats(), hit = findMajor(cl, key);
+    if(!hit){ renderSheet(); return; }
+    if(hit.name === nm){ return; }
+    hit.name = nm;
+    saveCats(cl); renderSheet();
+    toast('대분류 이름을 “' + nm + '”로 바꿨어요');
+    return;
+  }
+  if(ek === 'minor'){
+    var mkey = t.getAttribute('data-key'), qkey = t.getAttribute('data-k');
+    var nm2 = String(t.value || '').trim();
+    if(!nm2){ renderSheet(); return; }
+    var cl2 = cats(), mm2 = findMajor(cl2, mkey);
+    if(!mm2){ renderSheet(); return; }
+    var qq = null;
+    (mm2.minors || []).forEach(function(q){ if(q.key === qkey) qq = q; });
+    if(!qq || qq.name === nm2){ return; }
+    qq.name = nm2;
+    saveCats(cl2); renderSheet();
     return;
   }
 });
