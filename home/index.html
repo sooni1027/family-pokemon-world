@@ -277,6 +277,8 @@ body.open .pin,body.open .hint,body.open .summary{filter:blur(1.5px);opacity:.5;
 .fbtns{display:flex;gap:8px;margin-top:2px;}
 .fbtns .btn{flex:1;padding:11px;font-size:13px;}
 .fnote{font-size:10.8px;font-weight:600;color:#A291AE;margin:-2px 0 0 3px;}
+.autoflag{display:none;align-items:center;gap:4px;font-size:11px;font-weight:810;color:#6A4FD4;background:#EFE6FF;border:1px solid #DECCFF;border-radius:999px;padding:5px 10px;align-self:flex-start;letter-spacing:-0.01em;}
+.autoflag.on{display:inline-flex;}
 
 /* ledger */
 .mbar{display:flex;align-items:center;justify-content:center;gap:14px;margin:4px 0 12px;}
@@ -1342,6 +1344,79 @@ function payChip(x){
   if(!k) return '<span class="chip pnone">결제수단 미정</span>';
   return '<span class="chip ' + (k === 'card' ? 'pcard' : k === 'bank' ? 'pbank' : 'pcash') + '">' + PAY[k].e + ' ' + PAY[k].n + '</span>';
 }
+/* 내역 문구에 따라 대분류·소분류를 자동으로 골라 준다.
+   ① 지금 쓰는 분류의 소분류 이름이 그대로 들어 있으면 그것부터 (분류 편집으로 새로 넣은 것도 바로 인식)
+   ② 자주 쓰는 키워드 사전 — 가장 긴 키워드가 이기고, 그 분류가 지금 있을 때만 적용 */
+var AUTO_KEYWORDS = [
+  {k:['보험','생명','화재','손해','실손','삼성화재','현대해상','DB손해'], major:'고정·금융', minor:'보험료'},
+  {k:['국민연금','연금','건강보험'], major:'고정·금융', minor:'국민연금'},
+  {k:['대출','이자','주담대'], major:'고정·금융', minor:'대출금'},
+  {k:['카드값','카드대금'], major:'고정·금융', minor:'카드값'},
+  {k:['통신비','인터넷','전기','수도','가스','관리비','공과금'], major:'고정·금융', minor:'공과금·통신비'},
+  {k:['배민','배달','요기요','쿠팡이츠','치킨','피자'], major:'식비', minor:'배달'},
+  {k:['마트','이마트','홈플러스','롯데마트','하나로마트','코스트코','장보기','야채','과일','고기'], major:'식비', minor:'장보기'},
+  {k:['편의점','CU','GS25','세븐일레븐','간식','빵','과자','아이스크림','떡볶이'], major:'식비', minor:'간식'},
+  {k:['카페','커피','스타벅스','메가커피','컴포즈','빽다방','투썸','이디야'], major:'식비', minor:'카페'},
+  {k:['식당','외식','국밥','삼겹살','초밥','파스타'], major:'식비', minor:'외식'},
+  {k:['병원','의원','소아과','내과','치과','이비인후과','안과','한의원'], major:'의료', minor:'병원'},
+  {k:['약국','약값','처방','감기약'], major:'의료', minor:'약국'},
+  {k:['유치원','원비','방과후'], major:'학비', minor:'유치원'},
+  {k:['태권도','합기도','학원','수영','피아노','미술'], major:'학비', minor:'태권도'},
+  {k:['준비물','교재','문구','문제집'], major:'학비', minor:'준비물·교재'},
+  {k:['주유','기름','세차','하이패스','주차','정비'], major:'생활·기타', minor:'자동차·주유'},
+  {k:['다이소','휴지','세제','물티슈','생활용품'], major:'생활·기타', minor:'생활용품'},
+  {k:['나들이','입장료','키즈카페','여행'], major:'생활·기타', minor:'나들이·기타'}
+];
+function catKey(s){ return String(s || '').replace(/\s+/g,'').toLowerCase(); }
+function autoPickCat(text, cl){
+  var t = catKey(text);
+  if(!t) return null;
+  var best = null;
+  cl.forEach(function(m){
+    (m.minors || []).forEach(function(q){
+      var nm = catKey(q.name);
+      if(nm.length < 2) return;
+      var pos = t.indexOf(nm);
+      if(pos < 0) return;
+      if(!best || nm.length > best.len || (nm.length === best.len && pos < best.pos)){
+        best = {mkey:m.key, mik:q.key, mname:m.name, miname:q.name, len:nm.length, pos:pos};
+      }
+    });
+  });
+  var hit = null;
+  AUTO_KEYWORDS.forEach(function(r){
+    r.k.forEach(function(kw){
+      var k = catKey(kw);
+      if(!k || t.indexOf(k) < 0) return;
+      if(hit && k.length <= hit.len) return;
+      hit = {major:r.major, minor:r.minor, len:k.length};
+    });
+  });
+  /* 소분류 이름이 걸렸어도, 더 긴 키워드가 있으면 그쪽이 이긴다 (예: '키즈카페'는 '카페'가 아니라 나들이) */
+  if(best && (!hit || best.len >= hit.len)) return best;
+  if(!hit) return null;
+  var maj = null, qq = null;
+  cl.forEach(function(c){ if(catKey(c.name) === catKey(hit.major)) maj = c; });
+  if(!maj) return best;
+  (maj.minors || []).forEach(function(z){ if(catKey(z.name) === catKey(hit.minor)) qq = z; });
+  if(!qq) return best;
+  return {mkey:maj.key, mik:qq.key, mname:maj.name, miname:qq.name};
+}
+function applyAutoCat(form, text){
+  var cl = cats();
+  var pick = autoPickCat(text, cl);
+  var badge = form.querySelector('.autoflag');
+  if(!pick){ if(badge) badge.classList.remove('on'); return; }
+  var majSel = form.querySelector('select[data-sel="major"]');
+  var minSel = form.querySelector('select[data-sel="minor"]');
+  if(!majSel || !minSel) return;
+  majSel.value = pick.mkey;
+  minSel.innerHTML = minorOpts(findMajor(cl, pick.mkey), pick.mik);
+  if(badge){
+    badge.textContent = '✨ 자동 분류됨 · ' + pick.mname + ' › ' + pick.miname;
+    badge.classList.add('on');
+  }
+}
 function ledgerForm(x){
   x = x || {};
   var cl = cats();
@@ -1361,7 +1436,8 @@ function ledgerForm(x){
     h += '<div class="fl">' +
       '<label><span class="flbl">대분류</span><select name="major" data-sel="major">' + majorOpts(cl, mk) + '</select></label>' +
       '<label><span class="flbl">소분류</span><select name="minor" data-sel="minor">' + minorOpts(mm, x.minor || '') + '</select></label>' +
-    '</div>';
+    '</div>' +
+    '<div class="autoflag" data-auto="1">✨ 자동 분류됨</div>';
   }
   h += '<div><span class="flbl">결제수단</span><div class="payrow">' + payBtns(payKey(x)) + '</div>' +
     '<input type="hidden" name="pay" value="' + payKey(x) + '"></div>' +
@@ -2118,6 +2194,17 @@ document.addEventListener('submit', function(e){
   }
 });
 
+/* 지출 내역을 적는 동안 대분류·소분류를 자동으로 맞춰 준다 */
+document.addEventListener('input', function(e){
+  var t = e.target;
+  if(!t || !t.getAttribute) return;
+  if(t.getAttribute('name') !== 'item') return;
+  var form = t.closest ? t.closest('form[data-form="ledger"]') : null;
+  if(!form) return;
+  if(form.dataset.manual === '1') return;
+  applyAutoCat(form, t.value);
+});
+
 /* select · 이름 고치기 */
 document.addEventListener('change', function(e){
   var t = e.target;
@@ -2127,9 +2214,18 @@ document.addEventListener('change', function(e){
   if(t.getAttribute('data-sel') === 'major'){
     var form = t.closest('form[data-form="ledger"]');
     if(!form) return;
+    form.dataset.manual = '1';   /* 손으로 고른 뒤에는 자동 분류가 덮어쓰지 않는다 */
+    var ab = form.querySelector('.autoflag'); if(ab) ab.classList.remove('on');
     var mm = findMajor(cats(), t.value);
     var sel = form.querySelector('select[data-sel="minor"]');
     if(sel) sel.innerHTML = minorOpts(mm, '');
+    return;
+  }
+  if(t.getAttribute('data-sel') === 'minor'){
+    var fmin = t.closest('form[data-form="ledger"]');
+    if(!fmin) return;
+    fmin.dataset.manual = '1';
+    var abm = fmin.querySelector('.autoflag'); if(abm) abm.classList.remove('on');
     return;
   }
 
