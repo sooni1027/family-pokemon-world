@@ -4054,9 +4054,9 @@ main{flex:1 1 auto;min-height:0;display:block;padding:2px 12px 12px;position:rel
 }
 @media (max-width:820px){
   /* 좁은 화면: 종이를 화면 폭에 맞춘 정사각형으로 두고, 아래로 이어서 본다 */
-  .coloring{grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto auto;gap:8px;
+  .coloring{grid-template-columns:minmax(0,1fr);grid-template-rows:min-content min-content min-content;gap:8px;
     overflow-y:auto;align-content:start;scrollbar-width:thin}
-  .col-main{order:1}
+  .col-main{order:1;grid-template-rows:auto auto}   /* 종이 아래 상태줄(확대 단추·앨범)이 종이를 가리지 않게 */
   .col-tools{order:2;max-height:none;overflow:visible}
   .col-side{order:3;max-height:none}
   .col-mons{grid-template-columns:repeat(auto-fill,72px);overflow:visible}
