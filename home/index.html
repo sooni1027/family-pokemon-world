@@ -1785,7 +1785,7 @@ function loanCard(l, c){
       (done ? '<b class="rest">다 갚았어요</b>' : '잔여 <b class="rest">' + c.remain + '회</b>') + ' · ' + c.pct + '%</div>' +
     '<div class="ln-bar"><i style="width:' + c.pct + '%"></i></div>' +
     '<div class="ln-money">월 <b>' + won(c.amount) + '</b>원 <span class="dot">·</span> 매월 ' + c.day + '일 납입</div>' +
-    '<div class="ln-sub">' + (done ? '상환 완료 · 그동안 낸 원금 <b>' + won(c.paid * c.amount) + '원</b>'
+    '<div class="ln-sub">' + (done ? '상환 완료 · 그동안 낸 상환액 <b>' + won(c.paid * c.amount) + '원</b>'
       : '예상 만기 <b>' + c.maturity + '</b> · 남은 원리금 <b>' + won(c.left) + '원</b>') + '</div>' +
     (l.memo ? '<div class="ln-memo">' + esc(l.memo) + '</div>' : '') +
     '<div class="ln-pay">' +
