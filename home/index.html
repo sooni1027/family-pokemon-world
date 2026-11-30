@@ -411,6 +411,25 @@ body.open .pin,body.open .hint,body.open .summary{filter:blur(1.5px);opacity:.5;
 .more{align-self:flex-start;font-size:11.5px;font-weight:760;color:#8A76A8;background:#F5F0FA;border-radius:999px;padding:6px 12px;margin:4px 0 8px;}
 .lowtag{color:#D2274A;font-weight:820;}
 
+/* fridge · 수량 · 개봉 상태 */
+.badge-qty{display:inline-block;font-size:10.8px;font-weight:840;padding:2px 7px;border-radius:999px;background:#EDE4FF;color:#6A4FD4;margin-left:5px;vertical-align:1px;font-variant-numeric:tabular-nums;}
+.chip.uns{background:#F0F4FB;color:#5D76A6;}
+.chip.opn{background:#FFEFD9;color:#B4630D;}
+.item.opened{background:#FFFCF5;border-color:#F7E8CE;}
+.rowacts{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:7px;}
+.rowacts .mini{align-self:center;}
+.mini.open{background:#FFEFD9;color:#B4630D;}
+.mini.open:active{background:#FBE3C4;}
+.mini.eat{background:#E7F6EF;color:#177E63;}
+.stp.sm button{width:27px;height:29px;font-size:13.5px;}
+.stp.sm .qv{min-width:27px;font-size:12.6px;}
+.stp.qtyin input{width:48px;min-width:0;padding:0;border:0;border-radius:0;text-align:center;font-size:13.5px;font-weight:840;background:transparent;font-variant-numeric:tabular-nums;}
+.stp.qtyin input:focus{box-shadow:none;}
+.qseg{display:flex;gap:6px;}
+.segbtn{flex:1;padding:10px 4px;border-radius:12px;background:#fff;border:1px solid #E9DFF8;font-size:11.5px;font-weight:790;color:#8C7BA0;white-space:nowrap;}
+.segbtn.on{background:#6E56D8;border-color:#6E56D8;color:#fff;box-shadow:0 10px 18px -15px rgba(90,60,190,.95);}
+.segbtn.on.opn{background:#C4801C;border-color:#C4801C;box-shadow:0 10px 18px -15px rgba(160,100,20,.95);}
+
 /* travel */
 .sect{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:6px 0 9px;}
 .sect h4{margin:0;font-size:12.5px;font-weight:830;color:#5C4B6C;letter-spacing:-0.02em;}
@@ -615,7 +634,7 @@ body.open #toast{bottom:104px;}
      /home/ledger/<id>        {date,item,amount,major,majorName,minor,minorName,pay,updatedAt}
      /home/ledgerCats         {v,list:[{key,name,color,minors:[{key,name}]}],updatedAt}
      /home/loans/<id>         {name,total,paid,amount,day,memo,lastPaid,links,updatedAt}
-     /home/fridge/<id>        {name,place,exp,done,updatedAt}
+     /home/fridge/<id>        {name,place,exp,qty,opened,done,updatedAt}   ※ qty 없으면 1개, opened 없으면 미개봉
      /home/meds/<id>          {name,use,exp,amount,updatedAt}
      /home/pantry/<id>        {name,qty,unit,min,updatedAt}
      /home/travel/events/<id> {title,date,place,note,tag,updatedAt}
@@ -725,7 +744,7 @@ var writeTs = {};   /* 'coll/id' → 방금 내가 쓴 시각 (늦게 도착한 
 var ui = {
   room:null, tab:{schedule:'today', ledger:'spend'}, month:'', filter:{fridge:'all', ledger:{pay:'all',major:'all'}},
   form:{schedule:false,ledger:false,loan:false,fridge:false,meds:false,pantry:false,travel:false,travelcheck:false},
-  edit:{meds:null,pantry:null,ledger:null,loan:null}, budgetEdit:false, showDone:false, catsEdit:false,
+  edit:{meds:null,pantry:null,fridge:null,ledger:null,loan:null}, budgetEdit:false, showDone:false, catsEdit:false,
   hideNote:{}, formOpen:false, busy:false, loanLink:{}
 };
 
@@ -1033,9 +1052,9 @@ function seed(){
 
   S.fridge = {};
   [
-    ['우유','fridge',1], ['계란','fridge',14], ['애호박','fridge',2], ['만두','freezer',40], ['사과','room',5]
+    ['우유','fridge',1,2], ['계란','fridge',14,10], ['애호박','fridge',2,1], ['만두','freezer',40,1], ['사과','room',5,3]
   ].forEach(function(a){
-    S.fridge[newId()] = {name:a[0], place:a[1], exp:shift(a[2]), done:false, sample:true, updatedAt:Date.now()};
+    S.fridge[newId()] = {name:a[0], place:a[1], exp:shift(a[2]), qty:a[3], opened:false, done:false, sample:true, updatedAt:Date.now()};
   });
 
   S.meds = {};
@@ -1080,6 +1099,10 @@ function todayItems(){ return list('schedule').filter(function(x){ return x.date
 function todayLeft(){ return todayItems().filter(function(x){ return !x.done; }).sort(function(a,b){ return String(a.time||'99:99').localeCompare(String(b.time||'99:99')); }); }
 function fridgeLive(){ return list('fridge').filter(function(x){ return !x.done; }); }
 function fridgeSoon(){ return fridgeLive().filter(function(x){ return daysTo(x.exp) <= 2; }); }
+/* 냉장고: 수량·개봉 상태 (옛 품목은 수량 1 · 미개봉으로 읽는다) */
+function fqty(x){ var q = parseInt(x && x.qty, 10); return (q > 0 && q < 1000) ? q : 1; }
+function fopened(x){ return !!(x && x.opened); }
+function fsum(arr){ return arr.reduce(function(s,x){ return s + fqty(x); }, 0); }
 function medsLow(){ return list('meds').filter(function(x){ return x.amount === 'low'; }); }
 function medsSoon(){ return list('meds').filter(function(x){ return x.exp && daysTo(x.exp) <= 30; }); }
 function pantryLow(){ return list('pantry').filter(function(x){ return (+x.qty||0) <= (+x.min||0); }); }
@@ -1115,7 +1138,7 @@ function renderSummary(){
   var tl = todayLeft();
   parts.push('오늘 일정 <b' + (tl.length ? '' : ' class="good"') + '>' + (tl.length ? tl.length+'건' : '다 끝') + '</b>');
   var fs = fridgeSoon();
-  parts.push('냉장고 임박 <b' + (fs.length ? ' class="hot"' : '') + '>' + fs.length + '개</b>');
+  parts.push('냉장고 임박 <b' + (fs.length ? ' class="hot"' : '') + '>' + fsum(fs) + '개</b>');
   var low = pantryLow();
   if(low.length){
     var x = low.sort(function(a,b){ return ((+a.qty||0)-(+a.min||0)) - ((+b.qty||0)-(+b.min||0)); })[0];
@@ -1157,9 +1180,9 @@ function renderPins(){
   if(fs.length){
     var near = fs.sort(function(a,b){ return daysTo(a.exp) - daysTo(b.exp); })[0];
     var dd = daysTo(near.exp);
-    setPin('fridge', '임박 <b class="hot">' + fs.length + '개</b> · ' + esc(near.name) + ' ' + (dd < 0 ? 'D+' + (-dd) : dd === 0 ? '오늘' : 'D-' + dd), fs.length);
+    setPin('fridge', '임박 <b class="hot">' + fsum(fs) + '개</b> · ' + esc(near.name) + ' ' + (dd < 0 ? 'D+' + (-dd) : dd === 0 ? '오늘' : 'D-' + dd), fsum(fs));
   }else{
-    setPin('fridge', '임박 <b class="good">없어요</b> · ' + fl.length + '개 보관', 0);
+    setPin('fridge', '임박 <b class="good">없어요</b> · ' + fsum(fl) + '개 보관', 0);
   }
   /* meds */
   var ml = medsLow(), ms = medsSoon();
@@ -1216,8 +1239,9 @@ function subFor(room){
   if(room === 'fridge'){
     var l = fridgeLive();
     var c = {fridge:0,freezer:0,room:0};
-    l.forEach(function(x){ if(c[x.place] != null) c[x.place]++; });
-    return '냉장 ' + c.fridge + ' · 냉동 ' + c.freezer + ' · 실온 ' + c.room + ' · 임박 ' + fridgeSoon().length;
+    l.forEach(function(x){ if(c[x.place] != null) c[x.place] += fqty(x); });
+    var opn = fsum(l.filter(fopened));
+    return '냉장 ' + c.fridge + ' · 냉동 ' + c.freezer + ' · 실온 ' + c.room + ' · 임박 ' + fsum(fridgeSoon()) + (opn ? ' · 개봉 ' + opn : '');
   }
   if(room === 'meds'){
     return list('meds').length + '종 · 임박 ' + medsSoon().length + ' · 부족 ' + medsLow().length;
@@ -1835,49 +1859,86 @@ function loansBody(){
 }
 
 /* ---------------- fridge ---------------- */
+function fridgeForm(x, id){
+  x = x || {};
+  var q = fqty(x), op = fopened(x);
+  return '<form class="form" data-form="fridge"' + (id ? ' data-id="' + id + '"' : '') + '>' +
+    (id ? '<div class="fnote">✎ ' + esc(x.name || '') + ' 고치는 중</div>' : '') +
+    '<label><span class="flbl">품목</span><input name="name" maxlength="30" placeholder="예) 우유" value="' + esc(x.name||'') + '" required></label>' +
+    '<div class="fl"><label><span class="flbl">보관 위치</span><select name="place">' +
+      Object.keys(FRIDGE_PLACE).map(function(k){ return '<option value="' + k + '"' + ((x.place || 'fridge') === k ? ' selected' : '') + '>' + FRIDGE_PLACE[k] + '</option>'; }).join('') +
+    '</select></label>' +
+    '<label><span class="flbl">유통기한</span><input type="date" name="exp" value="' + esc(x.exp||'') + '"></label></div>' +
+    '<div class="fl"><label><span class="flbl">수량(개)</span>' +
+      '<div class="stp qtyin"><button type="button" data-act="qstep" data-d="-1" aria-label="하나 줄이기">−</button>' +
+      '<input name="qty" inputmode="numeric" value="' + q + '" aria-label="수량">' +
+      '<button type="button" data-act="qstep" data-d="1" aria-label="하나 늘리기">＋</button></div></label>' +
+    '<label><span class="flbl">상태</span><div class="qseg">' +
+      '<input type="hidden" name="opened" value="' + (op ? '1' : '0') + '">' +
+      '<button type="button" class="segbtn' + (op ? '' : ' on') + '" data-act="oset" data-v="0">📦 미개봉</button>' +
+      '<button type="button" class="segbtn' + (op ? ' on opn' : '') + '" data-act="oset" data-v="1">🥄 개봉 중</button>' +
+    '</div></label></div>' +
+    '<div class="fbtns"><button type="button" class="btn b2" data-act="formcancel">취소</button><button type="submit" class="btn b1">' + (id ? '고치기' : '저장') + '</button></div>' +
+  '</form>';
+}
 function fridgeBody(){
   var all = list('fridge');
   var live = all.filter(function(x){ return !x.done; });
   var done = all.filter(function(x){ return x.done; });
   var f = ui.filter.fridge;
-  var shown = live.filter(function(x){ return f === 'all' || x.place === f; })
-    .sort(function(a,b){ return daysTo(a.exp) - daysTo(b.exp); });
-  var cnt = {all:live.length, fridge:0, freezer:0, room:0};
-  live.forEach(function(x){ if(cnt[x.place] != null) cnt[x.place]++; });
+  var shown = live.filter(function(x){
+      if(f === 'all') return true;
+      if(f === 'open') return fopened(x);
+      return x.place === f;
+    })
+    .sort(function(a,b){
+      var oa = fopened(a) ? 0 : 1, ob = fopened(b) ? 0 : 1;
+      return oa - ob || daysTo(a.exp) - daysTo(b.exp);
+    });
+  var cnt = {all:fsum(live), open:fsum(live.filter(fopened)), fridge:0, freezer:0, room:0};
+  live.forEach(function(x){ if(cnt[x.place] != null) cnt[x.place] += fqty(x); });
 
   var h = '<div class="chips">' +
-    [['all','전체'],['fridge','냉장'],['freezer','냉동'],['room','실온']].map(function(t){
+    [['all','전체'],['open','🥄 개봉 중'],['fridge','냉장'],['freezer','냉동'],['room','실온']].map(function(t){
       return '<button type="button" class="fchip' + (f === t[0] ? ' on' : '') + '" data-act="filter" data-f="' + t[0] + '">' + t[1] + ' ' + (cnt[t[0]] || 0) + '</button>';
     }).join('') + '</div>';
 
   if(ui.form.fridge){
-    h += '<form class="form" data-form="fridge">' +
-      '<label><span class="flbl">품목</span><input name="name" maxlength="30" placeholder="예) 우유" required></label>' +
-      '<div class="fl"><label><span class="flbl">보관 위치</span><select name="place">' +
-        Object.keys(FRIDGE_PLACE).map(function(k){ return '<option value="' + k + '">' + FRIDGE_PLACE[k] + '</option>'; }).join('') +
-      '</select></label>' +
-      '<label><span class="flbl">유통기한</span><input type="date" name="exp"></label></div>' +
-      '<div class="fbtns"><button type="button" class="btn b2" data-act="formcancel">취소</button><button type="submit" class="btn b1">저장</button></div>' +
-    '</form>';
+    var fe = ui.edit.fridge ? items('fridge')[ui.edit.fridge] : null;
+    h += fridgeForm(fe, ui.edit.fridge);
   }
 
   h += sampleNote('fridge');
   if(!shown.length){
-    h += emptyBox('🧊', f === 'all' ? '냉장고가 비어 있어요' : '이 칸은 비어 있어요', '아래 <b>+ 품목 추가</b>로 넣으면 유통기한 D-day를 매일 다시 계산해 둬요.');
+    h += emptyBox('🧊', f === 'all' ? '냉장고가 비어 있어요' : f === 'open' ? '개봉 중인 품목이 없어요' : '이 칸은 비어 있어요',
+      f === 'open' ? '📦 미개봉 품목에서 <b>개봉하기</b>를 누르면 이쪽으로 모여요.' : '아래 <b>+ 품목 추가</b>로 넣으면 유통기한 D-day를 매일 다시 계산해 둬요.');
   }else{
     h += '<div class="list">';
     shown.forEach(function(x){
-      var d = daysTo(x.exp);
-      h += '<div class="item">' +
+      var q = fqty(x), op = fopened(x);
+      h += '<div class="item' + (op ? ' opened' : '') + '">' +
         ddayBadge(x.exp) +
-        '<div class="r-main"><div class="r-t">' + esc(x.name || '(이름 없음)') + '</div>' +
+        '<div class="r-main"><div class="r-t">' + esc(x.name || '(이름 없음)') +
+          '<span class="badge-qty">' + q + '개</span></div>' +
         '<div class="r-s">' + (FRIDGE_PLACE[x.place] || '냉장') + (x.exp ? ' · ' + esc(x.exp) + '까지' : '') +
-        (x.sample ? ' · <span class="chip sample">예시</span>' : '') + '</div></div>' +
-        '<button type="button" class="mini" data-act="eat" data-id="' + x.id + '">다 먹음</button>' +
-        '<button type="button" class="ib del" data-act="del" data-coll="fridge" data-id="' + x.id + '" aria-label="삭제">✕</button>' +
+        (x.sample ? ' · <span class="chip sample">예시</span>' : '') + '</div>' +
+        '<div class="r-badges"><span class="chip ' + (op ? 'opn' : 'uns') + '">' + (op ? '🥄 개봉 중' : '📦 미개봉') + '</span>' +
+          (op ? '<span class="chip amb">먼저 먹어요</span>' : '') + '</div>' +
+        '<div class="rowacts">' +
+          '<div class="stp sm"><button type="button" data-act="fstep" data-id="' + x.id + '" data-d="-1" aria-label="하나 줄이기">−</button>' +
+            '<span class="qv">' + q + '</span>' +
+            '<button type="button" data-act="fstep" data-id="' + x.id + '" data-d="1" aria-label="하나 늘리기">＋</button></div>' +
+          (op ? '' : '<button type="button" class="mini open" data-act="fopen" data-id="' + x.id + '">' + (q > 1 ? '1개 개봉하기' : '개봉하기') + '</button>') +
+          '<button type="button" class="mini eat" data-act="eat" data-id="' + x.id + '">다 먹음</button>' +
+        '</div></div>' +
+        '<div class="racts">' +
+          '<button type="button" class="ib" data-act="fedit" data-id="' + x.id + '" aria-label="수정">✎</button>' +
+          '<button type="button" class="ib del" data-act="del" data-coll="fridge" data-id="' + x.id + '" aria-label="삭제">✕</button>' +
+        '</div>' +
       '</div>';
     });
     h += '</div>';
+    h += '<div class="fnote" style="margin-top:9px">−／+ 로 수량을 바로 맞추고, 📦 미개봉에서 <b>1개 개봉하기</b>를 누르면 개봉한 1개가 따로 나뉘어요.</div>';
   }
   if(done.length){
     h += '<button type="button" class="more" data-act="showdone">다 먹은 것 ' + done.length + '개 ' + (ui.showDone ? '접기' : '보기') + '</button>';
@@ -1885,7 +1946,7 @@ function fridgeBody(){
       h += '<div class="list">';
       done.forEach(function(x){
         h += '<div class="item done"><span class="dday dN">먹음</span>' +
-          '<div class="r-main"><div class="r-t">' + esc(x.name) + '</div><div class="r-s">' + (FRIDGE_PLACE[x.place] || '냉장') + '</div></div>' +
+          '<div class="r-main"><div class="r-t">' + esc(x.name) + '</div><div class="r-s">' + (FRIDGE_PLACE[x.place] || '냉장') + ' · ' + fqty(x) + '개</div></div>' +
           '<button type="button" class="mini" data-act="uneat" data-id="' + x.id + '">되돌리기</button>' +
           '<button type="button" class="ib del" data-act="del" data-coll="fridge" data-id="' + x.id + '" aria-label="삭제">✕</button>' +
         '</div>';
@@ -2108,7 +2169,7 @@ function openRoom(room){
 function closeRoom(){
   ui.room = null;
   ui.formOpen = false;
-  ui.edit.meds = null; ui.edit.pantry = null; ui.edit.ledger = null; ui.edit.loan = null; ui.budgetEdit = false; ui.catsEdit = false;
+  ui.edit.meds = null; ui.edit.pantry = null; ui.edit.fridge = null; ui.edit.ledger = null; ui.edit.loan = null; ui.budgetEdit = false; ui.catsEdit = false;
   Object.keys(ui.form).forEach(function(k){ ui.form[k] = false; });
   document.body.classList.remove('open');
 }
@@ -2267,6 +2328,7 @@ document.addEventListener('click', function(e){
     if(f !== 'pantry') ui.edit.pantry = null;
     if(f !== 'ledger') ui.edit.ledger = null;
     if(f !== 'loan') ui.edit.loan = null;
+    if(f !== 'fridge') ui.edit.fridge = null;
     if(f === 'ledger' || f === 'loan') ui.catsEdit = false;
     renderSheet();
     var first = document.querySelector('#shBody form[data-form="' + f + '"] input');
@@ -2275,7 +2337,7 @@ document.addEventListener('click', function(e){
   }
   if(act === 'formcancel'){
     Object.keys(ui.form).forEach(function(k){ ui.form[k] = false; });
-    ui.formOpen = false; ui.edit.meds = null; ui.edit.pantry = null; ui.edit.ledger = null; ui.edit.loan = null; ui.budgetEdit = false;
+    ui.formOpen = false; ui.edit.meds = null; ui.edit.pantry = null; ui.edit.fridge = null; ui.edit.ledger = null; ui.edit.loan = null; ui.budgetEdit = false;
     renderSheet(); return;
   }
   if(act === 'edit'){
@@ -2290,9 +2352,76 @@ document.addEventListener('click', function(e){
     return;
   }
   if(act === 'editcancel'){
-    ui.edit.meds = null; ui.edit.pantry = null;
-    ui.form.meds = false; ui.form.pantry = false; ui.formOpen = false;
+    ui.edit.meds = null; ui.edit.pantry = null; ui.edit.fridge = null;
+    ui.form.meds = false; ui.form.pantry = false; ui.form.fridge = false; ui.formOpen = false;
     renderSheet(); return;
+  }
+
+  /* 냉장고: 수량 · 개봉 상태 */
+  if(act === 'qstep'){
+    var qi = el.parentNode ? el.parentNode.querySelector('input[name="qty"]') : null;
+    if(!qi) return;
+    var qv = (parseInt(qi.value, 10) || 1) + (+el.getAttribute('data-d'));
+    qi.value = Math.min(99, Math.max(1, qv));
+    return;
+  }
+  if(act === 'oset'){
+    var of = el.closest('form');
+    if(!of) return;
+    var ov = el.getAttribute('data-v');
+    var oi = of.querySelector('input[name="opened"]');
+    if(oi) oi.value = ov;
+    Array.prototype.forEach.call(of.querySelectorAll('.segbtn'), function(b){
+      var on = b.getAttribute('data-v') === ov;
+      b.classList.toggle('on', on);
+      b.classList.toggle('opn', on && ov === '1');
+    });
+    return;
+  }
+  if(act === 'fstep'){
+    var fsid = el.getAttribute('data-id'), fdd = +el.getAttribute('data-d');
+    var fit = items('fridge')[fsid];
+    if(!fit || fit.done) return;
+    var fq = fqty(fit), nq = fq + fdd;
+    if(nq < 1){
+      var eatenSnap = Object.assign({}, fit);
+      put('fridge', fsid, Object.assign({}, fit, {qty:1, done:true}));
+      toast(fit.name + ' 다 먹었어요 · 냉장고에서 정리했어요', '되돌리기', function(){
+        var back = Object.assign({}, eatenSnap);
+        put('fridge', fsid, back);
+        toast('되돌렸어요');
+      });
+      return;
+    }
+    put('fridge', fsid, Object.assign({}, fit, {qty:Math.min(99, nq)}));
+    return;
+  }
+  if(act === 'fopen'){
+    var opid = el.getAttribute('data-id');
+    var opit = items('fridge')[opid];
+    if(!opit || opit.done) return;
+    var opq = fqty(opit);
+    if(opq >= 2){
+      put('fridge', opid, Object.assign({}, opit, {qty:opq - 1, opened:false}));
+      var split = {name:opit.name, place:opit.place || 'fridge', exp:opit.exp || '', qty:1, opened:true, done:false};
+      if(opit.sample) split.sample = true;
+      put('fridge', newId(), split);
+      toast('개봉한 1개를 따로 담았어요 · 미개봉 ' + (opq - 1) + '개는 그대로');
+    }else{
+      put('fridge', opid, Object.assign({}, opit, {qty:1, opened:true}));
+      toast('개봉 중으로 바꿨어요');
+    }
+    return;
+  }
+  if(act === 'fedit'){
+    var fid2 = el.getAttribute('data-id');
+    if(!items('fridge')[fid2]) return;
+    Object.keys(ui.form).forEach(function(k){ ui.form[k] = false; });
+    ui.edit.fridge = fid2; ui.form.fridge = true; ui.formOpen = true;
+    renderSheet();
+    var fnm = document.querySelector('#shBody form[data-form="fridge"] input[name="name"]');
+    if(fnm) setTimeout(function(){ try{ fnm.focus({preventScroll:true}); }catch(err){} }, 60);
+    return;
   }
 
   if(act === 'toggle'){
@@ -2422,9 +2551,20 @@ document.addEventListener('submit', function(e){
   }
   if(kind === 'fridge'){
     if(!g('name')){ toast('품목 이름을 적어 주세요'); return; }
-    put('fridge', newId(), {name:g('name'), place:g('place') || 'fridge', exp:g('exp'), done:false});
-    ui.form.fridge = false; ui.formOpen = false;
-    renderSheet(); toast('냉장고에 넣어 뒀어요');
+    var feid = f.getAttribute('data-id');
+    var fid = feid || newId();
+    var baseF = feid && items('fridge')[feid] ? items('fridge')[feid] : {};
+    var fqv = parseInt(String(g('qty')).replace(/[^0-9]/g,''), 10);
+    if(!fqv || fqv < 1) fqv = 1;
+    fqv = Math.min(99, fqv);
+    var fop = g('opened') === '1';
+    put('fridge', fid, Object.assign({}, baseF, {
+      name:g('name'), place:g('place') || 'fridge', exp:g('exp'),
+      qty:fqv, opened:fop, done:false
+    }));
+    ui.form.fridge = false; ui.formOpen = false; ui.edit.fridge = null;
+    renderSheet();
+    toast((feid ? '고쳤어요' : '냉장고에 넣어 뒀어요') + ' · ' + (fop ? '🥄 개봉 중' : '📦 미개봉') + ' ' + fqv + '개');
     return;
   }
   if(kind === 'meds'){
