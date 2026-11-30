@@ -3884,7 +3884,7 @@ main{flex:1 1 auto;min-height:0;display:block;padding:2px 12px 12px;position:rel
 .col-tools-head{display:flex;align-items:center;justify-content:space-between;padding:0 3px}
 .col-tools-head span:first-child{font-size:12.5px;font-weight:900;color:#3d4a63;letter-spacing:-.3px}
 .col-swatch{width:15px;height:15px;border-radius:50%;background:#f5c518;box-shadow:0 0 0 2px #fff,0 0 0 3.5px #dbe9f5}
-.col-toolrow{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.col-toolrow{display:grid;grid-template-columns:repeat(2,1fr);gap:6px}
 .col-toolrow.two{grid-template-columns:1fr 1fr}
 .col-tool{
   display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;
@@ -3915,7 +3915,22 @@ main{flex:1 1 auto;min-height:0;display:block;padding:2px 12px 12px;position:rel
 }
 .col-color.on{box-shadow:0 0 0 3px #4a9bea, inset 0 -2px 4px rgba(0,0,0,.16);transform:scale(1.06)}
 .col-color:active{transform:scale(.94)}
+/* 🕒 최근 쓴 색 — 실제로 칠한 색만 모인다 (최대 8개) */
+.col-recent{display:grid;grid-template-columns:repeat(8,1fr);gap:5px;align-items:center;padding:3px 3px 4px}
+.col-rc{
+  width:100%;aspect-ratio:1/1;border-radius:50%;background:var(--c);
+  box-shadow:inset 0 0 0 1.5px rgba(70,100,130,.16), inset 0 -2px 4px rgba(0,0,0,.16), 0 1px 2px rgba(40,70,100,.22), 0 0 0 2px #fff;
+  transition:transform .1s;
+}
+.col-rc.on{box-shadow:0 0 0 3px #4a9bea, inset 0 0 0 1.5px rgba(70,100,130,.16), inset 0 -2px 4px rgba(0,0,0,.16);transform:scale(1.08)}
+.col-rc:active{transform:scale(.92)}
+.col-recent .empty{
+  grid-column:1 / -1;padding:5px 2px;border-radius:10px;background:#f7fbff;text-align:center;
+  font-size:10px;font-weight:800;color:#b2c5d4;letter-spacing:-.2px;
+}
+.col-recent .empty[hidden]{display:none}
 .col-pick{
+  width:100%;border:0;
   display:flex;align-items:center;gap:6px;height:36px;padding:0 10px;border-radius:11px;cursor:pointer;
   background:linear-gradient(180deg,#fff,#f4faff);box-shadow:inset 0 0 0 1.5px #cfe6f8;
   font-size:11.5px;font-weight:900;color:#2f7fca;letter-spacing:-.3px;
@@ -3974,6 +3989,51 @@ main{flex:1 1 auto;min-height:0;display:block;padding:2px 12px 12px;position:rel
 .al-empty-t{font-size:15px;font-weight:900;color:#3d4a63}
 .al-empty-n{font-size:12px;font-weight:800;color:#93a8ba;line-height:1.55}
 .al-empty-n b{color:#5b9bd8}
+
+/* ---------- 🌈 내 맘대로 색 고르기 (큰 색상표 모달) ---------- */
+.col-colormodal{width:min(700px,96vw);padding:15px 18px 12px}
+.col-cp-grid{
+  display:flex;flex-direction:column;gap:6px;max-height:min(66vh,640px);overflow:auto;padding:3px 2px;
+  scrollbar-width:thin;
+}
+.cp-fam{display:flex;align-items:center;gap:8px}
+.cp-fam-n{
+  flex:0 0 42px;text-align:right;font-size:10.5px;font-weight:900;color:#8296ab;letter-spacing:-.3px;
+  white-space:nowrap;
+}
+.cp-fam-c{flex:1 1 auto;display:grid;grid-template-columns:repeat(8,1fr);gap:6px;min-width:0}
+.cp-sw{
+  position:relative;width:100%;height:46px;border-radius:12px;background:var(--c);
+  box-shadow:inset 0 0 0 1.5px rgba(70,100,130,.14), inset 0 -2px 4px rgba(0,0,0,.14), 0 1px 2px rgba(40,70,100,.2), 0 0 0 2px #fff;
+  transition:transform .1s, box-shadow .1s;
+}
+.cp-sw.on{box-shadow:0 0 0 3px #fff, 0 0 0 5.5px #4a9bea, inset 0 0 0 1.5px rgba(70,100,130,.14), inset 0 -2px 4px rgba(0,0,0,.14)}
+.cp-sw.on::after{
+  content:'✓';position:absolute;right:3px;bottom:3px;width:17px;height:17px;border-radius:50%;
+  background:#3d94e8;color:#fff;font-size:10px;font-weight:900;display:flex;align-items:center;justify-content:center;
+  box-shadow:0 1px 3px rgba(20,60,110,.45);
+}
+.cp-sw:active{transform:scale(.94)}
+.col-cp-foot{
+  display:flex;align-items:center;justify-content:center;gap:8px;padding-top:11px;
+  font-size:11.5px;font-weight:900;color:#8296ab;letter-spacing:-.3px;
+}
+.col-cp-now{width:20px;height:20px;border-radius:50%;background:#f5c518;box-shadow:0 0 0 2px #fff, 0 0 0 3.5px #dbe9f5}
+.col-cp-foot b{font-size:11px;font-weight:900;color:#4b7ea8;letter-spacing:.3px}
+@media (max-height:820px){
+  /* 낮은 태블릿·노트북 화면에서도 색상표가 스크롤 없이 한눈에 */
+  .col-cp-grid{gap:5px}
+  .cp-sw{height:40px}
+}
+@media (max-width:820px){
+  .col-colormodal{width:min(560px,96vw);padding:12px 12px 10px}
+  .col-cp-grid{gap:5px;max-height:68vh}
+  .cp-fam{gap:5px}
+  .cp-fam-n{flex:0 0 34px;font-size:9.5px}
+  .cp-fam-c{gap:5px}
+  .cp-sw{height:40px;border-radius:10px}
+  .cp-sw.on::after{width:15px;height:15px;font-size:9px}
+}
 
 @media (max-width:1100px){
   .coloring{grid-template-columns:158px minmax(0,1fr) 258px;gap:8px}
@@ -5074,10 +5134,11 @@ main{flex:1 1 auto;min-height:0;display:block;padding:2px 12px 12px;position:rel
         </div>
         <aside class="col-tools">
           <div class="col-tools-head"><span>🖍 그리기 도구</span><span class="col-swatch" id="colSwatch" aria-hidden="true"></span></div>
-          <div class="col-toolrow">
+          <div class="col-toolrow" id="colToolRow" role="group" aria-label="그리기 도구">
             <button type="button" class="col-tool on" data-coltool="fill" aria-pressed="true"><span class="e">🪣</span>채우기</button>
             <button type="button" class="col-tool" data-coltool="crayon" aria-pressed="false"><span class="e">🖍</span>크레파스</button>
             <button type="button" class="col-tool" data-coltool="eraser" aria-pressed="false"><span class="e">🧽</span>지우개</button>
+            <button type="button" class="col-tool" data-coltool="eyedropper" aria-pressed="false"><span class="e">💧</span>스포이드</button>
           </div>
           <div class="col-toolrow two">
             <button type="button" class="col-tool small" id="colUndo" disabled>↩️ 되돌리기</button>
@@ -5091,12 +5152,13 @@ main{flex:1 1 auto;min-height:0;display:block;padding:2px 12px 12px;position:rel
           </div>
           <div class="col-pal-head"><span>🎨 색 고르기</span><b>16가지</b></div>
           <div class="col-palette" id="colPalette" role="group" aria-label="색 고르기"></div>
-          <label class="col-pick" for="colColorInput">
+          <div class="col-pal-head"><span>🕒 최근 쓴 색</span><b id="colRecentN">0</b></div>
+          <div class="col-recent" id="colRecent" role="group" aria-label="최근 쓴 색"></div>
+          <button type="button" class="col-pick" id="colColorBtn" aria-haspopup="dialog">
             <span class="e" aria-hidden="true">🌈</span>
             <span class="t">내 맘대로 색 고르기</span>
             <span class="col-hex" id="colHex">#F5C518</span>
-            <input type="color" id="colColorInput" value="#f5c518" aria-label="내 맘대로 색 고르기">
-          </label>
+          </button>
           <button type="button" class="col-save" id="colSave"><span class="e" aria-hidden="true">💾</span>내 앨범 저장</button>
           <div class="col-mail-to" id="colMailTo" role="group" aria-label="누구에게 보낼까" hidden>
             <span>받는 사람</span>
@@ -5897,6 +5959,25 @@ main{flex:1 1 auto;min-height:0;display:block;padding:2px 12px 12px;position:rel
       <div class="al-empty-em">🎨</div>
       <div class="al-empty-t">아직 저장한 그림이 없어요</div>
       <div class="al-empty-n">색칠을 마치고 <b>💾 내 앨범 저장</b>을 누르면<br>여기에 한 장씩 모여요</div>
+    </div>
+  </div>
+</div>
+
+<!-- ============ 🌈 내 맘대로 색 고르기 (큰 색상표) ============ -->
+<div class="modal-layer" id="colColorModal" data-modal>
+  <div class="modal col-colormodal" role="dialog" aria-label="내 맘대로 색 고르기">
+    <div class="modal-head">
+      <div>
+        <h3>🌈 내 맘대로 색 고르기</h3>
+        <p>갖고 싶은 색을 콕 눌러 보세요. 바로 그 색으로 칠할 수 있어요</p>
+      </div>
+      <button class="modal-close" data-close aria-label="색상표 닫기">✕</button>
+    </div>
+    <div class="col-cp-grid" id="colColorGrid"></div>
+    <div class="col-cp-foot">
+      <span>지금 고른 색</span>
+      <span class="col-cp-now" id="colColorNow" aria-hidden="true"></span>
+      <b id="colColorNowHex">#F5C518</b>
     </div>
   </div>
 </div>
@@ -17706,8 +17787,9 @@ main{flex:1 1 auto;min-height:0;display:block;padding:2px 12px 12px;position:rel
      · 🪣 채우기 = scanline flood fill
        → 눈에 보이는 선 + 화면에 안 띄우는 숨은 경계({id}-mask.png)를 함께 넘지 않는다
          (배·얼굴·볼처럼 색이 나뉘는 곳은 선이 없어도 따로따로 칠해진다)
-     · 🖍 크레파스(얇게·보통·굵게) · 🧽 지우개 · ↩️ 되돌리기 · 🗑️ 다시 하기
-     · 🎨 16색 + 🌈 내 맘대로 색 고르기(컬러 피커)
+     · 🖍 크레파스(얇게·보통·굵게) · 🧽 지우개 · 💧 스포이드(칠한 색을 콕 찍어 다시 고르기)
+     · ↩️ 되돌리기 · 🗑️ 다시 하기
+     · 🎨 16색 + 🕒 최근 쓴 색(최대 8) + 🌈 내 맘대로 색 고르기(큰 색상표 88색)
      · 👀 원래 색 카드 — 무슨 색으로 칠할지 모를 때 보고 칠한다 (누르면 크게/작게)
      · 💾 내 앨범 저장(localStorage) · 🖼️ 내 색칠 앨범 · 💌 엄마 우편함 보내기
      ============================================================ */
@@ -17744,14 +17826,33 @@ main{flex:1 1 auto;min-height:0;display:block;padding:2px 12px 12px;position:rel
                     '#9a5a33', '#f2d9ab', '#2b3145', '#ffffff'];
   var COL_LS = 'fpw2:coloring:' + KID;
   var COL_PICK_LS = 'fpw2:coloringMon:' + KID;
+  var COL_RECENT_LS = 'fpw2:coloringRecent:' + KID;   /* 🕒 실제로 칠한 색 (기기별로 남는다) */
+  var COL_RECENT_MAX = 8;
   var COL_MAX_ALBUM = 24;
+
+  /* 🌈 내 맘대로 색 고르기 — 채도·명도 슬라이더 대신 한눈에 펼친 88색 (8색 × 11줄) */
+  var COL_FAMILIES = [
+    ["빨강", "#fbc9c5", "#f9a59f", "#f47971", "#ef4f43", "#e82517", "#b81f14", "#871a12", "#5f1611"],
+    ["주황", "#fde4ce", "#facea8", "#f6b379", "#f1994b", "#eb7e1e", "#c16515", "#8e4e15", "#673a14"],
+    ["노랑", "#fef6d7", "#fcedb0", "#f8e181", "#f4d452", "#edc626", "#caa616", "#957c18", "#6b5b19"],
+    ["연두", "#e9fbd0", "#d8f8ab", "#c1f27d", "#abec51", "#95e425", "#78ba1c", "#5b891a", "#436218"],
+    ["초록", "#caf6d9", "#a8f0c0", "#7ee7a1", "#56dc83", "#2ed164", "#29a352", "#22773e", "#1c542f"],
+    ["하늘", "#d1f6fa", "#aceef6", "#80e4ef", "#54d9e8", "#2acddf", "#20a7b6", "#1d7b86", "#1a5a61"],
+    ["파랑", "#c9ddf8", "#a5c7f3", "#7aabeb", "#508fe2", "#2674d9", "#235da9", "#1f467a", "#1a3456"],
+    ["보라", "#e4d2f9", "#cfaff3", "#b484eb", "#9a5ae2", "#7a2bd4", "#6227a5", "#4a2277", "#361c54"],
+    ["분홍", "#fcd9ef", "#f8b5df", "#f288cb", "#eb5cb6", "#e331a1", "#c11f86", "#901d66", "#621847"],
+    ["갈색", "#eddfd4", "#e0c6b3", "#d4ae91", "#c9956e", "#bf7d4a", "#a16436", "#7c4c27", "#56341a"],
+    ["무채색", "#ffffff", "#eceef1", "#cdd0d6", "#9aa0ac", "#7b8393", "#494f5a", "#262a30", "#121416"]
+  ];
 
   var COL_BOOT = false;   /* 이 파일의 준비가 끝났는지 (책장 쪽에서 먼저 부를 수 있어서) */
   var COL = {
     i: 0,                 /* 지금 도안 차례 */
-    tool: 'fill',         /* fill | crayon | eraser */
+    tool: 'fill',         /* fill | crayon | eraser | eyedropper */
+    prevTool: 'fill',     /* 스포이드로 색을 뽑은 뒤 돌아갈 그리기 도구 */
     color: '#f5c518',
     width: 22,
+    recent: [],           /* 🕒 최근 쓴 색 (최대 8) */
     draw: false,          /* 크레파스 내려놓음 */
     actions: [],          /* 되돌리기용 — 그린 순서만 기억한다 (메모리 가벼움) */
     mask: null,           /* 경계 픽셀 (1 = 넘을 수 없는 곳: 보이는 선 + 숨은 경계) */
@@ -17811,8 +17912,97 @@ main{flex:1 1 auto;min-height:0;display:block;padding:2px 12px 12px;position:rel
     if (sw) sw.style.background = COL.color;
     var hx = $('#colHex');
     if (hx) hx.textContent = String(COL.color).toUpperCase();
-    var inp = $('#colColorInput');
-    if (inp && String(inp.value).toLowerCase() !== String(COL.color).toLowerCase()) inp.value = COL.color;
+    colPaintRecent();
+  }
+
+  /* ---------- 🕒 최근 쓴 색 ---------- */
+  function colRecentLoad() {
+    var list = [];
+    try { list = store.get(COL_RECENT_LS, []) || []; } catch (e) { list = []; }
+    if (!Array.isArray(list)) list = [];
+    list = list.filter(function (v) { return typeof v === 'string' && /^#[0-9a-f]{6}$/i.test(v); });
+    COL.recent = list.slice(0, COL_RECENT_MAX);
+    return COL.recent;
+  }
+  function colRecentSave() {
+    try { store.set(COL_RECENT_LS, COL.recent.slice(0, COL_RECENT_MAX)); } catch (e) {}
+  }
+  /* 색을 실제로 칠했을 때만 부른다 — 같은 색은 하나만, 맨 앞으로 */
+  function colRecentAdd(hex) {
+    hex = String(hex || '').toLowerCase();
+    if (!/^#[0-9a-f]{6}$/.test(hex)) return;
+    var list = (COL.recent && COL.recent.length ? COL.recent : colRecentLoad())
+      .filter(function (v) { return String(v).toLowerCase() !== hex; });
+    list.unshift(hex);
+    COL.recent = list.slice(0, COL_RECENT_MAX);
+    colRecentSave();
+    colPaintRecent();
+  }
+  function colPaintRecent() {
+    var host = $('#colRecent');
+    if (!host) return;
+    var list = COL.recent || [];
+    if (!list.length) {
+      host.innerHTML = '<span class="empty">색을 칠하면 여기에 모여요</span>';
+    } else {
+      host.innerHTML = list.map(function (c) {
+        var on = String(c).toLowerCase() === String(COL.color).toLowerCase();
+        return '<button type="button" class="col-rc' + (on ? ' on' : '') + '" data-colrecent="' + c + '"' +
+          ' style="--c:' + c + '" aria-pressed="' + (on ? 'true' : 'false') + '" aria-label="최근 쓴 색 ' + c + '"></button>';
+      }).join('');
+    }
+    var n = $('#colRecentN');
+    if (n) n.textContent = list.length ? list.length + '가지' : '';
+  }
+
+  /* ---------- 🌈 내 맘대로 색 고르기 (큰 색상표) ---------- */
+  function colPaintColorGrid() {
+    var host = $('#colColorGrid');
+    if (!host) return;
+    host.innerHTML = COL_FAMILIES.map(function (fam) {
+      return '<div class="cp-fam"><span class="cp-fam-n">' + fam[0] + '</span><div class="cp-fam-c">' +
+        fam.slice(1).map(function (c) {
+          var on = String(c).toLowerCase() === String(COL.color).toLowerCase();
+          return '<button type="button" class="cp-sw' + (on ? ' on' : '') + '" data-colcp="' + c + '"' +
+            ' style="--c:' + c + '" aria-pressed="' + (on ? 'true' : 'false') + '" aria-label="' + fam[0] + ' ' + c + '"></button>';
+        }).join('') + '</div></div>';
+    }).join('');
+    var now = $('#colColorNow');
+    if (now) now.style.background = COL.color;
+    var nowh = $('#colColorNowHex');
+    if (nowh) nowh.textContent = String(COL.color).toUpperCase();
+  }
+  function colColorModalOpen() {
+    colPaintColorGrid();
+    var g = $('#colColorGrid');
+    if (g) g.scrollTop = 0;        /* 지난번에 보던 자리가 아니라 맨 윗줄부터 */
+    openModal('colColorModal');
+  }
+
+  /* ---------- 💧 스포이드 ---------- */
+  function colRgbHex(rgb) {
+    function h2(v) { var s = (v | 0).toString(16); return s.length < 2 ? '0' + s : s; }
+    return '#' + h2(rgb[0]) + h2(rgb[1]) + h2(rgb[2]);
+  }
+  function colPickColor(x, y) {
+    var ctx = colCtx();
+    if (!ctx) return false;
+    x = Math.round(x); y = Math.round(y);
+    if (x < 0 || y < 0 || x >= COL_W || y >= COL_W) return false;
+    var d = null;
+    try { d = ctx.getImageData(x, y, 1, 1).data; } catch (e) { d = null; }
+    if (!d || d[3] <= 10) {                     /* 아무것도 안 칠해진 빈 바탕 */
+      toast('💧 칠해진 곳을 콕 찍어 보세요!');
+      return false;
+    }
+    var hex = colRgbHex(d);
+    COL.color = hex;
+    colRecentAdd(hex);
+    colPaintColors();
+    COL.tool = COL.prevTool === 'crayon' ? 'crayon' : 'fill';   /* 바로 칠할 수 있게 쓰던 도구로 */
+    colPaintTools();
+    toast('💧 ' + hex.toUpperCase() + ' 색을 뽑았어요! 이제 칠해 보세요');
+    return true;
   }
   function colPaintTools() {
     $$('#storyColor [data-coltool]').forEach(function (b) {
@@ -18090,10 +18280,16 @@ main{flex:1 1 auto;min-height:0;display:block;padding:2px 12px 12px;position:rel
       if (!COL.ready) return;
       e.preventDefault();
       var pt = colPoint(e);
+      if (COL.tool === 'eyedropper') {
+        colPickColor(pt[0], pt[1]);          /* 💧 종이에 칠해진 색을 뽑는다 (그리지 않음) */
+        return;
+      }
       if (COL.tool === 'fill') {
-        var rgb = colHex(COL.color);
         var n = colFloodFill(pt[0], pt[1], COL.color);
-        if (n > 60) colAdd({ t: 'fill', x: Math.round(pt[0]), y: Math.round(pt[1]), color: COL.color });
+        if (n > 60) {
+          colAdd({ t: 'fill', x: Math.round(pt[0]), y: Math.round(pt[1]), color: COL.color });
+          colRecentAdd(COL.color);
+        }
         return;
       }
       COL.draw = true;
@@ -18121,6 +18317,7 @@ main{flex:1 1 auto;min-height:0;display:block;padding:2px 12px 12px;position:rel
       if (COL.cur && COL.cur.pts.length) {
         if (COL.cur.pts.length > 200) COL.cur.pts = COL.cur.pts.filter(function (p, i) { return i % 2 === 0 || i === COL.cur.pts.length - 1; });
         colAdd(COL.cur);
+        if (!COL.cur.erase) colRecentAdd(COL.cur.color);   /* 🕒 크레파스로 실제로 칠한 색만 */
       }
       COL.cur = null;
     }
@@ -18343,6 +18540,7 @@ main{flex:1 1 auto;min-height:0;display:block;padding:2px 12px 12px;position:rel
     colPaintAlbumN();
     colPaintMailBits();
     colPaintProgress();
+    colPaintColorGrid();
   }
 
   /* ---------- 이벤트 ---------- */
@@ -18358,8 +18556,16 @@ main{flex:1 1 auto;min-height:0;display:block;padding:2px 12px 12px;position:rel
     });
     $$('#storyColor [data-coltool]').forEach(function (b) {
       b.addEventListener('click', function () {
-        COL.tool = b.getAttribute('data-coltool') || 'fill';
+        var t = b.getAttribute('data-coltool') || 'fill';
+        if (t === 'eyedropper') {
+          /* 지우개에서 바로 스포이드를 눌러도 마지막 그리기 도구로 돌아간다 */
+          if (COL.tool === 'fill' || COL.tool === 'crayon') COL.prevTool = COL.tool;
+        } else if (t === 'fill' || t === 'crayon') {
+          COL.prevTool = t;
+        }
+        COL.tool = t;
         colPaintTools();
+        if (t === 'eyedropper') toast('💧 칠해진 곳을 콕 찍으면 그 색을 다시 쓸 수 있어요');
       });
     });
     var widths = $('#colWidths');
@@ -18367,7 +18573,7 @@ main{flex:1 1 auto;min-height:0;display:block;padding:2px 12px 12px;position:rel
       var b = e.target.closest('[data-colwidth]');
       if (!b) return;
       COL.width = parseInt(b.getAttribute('data-colwidth'), 10) || 22;
-      if (COL.tool === 'fill') { COL.tool = 'crayon'; }
+      if (COL.tool === 'fill') { COL.tool = 'crayon'; COL.prevTool = 'crayon'; }
       colPaintTools();
     });
     var pal = $('#colPalette');
@@ -18377,15 +18583,25 @@ main{flex:1 1 auto;min-height:0;display:block;padding:2px 12px 12px;position:rel
       COL.color = b.getAttribute('data-colcolor');
       colPaintColors();
     });
-    var pick = $('#colColorInput');
-    if (pick) {
-      var onPick = function () {
-        COL.color = pick.value;
-        colPaintColors();
-      };
-      pick.addEventListener('input', onPick);
-      pick.addEventListener('change', onPick);
-    }
+    var recent = $('#colRecent');
+    if (recent) recent.addEventListener('click', function (e) {
+      var b = e.target.closest('[data-colrecent]');
+      if (!b) return;
+      COL.color = b.getAttribute('data-colrecent');
+      colPaintColors();
+      toast('🕒 최근 쓴 색으로 골랐어요');
+    });
+    var cpBtn = $('#colColorBtn');
+    if (cpBtn) cpBtn.addEventListener('click', colColorModalOpen);
+    var cpGrid = $('#colColorGrid');
+    if (cpGrid) cpGrid.addEventListener('click', function (e) {
+      var b = e.target.closest('[data-colcp]');
+      if (!b) return;
+      COL.color = b.getAttribute('data-colcp');
+      colPaintColors();
+      closeModal($('#colColorModal'));
+      toast('🌈 ' + String(COL.color).toUpperCase() + ' 색으로 칠해 볼까요?');
+    });
     var undo = $('#colUndo');
     if (undo) undo.addEventListener('click', function () {
       if (!COL.actions.length) { toast('더 되돌릴 게 없어요'); return; }
@@ -18434,6 +18650,7 @@ main{flex:1 1 auto;min-height:0;display:block;padding:2px 12px 12px;position:rel
     try { i = parseInt(store.get(COL_PICK_LS, 0), 10) || 0; } catch (e) { i = 0; }
     COL.i = Math.max(0, Math.min(COL_MONS.length - 1, i));
     COL.album = colAlbumLoad();
+    colRecentLoad();
     colPaintMons();
     colPaintColors();
     colPaintTools();
@@ -18462,6 +18679,12 @@ main{flex:1 1 auto;min-height:0;display:block;padding:2px 12px 12px;position:rel
         mon: COL.i, name: colMon().name, monId: colMon().id,
         total: COL_MONS.length,
         tool: COL.tool, color: COL.color, width: COL.width,
+        prevTool: COL.prevTool,
+        recent: (COL.recent || []).slice(),
+        recentMax: COL_RECENT_MAX,
+        colorModal: !!($('#colColorModal') && $('#colColorModal').classList.contains('open')),
+        colorSwatches: COL_FAMILIES.reduce(function (n, f) { return n + f.length - 1; }, 0),
+        colorFamilies: COL_FAMILIES.map(function (f) { return f[0]; }),
         ready: COL.ready, area: COL.area,
         maskOk: !!(COL.maskImg && COL.maskImg.complete && COL.maskImg.naturalWidth),
         maskSrc: colMon().mask, artSrc: colMon().art, colorSrc: colMon().color,
