@@ -3748,9 +3748,11 @@ main{flex:1 1 auto;min-height:0;display:block;padding:2px 12px 12px;position:rel
 .npc-menu{gap:3px}
 .npc-menu .nm-item{padding:11.5px 16px}
 
-/* 마을 그림은 원래 비율(3:2)로 보여 준다 — 좌우가 잘려 간판·건물이 반쪽 나지 않게 */
-.village{aspect-ratio:3 / 2;flex:0 1 auto;max-height:100%}
-.v-bg{object-position:50% 86%}
+/* 마을 그림은 원래 비율(3:2)로 보여 준다 — 좌우가 잘려 간판·건물이 반쪽 나지 않게
+   세로가 모자란 태블릿 가로 화면에서는 village.js 의 fitVillage() 가 높이에 맞춰
+   가로도 함께 줄이고 가운데에 둔다 (위쪽 집 지붕이 잘리지 않게) */
+.village{aspect-ratio:3 / 2;flex:0 1 auto;max-height:100%;margin-left:auto;margin-right:auto}
+.v-bg{object-position:50% 50%}
 .tray{flex:0 0 auto;min-height:0;margin-top:auto}
 .village-panel{justify-content:flex-start}
 
@@ -4126,6 +4128,65 @@ main{flex:1 1 auto;min-height:0;display:block;padding:2px 12px 12px;position:rel
   .col-progress{max-width:100%;margin-left:0}
   .col-palette{grid-template-columns:repeat(8,1fr)}
   .col-tool{min-height:52px}
+}
+
+/* ==========================================================================
+   🔒 아이들 패드 잠금 — 엄마 마이 홈에서 건 잠금이 은우·승우 화면을 통째로 덮는다
+   ========================================================================== */
+.padlock-layer{
+  position:fixed;inset:0;z-index:99999;display:none;background:#0e2748;
+  touch-action:none;overscroll-behavior:none;
+  -webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent;
+}
+.padlock-layer.on{display:block;animation:plFade .28s ease-out}
+@keyframes plFade{from{opacity:0}to{opacity:1}}
+.padlock-layer .pl-media{position:absolute;inset:0;overflow:hidden}
+.padlock-layer .pl-img{
+  position:absolute;inset:0;width:100%;height:100%;
+  object-fit:cover;object-position:50% 50%;
+  opacity:0;transition:opacity .9s ease;pointer-events:none;
+}
+.padlock-layer .pl-img.on{opacity:1}
+.padlock-layer.pl-switching .pl-img{transition:none !important}
+.padlock-layer #plImgPika{object-fit:contain;background:#1469c8}
+.padlock-layer .pl-card{
+  position:absolute;left:50%;bottom:max(20px,5.5vh);transform:translateX(-50%);
+  width:min(680px,88vw);padding:16px 24px 19px;border-radius:24px;text-align:center;
+  color:#fff;background:rgba(16,26,48,.56);
+  -webkit-backdrop-filter:blur(9px);backdrop-filter:blur(9px);
+  border:1px solid rgba(255,255,255,.3);
+  box-shadow:0 26px 60px -22px rgba(0,0,0,.65);
+}
+.padlock-layer .pl-ttl{
+  font-size:clamp(20px,3.4vmin,30px);font-weight:900;letter-spacing:-.6px;line-height:1.22;
+  text-shadow:0 3px 12px rgba(0,0,0,.45);
+}
+.padlock-layer .pl-sub{
+  margin-top:7px;font-size:clamp(13px,1.9vmin,17px);font-weight:800;line-height:1.45;
+  opacity:.95;text-shadow:0 2px 8px rgba(0,0,0,.42);
+}
+.padlock-layer .pl-pinbtn{
+  position:absolute;right:max(10px,1.6vw);bottom:max(10px,2vh);z-index:3;
+  padding:8px 13px;border-radius:999px;background:rgba(255,255,255,.86);color:#3a4a63;
+  font-size:12px;font-weight:900;letter-spacing:-.2px;
+  box-shadow:0 8px 18px rgba(0,0,0,.3);
+}
+.padlock-layer .pl-pinbtn:active{transform:scale(.96)}
+.padlock-layer .pl-pin{
+  position:absolute;inset:0;z-index:4;display:grid;place-items:center;
+  background:rgba(10,18,34,.55);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px);
+}
+.padlock-layer .pl-pin[hidden]{display:none}
+.padlock-layer .pl-pinbox{
+  width:min(330px,86vw);background:#fff;border-radius:22px;padding:15px 16px 12px;
+  box-shadow:0 26px 60px rgba(6,16,36,.5);
+}
+.padlock-layer .pl-pinhead{
+  font-size:15px;font-weight:900;color:#2c3f5e;text-align:center;margin:2px 0 10px;
+}
+.padlock-layer .pl-pinx{
+  width:100%;margin-top:9px;padding:9px 0;border-radius:12px;
+  background:#f1f5fb;color:#5a6b86;font-size:13px;font-weight:800;
 }
 
 /* ==========================================================================
@@ -12642,7 +12703,7 @@ main{flex:1 1 auto;min-height:0;display:block;padding:2px 12px 12px;position:rel
     var sc = Math.max(r.width / nw, r.height / nh);
     var dw = nw * sc, dh = nh * sc;
     return { r: r, nw: nw, nh: nh, dw: dw, dh: dh,
-      ox: (r.width - dw) / 2, oy: (r.height - dh) * 0.86 };
+      ox: (r.width - dw) / 2, oy: (r.height - dh) * 0.5 };
   }
   function vToScreen(g, fx, fy) {
     return { x: (g.ox + fx * g.dw) / g.r.width * 100, y: (g.oy + fy * g.dh) / g.r.height * 100 };
@@ -12654,10 +12715,47 @@ main{flex:1 1 auto;min-height:0;display:block;padding:2px 12px 12px;position:rel
     };
   }
 
+  /* 마을 그림이 위아래로 잘리지 않게 — 세로가 모자란 태블릿 가로 화면에서는
+     가로도 함께 줄여 원래 비율(3:2)을 지키고 가운데에 둔다.
+     (높이만 줄고 가로가 남으면 cover 크롭이 위쪽 지붕을 잘라 낸다) */
+  function fitVillage() {
+    var box = $('[data-vbox]');
+    if (!box) return;
+    var panel = box.parentNode;
+    /* 한 줄로 쌓이는 좁은 화면은 CSS(aspect-ratio)가 비율을 잡는다 */
+    if (!panel || window.innerWidth <= 980) {
+      if (box.style.width) { box.style.width = ''; box.style.height = ''; box.style.flex = ''; }
+      return;
+    }
+    var img = $('.v-bg', box);
+    var nr = (img && img.naturalWidth && img.naturalHeight) ? img.naturalWidth / img.naturalHeight : 1.5;
+    var cs = getComputedStyle(panel);
+    var availW = panel.clientWidth - (parseFloat(cs.paddingLeft) || 0) - (parseFloat(cs.paddingRight) || 0);
+    var availH = panel.clientHeight - (parseFloat(cs.paddingTop) || 0) - (parseFloat(cs.paddingBottom) || 0);
+    var gap = parseFloat(cs.rowGap) || 0;
+    var sibs = 0;
+    for (var i = 0; i < panel.children.length; i++) {
+      var el = panel.children[i];
+      if (el === box) continue;
+      var st = getComputedStyle(el);
+      if (st.display === 'none' || st.position === 'absolute' || st.position === 'fixed') continue;
+      availH -= el.getBoundingClientRect().height;
+      sibs += 1;
+    }
+    availH -= gap * sibs;      /* 머리말·수납함 사이 간격 */
+    if (availW < 60 || availH < 60) return;
+    var w = Math.min(availW, availH * nr);
+    var h = w / nr;
+    box.style.flex = '0 0 auto';
+    box.style.width = Math.floor(w) + 'px';
+    box.style.height = Math.floor(h) + 'px';
+  }
+
   function paintVillage(id, force) {
     id = id || KID;
     var panel = $('#villagePanel');
     if (!panel) return;
+    fitVillage();            /* 그림 비율 먼저 맞춘 뒤 자리를 잰다 */
     var s = state[id];
     var caught = s.caught || [];
     var owned = {};
@@ -19173,6 +19271,267 @@ main{flex:1 1 auto;min-height:0;display:block;padding:2px 12px 12px;position:rel
       if (!document.hidden && battRef) paintBattery();
     });
   }
+
+
+  /* ============================================================
+     🔒 아이들 패드 잠금
+     엄마의 마이 홈(home/index.html)에서 건 잠금을 은우·승우 화면
+     전체에 덮어 터치·스크롤을 막는다.
+
+       /padLock/{child} = { mode:'meal'|'school'|'sleep', lockedAt, unlockAt }
+       · 4초마다 + 화면에 다시 들어올 때 확인
+       · 🌙 sleep 은 unlockAt(다음 아침 7시)이 지나면 스스로 풀리고 서버도 비운다
+       · 🔐 엄마 PIN(⚙️ 선물함과 같은 PIN)으로 바로 풀 수 있다
+     ============================================================ */
+  var PL_DB = 'https://family-pokemon-default-rtdb.firebaseio.com/padLock';
+  var PL_POLL_MS = 4000;
+  var PL_SWAP_MS = 8000;
+  var PL_OK = (KID === 'eunwoo' || KID === 'seungwoo');
+  var PL_TXT = {
+    meal: { t: '🍚 밥 먹을 시간입니다!', s: '맛있게 밥 먹고 나면 엄마가 열어줄게요' },
+    school: { t: '🚌 등원 준비 시간입니다!', s: '옷 입고 양치하고 유치원 버스 타러 가자!' },
+    sleep: { t: '🌙 잠 잘 시간입니다!', s: '포켓몬들도 쿨쿨 자고 있어요 · 아침 7시에 다시 만나요' }
+  };
+  var plLayer = null, plMode = '', plLock = null, plBusy = false, plCleared = false;
+  var plPollT = null, plTickT = null, plSwapT = null, plBodyOverflow = '';
+
+  function plEl(tag, cls, html) {
+    var el = document.createElement(tag);
+    if (cls) el.className = cls;
+    if (html != null) el.innerHTML = html;
+    return el;
+  }
+
+  /* 잠금 화면 만들기 (한 번만) */
+  function plBuild() {
+    if (plLayer) return plLayer;
+    var layer = plEl('div', 'padlock-layer');
+    layer.id = 'padLockLayer';
+    layer.setAttribute('role', 'dialog');
+    layer.setAttribute('aria-modal', 'true');
+    layer.setAttribute('aria-label', '아이들 패드 잠금');
+    layer.innerHTML =
+      '<div class="pl-media">' +
+        '<img class="pl-img" id="plImgMain" alt="" draggable="false">' +
+        '<img class="pl-img" id="plImgPika" src="../lock/sleep-pikachu.webp" alt="" draggable="false">' +
+        '<img class="pl-img" id="plImgSnor" src="../lock/sleep-snorlax.webp" alt="" draggable="false">' +
+      '</div>' +
+      '<div class="pl-card">' +
+        '<div class="pl-ttl" id="plTtl"></div>' +
+        '<div class="pl-sub" id="plSub"></div>' +
+      '</div>' +
+      '<button class="pl-pinbtn" id="plPinBtn" type="button">🔐 엄마 PIN으로 풀기</button>' +
+      '<div class="pl-pin" id="plPin" hidden>' +
+        '<div class="pl-pinbox">' +
+          '<div class="pl-pinhead">🔐 엄마 PIN</div>' +
+          '<input class="pin-input" id="plPinInput" type="password" inputmode="numeric" maxlength="4" placeholder="••••" autocomplete="off" aria-label="4자리 PIN">' +
+          '<div class="pin-error" id="plPinError"></div>' +
+          '<div class="keypad" id="plKeypad">' +
+            '<button class="key" data-plkey="1">1</button><button class="key" data-plkey="2">2</button><button class="key" data-plkey="3">3</button>' +
+            '<button class="key" data-plkey="4">4</button><button class="key" data-plkey="5">5</button><button class="key" data-plkey="6">6</button>' +
+            '<button class="key" data-plkey="7">7</button><button class="key" data-plkey="8">8</button><button class="key" data-plkey="9">9</button>' +
+            '<button class="key" data-plkey="del">⌫</button><button class="key" data-plkey="0">0</button>' +
+            '<button class="key" data-plkey="ok" style="background:#efecff;color:#5b4bd6">확인</button>' +
+          '</div>' +
+          '<button class="pl-pinx" id="plPinX" type="button">닫기</button>' +
+        '</div>' +
+      '</div>';
+    document.body.appendChild(layer);
+    plLayer = layer;
+
+    /* 잠금 화면 위에서는 터치·스크롤·확대가 모두 막힌다 (PIN 창 안쪽은 예외) */
+    function block(e) {
+      var t = e.target;
+      if (t && t.closest && t.closest('.pl-pin')) return;
+      if (e.cancelable) e.preventDefault();
+    }
+    ['touchstart', 'touchmove', 'wheel', 'gesturestart', 'contextmenu', 'dragstart'].forEach(function (ev) {
+      layer.addEventListener(ev, block, { passive: false });
+    });
+
+    var pinBtn = document.getElementById('plPinBtn');
+    pinBtn.addEventListener('click', function () { plPinOpen(true); });
+    document.getElementById('plPinX').addEventListener('click', function () { plPinOpen(false); });
+    var inp = document.getElementById('plPinInput');
+    inp.addEventListener('input', function () {
+      this.value = String(this.value || '').replace(/\D/g, '').slice(0, 4);
+    });
+    inp.addEventListener('keydown', function (e) {
+      if (e.key === 'Enter') { e.preventDefault(); plPinTry(); }
+    });
+    document.getElementById('plKeypad').addEventListener('click', function (e) {
+      var b = e.target.closest ? e.target.closest('[data-plkey]') : null;
+      if (!b) return;
+      var k = b.getAttribute('data-plkey');
+      if (k === 'del') { inp.value = inp.value.slice(0, -1); document.getElementById('plPinError').textContent = ''; }
+      else if (k === 'ok') plPinTry();
+      else if (inp.value.length < 4) { inp.value += k; document.getElementById('plPinError').textContent = ''; }
+    });
+    return layer;
+  }
+
+  function plPinOpen(on) {
+    var box = document.getElementById('plPin');
+    if (!box) return;
+    box.hidden = !on;
+    var inp = document.getElementById('plPinInput');
+    if (on) {
+      inp.value = '';
+      document.getElementById('plPinError').textContent = '';
+      setTimeout(function () { try { inp.focus(); } catch (e) {} }, 60);
+    }
+  }
+
+  /* 🌙 잠만보 ↔ 피카츄 8초마다 부드럽게 */
+  function plSwapOn(on) {
+    clearInterval(plSwapT);
+    plSwapT = null;
+    if (!on) return;
+    plSwapT = setInterval(function () {
+      var a = document.getElementById('plImgPika'), b = document.getElementById('plImgSnor');
+      if (!a || !b) return;
+      var pikaOn = a.classList.contains('on');
+      a.classList.toggle('on', !pikaOn);
+      b.classList.toggle('on', pikaOn);
+    }, PL_SWAP_MS);
+  }
+
+  function plShow(mode) {
+    plBuild();
+    if (plMode !== mode) {
+      var first = !plMode;
+      plMode = mode;
+      plLayer.setAttribute('data-mode', mode);
+      var m = PL_TXT[mode] || PL_TXT.meal;
+      document.getElementById('plTtl').textContent = m.t;
+      document.getElementById('plSub').textContent = m.s;
+      plPinOpen(false);
+      /* 잠금 종류가 바뀌면 그림은 바로 바꾸고, 🌙 안에서만 8초마다 부드럽게 넘긴다 */
+      if (!first) plLayer.classList.add('pl-switching');
+      var main = document.getElementById('plImgMain');
+      var pika = document.getElementById('plImgPika'), snor = document.getElementById('plImgSnor');
+      if (mode === 'sleep') {
+        main.classList.remove('on');
+        pika.classList.add('on');
+        snor.classList.remove('on');
+        plSwapOn(true);
+      } else {
+        plSwapOn(false);
+        pika.classList.remove('on');
+        snor.classList.remove('on');
+        main.src = (mode === 'school' ? '../lock/school.webp' : '../lock/meal.webp');
+        main.classList.add('on');
+      }
+      if (!first) setTimeout(function () { plLayer.classList.remove('pl-switching'); }, 60);
+    }
+    if (!plLayer.classList.contains('on')) {
+      plBodyOverflow = document.body.style.overflow;
+      document.body.style.overflow = 'hidden';
+      plLayer.classList.add('on');
+    }
+  }
+
+  function plHide() {
+    plSwapOn(false);
+    if (!plLayer) return;
+    plLayer.classList.remove('on');
+    plLayer.removeAttribute('data-mode');
+    plMode = '';
+    document.body.style.overflow = plBodyOverflow || '';
+  }
+
+  /* 서버에 잠금 상태 쓰기 (해제는 null) */
+  function plPut(v) {
+    if (!PL_OK) return Promise.resolve();
+    return fetch(PL_DB + '/' + KID + '.json', {
+      method: 'PUT',
+      headers: { 'Content-Type': 'application/json' },
+      body: (v === null ? 'null' : JSON.stringify(v)),
+      cache: 'no-store'
+    }).catch(function () {});
+  }
+
+  /* 아침 7시가 지나 스스로 풀 때 */
+  function plRelease() {
+    plLock = null;
+    plHide();
+    if (plCleared) return;
+    plCleared = true;
+    plPut(null);
+  }
+
+  function plApply(d) {
+    var lock = (d && typeof d === 'object' && PL_TXT[d.mode]) ? d : null;
+    if (lock) {
+      var ua = parseInt(lock.unlockAt, 10) || 0;
+      if (ua && Date.now() >= ua) { plRelease(); return; }
+      plCleared = false;
+    }
+    plLock = lock;
+    if (!lock) { if (plLayer) plHide(); return; }
+    plShow(lock.mode);
+  }
+
+  function plFetch() {
+    if (!PL_OK || plBusy) return;
+    plBusy = true;
+    var ctl = window.AbortController ? new AbortController() : null;
+    var to = ctl ? setTimeout(function () { try { ctl.abort(); } catch (e) {} }, 8000) : null;
+    var opt = { cache: 'no-store' };
+    if (ctl) opt.signal = ctl.signal;
+    fetch(PL_DB + '/' + KID + '.json', opt).then(function (r) {
+      if (to) clearTimeout(to);
+      if (!r.ok) throw new Error('padlock-' + r.status);
+      return r.json();
+    }).then(function (d) {
+      plBusy = false;
+      plApply(d);
+    }).catch(function () {
+      if (to) clearTimeout(to);
+      plBusy = false;      /* 인터넷이 잠깐 끊겨도 조용히 다음 차례에 다시 본다 */
+    });
+  }
+
+  /* 인터넷이 끊겨도 아침 7시 자동 해제는 그때그때 확인 */
+  function plTick() {
+    if (!plLock) return;
+    var ua = parseInt(plLock.unlockAt, 10) || 0;
+    if (ua && Date.now() >= ua) plRelease();
+  }
+
+  function plPinTry() {
+    var inp = document.getElementById('plPinInput');
+    var err = document.getElementById('plPinError');
+    var v = String(inp.value || '').replace(/\D/g, '').slice(0, 4);
+    inp.value = v;
+    if (v.length !== 4) { err.textContent = '4자리 숫자를 입력해 주세요'; return; }
+    if (v === String(pinCode)) {
+      err.textContent = '';
+      plLock = null;
+      plCleared = true;
+      plHide();
+      plPut(null);
+      toast('🔓 잠금을 풀었어요');
+    } else {
+      err.textContent = 'PIN이 맞지 않아요';
+      inp.value = '';
+    }
+  }
+
+  function initPadLock() {
+    if (!PL_OK) return;                 /* 마스터·게스트 화면에는 걸지 않는다 */
+    plFetch();
+    clearInterval(plPollT);
+    plPollT = setInterval(plFetch, PL_POLL_MS);
+    clearInterval(plTickT);
+    plTickT = setInterval(plTick, 1000);
+    document.addEventListener('visibilitychange', function () { if (!document.hidden) plFetch(); });
+    window.addEventListener('focus', plFetch);
+    window.addEventListener('online', plFetch);
+  }
+
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', initPadLock);
+  else setTimeout(initPadLock, 0);
 
 
   /* ============================================================

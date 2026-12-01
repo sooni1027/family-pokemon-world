@@ -92,6 +92,43 @@ h4{margin:6px 0;font-size:12px;color:#aab4c0;font-weight:500}
  .fab{font-size:14px;padding:8px 10px}
  #app.driving #hint{top:50px;font-size:12px}
 }
+/* 🔒 아이들 패드 잠금 (자동차 화면) */
+.pl2-layer{position:fixed;inset:0;z-index:99999;display:none;background:#0e2748;
+  touch-action:none;overscroll-behavior:none;-webkit-user-select:none;user-select:none}
+.pl2-layer.on{display:block}
+.pl2-media{position:absolute;inset:0;overflow:hidden}
+.pl2-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 50%;
+  opacity:0;transition:opacity .9s ease;pointer-events:none}
+.pl2-img.on{opacity:1}
+.pl2-layer.pl2-switching .pl2-img{transition:none !important}
+#pl2Pika{object-fit:contain;background:#1469c8}
+.pl2-card{position:absolute;left:50%;bottom:max(20px,5.5vh);transform:translateX(-50%);
+  width:min(680px,88vw);padding:16px 24px 19px;border-radius:24px;text-align:center;color:#fff;
+  background:rgba(16,26,48,.56);-webkit-backdrop-filter:blur(9px);backdrop-filter:blur(9px);
+  border:1px solid rgba(255,255,255,.3);box-shadow:0 26px 60px -22px rgba(0,0,0,.65)}
+.pl2-ttl{font-size:clamp(20px,3.4vmin,30px);font-weight:900;letter-spacing:-.6px;line-height:1.22;
+  text-shadow:0 3px 12px rgba(0,0,0,.45)}
+.pl2-sub{margin-top:7px;font-size:clamp(13px,1.9vmin,17px);font-weight:800;line-height:1.45;
+  opacity:.95;text-shadow:0 2px 8px rgba(0,0,0,.42)}
+.pl2-pinbtn{position:absolute;right:max(10px,1.6vw);bottom:max(10px,2vh);z-index:3;border:0;
+  padding:8px 13px;border-radius:999px;background:rgba(255,255,255,.86);color:#3a4a63;
+  font-size:12px;font-weight:900;font-family:inherit;box-shadow:0 8px 18px rgba(0,0,0,.3)}
+.pl2-pin{position:absolute;inset:0;z-index:4;display:grid;place-items:center;background:rgba(10,18,34,.55)}
+.pl2-pin[hidden]{display:none}
+.pl2-pinbox{width:min(330px,86vw);background:#fff;border-radius:22px;padding:15px 16px 12px;
+  box-shadow:0 26px 60px rgba(6,16,36,.5);color:#222}
+.pl2-pinhead{font-size:15px;font-weight:900;color:#2c3f5e;text-align:center;margin:2px 0 10px}
+.pl2-input{width:100%;text-align:center;letter-spacing:12px;font-size:26px;font-weight:900;
+  padding:12px 6px 12px 18px;border-radius:15px;border:1.6px solid #e2e9f6;background:#f8faff;
+  outline:none;font-variant-numeric:tabular-nums;color:#222;font-family:inherit}
+.pl2-err{color:#d9535f;font-size:12px;font-weight:700;margin-top:6px;min-height:15px;text-align:center}
+.pl2-pad{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin-top:10px}
+.pl2-pad button{padding:12px 0;border-radius:13px;background:#f4f7fd;border:1px solid #e2e9f6;
+  font-size:18px;font-weight:800;color:#3d4a63;font-family:inherit}
+.pl2-pad button.ok{background:#efecff;color:#5b4bd6}
+.pl2-x{width:100%;margin-top:9px;padding:9px 0;border-radius:12px;border:0;background:#f1f5fb;
+  color:#5a6b86;font-size:13px;font-weight:800;font-family:inherit}
+
 </style></head><body>
 <div id="app">
  <div id="stage"><canvas id="c"></canvas>
@@ -1169,4 +1206,196 @@ window.__put=(x,z,ry)=>{car.position.set(x,0,z);car.rotation.y=ry||0;speed=0;ste
  camPos.set(x-Math.cos(ry||0)*7,3,z+Math.sin(ry||0)*7);camLook.set(x,1.35,z);return 'ok'};
 window.__sim=(n,dt)=>{for(let i=0;i<(n||60);i++)physics(dt||1/60);chase(1.2);return window.__car()};
 window.__info=()=>({calls:R.info.render.calls,tris:R.info.render.triangles,rails:RAILSEG.length/4,loops:LP.n});
+/* ==========================================================
+   🔒 아이들 패드 잠금 — 엄마 마이 홈(home/index.html)의 잠금을
+   자동차 화면도 따라간다.  /padLock/{아이} 를 4초마다 확인.
+   · ?who=eunwoo|seungwoo (또는 ?kid=, 없으면 저장된 기록)로 아이를 찾는다
+   · 🌙 sleep 은 아침 7시(unlockAt)에 스스로 풀린다
+   · 🔐 엄마 PIN(⚙️ 선물함과 같은 PIN, localStorage fpw:pin)으로 바로 푼다
+   ========================================================== */
+(function(){
+  var DB='https://family-pokemon-default-rtdb.firebaseio.com/padLock';
+  var TXT={
+    meal:{t:'🍚 밥 먹을 시간입니다!',s:'맛있게 밥 먹고 나면 엄마가 열어줄게요'},
+    school:{t:'🚌 등원 준비 시간입니다!',s:'옷 입고 양치하고 유치원 버스 타러 가자!'},
+    sleep:{t:'🌙 잠 잘 시간입니다!',s:'포켓몬들도 쿨쿨 자고 있어요 · 아침 7시에 다시 만나요'}
+  };
+  var q=new URLSearchParams(location.search);
+  var who=(q.get('who')||q.get('kid')||'').toLowerCase();
+  if(who!=='eunwoo'&&who!=='seungwoo'){
+    var ref=document.referrer||'';
+    if(/\/eunwoo\//.test(ref)) who='eunwoo';
+    else if(/\/seungwoo\//.test(ref)) who='seungwoo';
+    else{
+      /* 저장된 자동차 기록이 한 아이 것만 있으면 그 아이로 본다 */
+      try{
+        var e=!!localStorage.getItem('fpw2:car:eunwoo'), s=!!localStorage.getItem('fpw2:car:seungwoo');
+        if(e&&!s) who='eunwoo'; else if(s&&!e) who='seungwoo';
+      }catch(err){}
+    }
+  }
+  if(who!=='eunwoo'&&who!=='seungwoo') return;   /* 엄마·게스트 자동차 화면에는 걸지 않는다 */
+
+  var $=function(id){return document.getElementById(id)};
+  var layer=null, mode='', lock=null, busy=false, cleared=false, bodyOv='', swapT=null;
+
+  function build(){
+    if(layer) return layer;
+    layer=document.createElement('div');
+    layer.className='pl2-layer'; layer.id='carPadLock'; layer.setAttribute('role','dialog');
+    layer.innerHTML=
+      '<div class="pl2-media">'+
+        '<img class="pl2-img" id="pl2Main" alt="">'+
+        '<img class="pl2-img" id="pl2Pika" src="lock/sleep-pikachu.webp" alt="">'+
+        '<img class="pl2-img" id="pl2Snor" src="lock/sleep-snorlax.webp" alt="">'+
+      '</div>'+
+      '<div class="pl2-card"><div class="pl2-ttl" id="pl2Ttl"></div><div class="pl2-sub" id="pl2Sub"></div></div>'+
+      '<button class="pl2-pinbtn" id="pl2PinBtn" type="button">🔐 엄마 PIN으로 풀기</button>'+
+      '<div class="pl2-pin" id="pl2Pin" hidden><div class="pl2-pinbox">'+
+        '<div class="pl2-pinhead">🔐 엄마 PIN</div>'+
+        '<input class="pl2-input" id="pl2Input" type="password" inputmode="numeric" maxlength="4" placeholder="••••" autocomplete="off">'+
+        '<div class="pl2-err" id="pl2Err"></div>'+
+        '<div class="pl2-pad" id="pl2Pad">'+
+          '<button data-k="1">1</button><button data-k="2">2</button><button data-k="3">3</button>'+
+          '<button data-k="4">4</button><button data-k="5">5</button><button data-k="6">6</button>'+
+          '<button data-k="7">7</button><button data-k="8">8</button><button data-k="9">9</button>'+
+          '<button data-k="del">⌫</button><button data-k="0">0</button><button data-k="ok" class="ok">확인</button>'+
+        '</div>'+
+        '<button class="pl2-x" id="pl2X" type="button">닫기</button>'+
+      '</div></div>';
+    document.body.appendChild(layer);
+
+    function block(e){
+      var t=e.target;
+      if(t&&t.closest&&t.closest('.pl2-pin')) return;
+      if(e.cancelable) e.preventDefault();
+    }
+    ['touchstart','touchmove','wheel','gesturestart','contextmenu','dragstart'].forEach(function(ev){
+      layer.addEventListener(ev,block,{passive:false});
+    });
+    $('pl2PinBtn').onclick=function(){ pinOpen(true) };
+    $('pl2X').onclick=function(){ pinOpen(false) };
+    $('pl2Input').addEventListener('input',function(){ this.value=String(this.value||'').replace(/\D/g,'').slice(0,4) });
+    $('pl2Input').addEventListener('keydown',function(e){ if(e.key==='Enter'){ e.preventDefault(); pinTry() } });
+    $('pl2Pad').addEventListener('click',function(e){
+      var b=e.target.closest?e.target.closest('[data-k]'):null; if(!b) return;
+      var k=b.getAttribute('data-k'), inp=$('pl2Input');
+      if(k==='del'){ inp.value=inp.value.slice(0,-1); $('pl2Err').textContent='' }
+      else if(k==='ok'){ pinTry() }
+      else if(inp.value.length<4){ inp.value+=k; $('pl2Err').textContent='' }
+    });
+    return layer;
+  }
+
+  function pinOpen(on){
+    var box=$('pl2Pin'); if(!box) return;
+    box.hidden=!on;
+    if(on){ $('pl2Input').value=''; $('pl2Err').textContent=''; setTimeout(function(){ try{ $('pl2Input').focus() }catch(e){} },60) }
+  }
+
+  function pinCodeNow(){
+    try{ var v=String(localStorage.getItem('fpw:pin')||'0000'); return /^\d{4}$/.test(v)?v:'0000' }catch(e){ return '0000' }
+  }
+
+  function swapOn(on){
+    clearInterval(swapT); swapT=null; if(!on) return;
+    swapT=setInterval(function(){
+      var a=$('pl2Pika'), b=$('pl2Snor'); if(!a||!b) return;
+      var p=a.classList.contains('on'); a.classList.toggle('on',!p); b.classList.toggle('on',p);
+    },8000);
+  }
+
+  function show(m){
+    build();
+    if(mode!==m){
+      var first=!mode;
+      mode=m;
+      layer.setAttribute('data-mode',m);
+      $('pl2Ttl').textContent=(TXT[m]||TXT.meal).t;
+      $('pl2Sub').textContent=(TXT[m]||TXT.meal).s;
+      pinOpen(false);
+      if(!first) layer.classList.add('pl2-switching');
+      var main=$('pl2Main'), pika=$('pl2Pika'), snor=$('pl2Snor');
+      if(m==='sleep'){ main.classList.remove('on'); pika.classList.add('on'); snor.classList.remove('on'); swapOn(true) }
+      else{ swapOn(false); pika.classList.remove('on'); snor.classList.remove('on');
+        main.src=(m==='school'?'lock/school.webp':'lock/meal.webp'); main.classList.add('on') }
+      if(!first) setTimeout(function(){ layer.classList.remove('pl2-switching') },60);
+    }
+    if(!layer.classList.contains('on')){
+      bodyOv=document.body.style.overflow; document.body.style.overflow='hidden';
+      layer.classList.add('on');
+    }
+  }
+
+  function hide(){
+    swapOn(false);
+    if(!layer) return;
+    layer.classList.remove('on'); layer.removeAttribute('data-mode'); mode='';
+    document.body.style.overflow=bodyOv||'';
+  }
+
+  function put(v){
+    return fetch(DB+'/'+who+'.json',{method:'PUT',headers:{'Content-Type':'application/json'},
+      body:(v===null?'null':JSON.stringify(v)),cache:'no-store'}).catch(function(){});
+  }
+
+  function release(){
+    lock=null; hide();
+    if(cleared) return; cleared=true; put(null);
+  }
+
+  function apply(d){
+    var lk=(d&&typeof d==='object'&&TXT[d.mode])?d:null;
+    if(lk){
+      var ua=parseInt(lk.unlockAt,10)||0;
+      if(ua&&Date.now()>=ua){ release(); return }
+      cleared=false;
+    }
+    lock=lk;
+    if(!lk){ if(layer) hide(); return }
+    show(lk.mode);
+  }
+
+  function fetchLock(){
+    if(busy) return; busy=true;
+    var ctl=window.AbortController?new AbortController():null;
+    var to=ctl?setTimeout(function(){ try{ctl.abort()}catch(e){} },8000):null;
+    var opt={cache:'no-store'}; if(ctl) opt.signal=ctl.signal;
+    fetch(DB+'/'+who+'.json',opt).then(function(r){
+      if(to) clearTimeout(to);
+      if(!r.ok) throw new Error('padlock-'+r.status);
+      return r.json();
+    }).then(function(d){ busy=false; apply(d) }).catch(function(){ if(to) clearTimeout(to); busy=false });
+  }
+
+  function tick(){
+    if(!lock) return;
+    var ua=parseInt(lock.unlockAt,10)||0;
+    if(ua&&Date.now()>=ua) release();
+  }
+
+  function pinTry(){
+    var inp=$('pl2Input'), err=$('pl2Err');
+    var v=String(inp.value||'').replace(/\D/g,'').slice(0,4); inp.value=v;
+    if(v.length!==4){ err.textContent='4자리 숫자를 입력해 주세요'; return }
+    if(v===pinCodeNow()){
+      err.textContent=''; lock=null; cleared=true; hide(); put(null);
+      try{ toast2('🔓 잠금을 풀었어요') }catch(e){}
+    }else{ err.textContent='PIN이 맞지 않아요'; inp.value='' }
+  }
+
+  function toast2(msg){
+    var t=$('toast'); if(!t) return;
+    t.textContent=msg; t.classList.add('on');
+    setTimeout(function(){ t.classList.remove('on') },1600);
+  }
+
+  fetchLock();
+  setInterval(fetchLock,4000);
+  setInterval(tick,1000);
+  document.addEventListener('visibilitychange',function(){ if(!document.hidden) fetchLock() });
+  window.addEventListener('focus',fetchLock);
+  window.addEventListener('online',fetchLock);
+  window.__carPad=function(){ return {who:who, mode:mode, shown:!!(layer&&layer.classList.contains('on')), lock:lock} };
+})();
 </script></body></html>
