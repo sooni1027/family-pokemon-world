@@ -537,6 +537,17 @@ function distDrive(x,z){
  const cx=Math.max(DV.x0,Math.min(DV.x1,x));
  return Math.hypot(x-cx,z);
 }
+/* ---- 아스팔트(도로) 판정 ----
+   8자 서킷·진입로·교차로 광장을 하나로 보고, 나무·집 같은 프롭이
+   도로 위나 경계선 안쪽에 절대 서지 않게 공통으로 걸러낸다. */
+const CROSS_R=13.4;                 // 교차로 아스팔트 반경(가드레일·차선 끊김 기준)
+const ROAD_CLR=4.5;                 // 도로 경계선에서 프롭까지 최소 여유
+function distAsphalt(x,z){          // 아스팔트 경계까지의 거리(0 이하 = 아스팔트 위)
+ return Math.min(distLoop(x,z)-HW,distDrive(x,z)-HW,distCross(x,z)-CROSS_R);
+}
+function onRoad(x,z,clr){           // 여유 clr(기본 4.5m) 안쪽이면 도로로 취급
+ return distAsphalt(x,z)<(clr===undefined?ROAD_CLR:clr);
+}
 
 /* ---- 노면(아스팔트) ---- */
 const roadMat=new THREE.MeshStandardMaterial({map:TX.road,roughness:.97,metalness:.02,side:THREE.DoubleSide});
@@ -676,6 +687,7 @@ const RAILSEG=[];
   const R=8+rnd()*27;
   if(distLoop(x,z)<HW+R*1.05+6)continue;
   if(distDrive(x,z)<R*1.02+11)continue;
+  if(distCross(x,z)<CROSS_R+R*1.05+6)continue;
   if(x>-26&&x<22&&Math.abs(z)<22)continue;
   list.push([x,z,R,R*(.22+rnd()*.24),rnd()*Math.PI*2]);
   if(list.length>62)break;
@@ -742,10 +754,9 @@ const TREE={};
    if(rnd()<.32)continue;
    const off=HW+6.5+rnd()*7;
    const x=LP.x[k]+LP.nx[k]*sg*off+(rnd()-.5)*3,z=LP.z[k]+LP.nz[k]*sg*off+(rnd()-.5)*3;
-   if(distCross(x,z)<20)continue;
+   if(onRoad(x,z))continue;                 // 서킷·진입로·교차로 아스팔트 제외
    if(x<DV.x1+9&&Math.abs(z)<HW+6)continue;
    if(x<20)continue;
-   if(distLoop(x,z)<HW+3.5)continue;
    (rnd()<.7?listA:listB).push([x,z,.85+rnd()*.5,rnd()*6.28]);
   }
  }
@@ -754,7 +765,7 @@ const TREE={};
   for(const sg of [1,-1]){
    if(rnd()<.3)continue;
    const xx=x+(rnd()-.5)*3.4, zz=sg*(12.5+rnd()*13);
-   if(distDrive(xx,zz)<HW+4)continue;
+   if(onRoad(xx,zz))continue;               // 진입로는 물론 서킷·교차로도 피한다
    if(xx>-26&&xx<20&&Math.abs(zz)<22)continue;
    (rnd()<.6?listA:listB).push([xx,zz,.8+rnd()*.45,rnd()*6.28]);
   }
@@ -762,19 +773,19 @@ const TREE={};
  // 안쪽 잔디(인필드) 나무
  [[76,26,150,150],[76,26,140,140],[116,26,150,150],[112,20,140,140]].forEach((q,i)=>{
   const x=q[0]+(rnd()-.5)*14,z=q[1]+(rnd()-.5)*14;
-  if(distLoop(x,z)<HW+5)return;
+  if(onRoad(x,z))return;
   (i%2?listB:listA).push([x,z,.7+rnd()*.35,rnd()*6.28]);
  });
  // 먼 숲
  for(let i=0;i<190;i++){
   const a=rnd()*Math.PI*2,rr=70+rnd()*215;
   const x=96+Math.cos(a)*rr,z=22+Math.sin(a)*rr;
-  if(distLoop(x,z)<HW+14)continue;
-  if(distDrive(x,z)<HW+9)continue;
+  if(onRoad(x,z,12))continue;              // 먼 숲도 도로와 넉넉히 떨어뜨린다
   if(x>-26&&x<20&&Math.abs(z)<22)continue;
   (rnd()<.6?listA:listB).push([x,z,.9+rnd()*.8,rnd()*6.28]);
  }
  function place(list,geo){
+  list=list.filter(t=>!onRoad(t[0],t[1]));   // 마지막 안전망 — 도로 위 나무는 절대 심지 않는다
   const im=new THREE.InstancedMesh(geo,mat,list.length);
   const o3=new THREE.Object3D(),cc=new THREE.Color();
   list.forEach((t,i)=>{
@@ -803,7 +814,7 @@ const TREE={};
   put(new THREE.BoxGeometry(.12,.9,1.0),0x9fd3ff,2.52,1.9,0);
  }
  [[70,-46,.5,0xf2e3c8],[104,-52,-.3,0xe8d6c0],[140,-44,.2,0xd9e8ef],[176,-16,-.5,0xf5e0c8],
-  [176,30,-1.1,0xe9dfcc],[150,96,.4,0xf2e3c8],[96,100,-.2,0xdfe9f0],[40,96,.7,0xefe0c9],
+  [186,32,-1.1,0xe9dfcc],[150,96,.4,0xf2e3c8],[96,100,-.2,0xdfe9f0],[40,96,.7,0xefe0c9],
   [16,52,.2,0xe6dccb],[-16,26,-.4,0xf0e6d7]].forEach(h=>house(h[0],h[1],h[2],h[3]));
  const g=mergeGeo(parts);
  WLD.add(new THREE.Mesh(g,new THREE.MeshLambertMaterial({vertexColors:true})));
