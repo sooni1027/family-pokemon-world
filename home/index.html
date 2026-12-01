@@ -346,10 +346,41 @@ body.open .pin,body.open .hint,body.open .summary,body.open .sooniro{filter:blur
 .ce-min input{padding:3px 7px;font-size:11.5px;font-weight:770;border-radius:999px;width:auto;max-width:126px;background:#fff;border-color:#E8DCFB;color:#6E56C8;}
 .ce-min .x{width:23px;height:23px;border-radius:50%;display:grid;place-items:center;font-size:11px;font-weight:800;color:#B49FD6;background:#fff;flex:0 0 auto;}
 .ce-add{display:flex;gap:6px;margin:9px 0 0;}
+.ce-add[hidden]{display:none !important;}
 .ce-add input{padding:7px 10px;font-size:12px;min-width:0;}
 .ce-add button{padding:0 13px;border-radius:11px;background:#EEE6FB;color:#6A4FD4;font-size:11.6px;font-weight:820;white-space:nowrap;flex:0 0 auto;}
 .ce-add button:active{background:#E4D8F8;}
 .ce-hint{font-size:10.7px;font-weight:650;color:#A79AB6;margin:9px 0 2px 2px;line-height:1.55;}
+
+/* ledger · 내 카드 */
+.cardwrap{background:#F6F1FF;border:1px solid #EBDDFF;border-radius:14px;padding:9px 10px 10px;display:flex;flex-direction:column;gap:6px;}
+.cardwrap[hidden]{display:none;}
+.cardwrap .flbl{margin:0 0 0 1px;}
+.cardchips{margin:0;}
+.cardchip{background:#fff;border:1px solid #E7D9FB;color:#7A64A8;}
+.cardchip.on{background:#5A45C4;border-color:#5A45C4;color:#fff;box-shadow:0 10px 18px -14px rgba(70,45,170,.9);}
+.cardchip.none{background:#fff;border-style:dashed;color:#A796BC;font-weight:720;}
+.cardchip.add{background:#EFE6FF;color:#6A4FD4;border-color:#DECCFA;}
+.cardguess{font-size:10.6px;font-weight:700;color:#9A82C0;margin:0 0 0 1px;line-height:1.45;}
+.cardguess[hidden]{display:none;}
+.chip.pcard.guess{box-shadow:inset 0 0 0 1px #D8C8F5;}
+.chip.pcard.none{background:#F3F0F7;color:#A291AE;font-weight:720;}
+.cardsum{background:#FBFAFF;border:1px solid #EEE6FB;border-radius:16px;padding:11px 12px 10px;margin:10px 0 0;}
+.cs-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:0 0 7px;}
+.cs-head span{font-size:11.4px;font-weight:810;color:#5C4B6C;}
+.cs-head button{font-size:10.6px;font-weight:800;color:#6A4FD4;background:#EFE6FF;border-radius:999px;padding:4px 9px;white-space:nowrap;flex:0 0 auto;}
+.cs-row{display:flex;align-items:center;gap:7px;width:100%;padding:7px 9px;border-radius:11px;background:#fff;border:1px solid #F0E9FA;margin:0 0 5px;text-align:left;}
+.cs-row:last-child{margin-bottom:0;}
+.cs-row.on{border-color:#C7B0F3;background:#F7F1FF;}
+.cs-row .csn{flex:1 1 auto;min-width:0;font-size:12px;font-weight:800;color:#4A3A5C;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.cs-row .csc{font-size:10.4px;font-weight:730;color:#A291AE;white-space:nowrap;flex:0 0 auto;}
+.cs-row .csv{font-size:12.6px;font-weight:850;color:#4A3A5C;letter-spacing:-0.03em;font-variant-numeric:tabular-nums;white-space:nowrap;flex:0 0 auto;}
+.cs-row .csv.dim{color:#BFB2CE;}
+.cs-row .csv span{font-size:10px;font-weight:730;color:#A291AE;margin-left:1px;}
+.cs-row.none .csn{color:#8C7EA0;font-weight:760;}
+.stools{display:flex;gap:5px;flex-wrap:wrap;justify-content:flex-end;}
+.ce-sub{font-size:10.9px;font-weight:700;color:#9C8DA8;margin:6px 0 0 3px;}
+.ce-sub b{font-weight:830;color:#6C52C7;}
 
 /* ledger · 대출 현황 */
 .ltabs{display:flex;gap:5px;background:#F3ECFA;border:1px solid #EDE3FA;border-radius:15px;padding:4px;margin:2px 0 13px;}
@@ -804,6 +835,7 @@ body.open #toast{bottom:104px;}
      /home/schedule/<id>      {date,time,title,memo,cat,done,updatedAt}
      /home/ledger/<id>        {date,item,amount,major,majorName,minor,minorName,pay,updatedAt}
      /home/ledgerCats         {v,list:[{key,name,color,minors:[{key,name}]}],updatedAt}
+     /home/cards/<id>         {name,memo,updatedAt}   ※ 비어 있으면 기본 '우리카드' 한 장
      /home/loans/<id>         {name,total,paid,amount,day,memo,lastPaid,links,updatedAt}
      /home/fridge/<id>        {name,place,exp,qty,opened,done,updatedAt}   ※ qty 없으면 1개, opened 없으면 미개봉
      /home/meds/<id>          {name,use,exp,amount,updatedAt}
@@ -900,9 +932,9 @@ var MED_AMT = { enough:{n:'충분',c:'q-good'}, some:{n:'보통',c:'q-mid'}, low
 var TRIP_TAG = { trip:'나들이', event:'행사', travel:'여행' };
 
 /* ---------------- state ---------------- */
-var ALL = ['schedule','ledger','loans','fridge','meds','pantry','travel.events','travel.checks'];
+var ALL = ['schedule','ledger','loans','fridge','meds','pantry','cards','travel.events','travel.checks'];
 var S = {
-  schedule:{}, ledger:{}, loans:{}, fridge:{}, meds:{}, pantry:{},
+  schedule:{}, ledger:{}, loans:{}, fridge:{}, meds:{}, pantry:{}, cards:{},
   travel:{events:{},checks:{}},
   budget:{amount:800000,updatedAt:0},
   ledgerCats:{v:1,list:[],updatedAt:0},
@@ -914,14 +946,14 @@ var lastSync = '';
 var pulling = false;
 var writeTs = {};   /* 'coll/id' → 방금 내가 쓴 시각 (늦게 도착한 옛 스냅샷을 무시) */
 var ui = {
-  room:null, tab:{schedule:'today', ledger:'spend'}, month:'', filter:{fridge:'all', ledger:{pay:'all',major:'all'}},
+  room:null, tab:{schedule:'today', ledger:'spend'}, month:'', filter:{fridge:'all', ledger:{pay:'all',major:'all',card:'all'}},
   form:{schedule:false,ledger:false,loan:false,fridge:false,meds:false,pantry:false,travel:false,travelcheck:false},
-  edit:{meds:null,pantry:null,fridge:null,ledger:null,loan:null}, budgetEdit:false, showDone:false, catsEdit:false,
+  edit:{meds:null,pantry:null,fridge:null,ledger:null,loan:null}, budgetEdit:false, showDone:false, catsEdit:false, cardsEdit:false,
   hideNote:{}, formOpen:false, busy:false, loanLink:{}
 };
 
 function blankState(){
-  return {schedule:{},ledger:{},loans:{},fridge:{},meds:{},pantry:{},travel:{events:{},checks:{}},budget:{amount:800000,updatedAt:0},ledgerCats:{v:1,list:[],updatedAt:0},meta:{},briefing:null};
+  return {schedule:{},ledger:{},loans:{},fridge:{},meds:{},pantry:{},cards:{},travel:{events:{},checks:{}},budget:{amount:800000,updatedAt:0},ledgerCats:{v:1,list:[],updatedAt:0},meta:{},briefing:null};
 }
 function obj(v){ return (v && typeof v === 'object' && !Array.isArray(v)) ? v : {}; }
 function normalize(raw){
@@ -929,6 +961,7 @@ function normalize(raw){
   if(!raw || typeof raw !== 'object') return o;
   o.schedule = clean(raw.schedule); o.ledger = clean(raw.ledger); o.loans = clean(raw.loans);
   o.fridge = clean(raw.fridge); o.meds = clean(raw.meds); o.pantry = clean(raw.pantry);
+  o.cards = clean(raw.cards);
   var tr = obj(raw.travel);
   o.travel.events = clean(tr.events); o.travel.checks = clean(tr.checks);
   if(raw.budget && typeof raw.budget === 'object' && raw.budget.amount) o.budget = raw.budget;
@@ -1144,7 +1177,7 @@ function pushAll(){
 function stripIds(st){
   function c(m){ var o={}; Object.keys(m).forEach(function(k){ var v=Object.assign({},m[k]); delete v.id; o[k]=v; }); return o; }
   return {
-    schedule:c(st.schedule), ledger:c(st.ledger), loans:c(st.loans), fridge:c(st.fridge), meds:c(st.meds), pantry:c(st.pantry),
+    schedule:c(st.schedule), ledger:c(st.ledger), loans:c(st.loans), fridge:c(st.fridge), meds:c(st.meds), pantry:c(st.pantry), cards:c(st.cards),
     travel:{events:c(st.travel.events), checks:c(st.travel.checks)},
     budget:st.budget, ledgerCats:st.ledgerCats, meta:st.meta
   };
@@ -1643,6 +1676,7 @@ function subFor(room){
   }
   if(room === 'ledger'){
     if(ui.catsEdit) return '대분류·소분류 편집 · 저장돼요';
+    if(ui.cardsEdit) return '내 카드 관리 · 카드 ' + cards().length + '장 · 이번 달 카드 지출 ' + won(cardSums(monthRows()).list.reduce(function(s,c){ return s + c.amt; }, 0)) + '원';
     if(ui.tab.ledger === 'loan'){
       var lns = list('loans'), sm = 0, sl = 0;
       lns.forEach(function(l){ var c = loanCalc(l); if(c.remain > 0){ sm += c.amount; sl += c.left; } });
@@ -1800,6 +1834,156 @@ function paySums(arr){
   arr.forEach(function(x){ var k = payKey(x) || 'none'; o[k].amt += (+x.amount || 0); o[k].n++; });
   return o;
 }
+
+/* ---------------- 내 카드 ---------------- */
+/* 카드는 /home/cards 에 저장한다. 비어 있으면 기본 '우리카드' 한 장을 보여 주기만 하고,
+   사용자가 카드를 고칠 때에만 서버에 실제로 남긴다 (생각 없이 남기지 않는다). */
+var CARD_DEFAULT = {id:'wori', name:'우리카드'};
+function cards(){
+  var s = S.cards || {}, out = [];
+  Object.keys(s).forEach(function(k){
+    var v = s[k] || {}, nm = String(v.name==null?'':v.name).trim();
+    if(nm) out.push({id:k, name:nm, memo:String(v.memo==null?'':v.memo), createdAt:(+v.createdAt || 0)});
+  });
+  if(!out.length) return [{id:CARD_DEFAULT.id, name:CARD_DEFAULT.name, memo:'', virtual:true, createdAt:0}];
+  /* 처음 보던 우리카드를 맨 앞에, 그 뒤로는 만든 순서대로 (이름순으로 흐트러지지 않게) */
+  out.sort(function(a,b){
+    if(a.id === CARD_DEFAULT.id) return -1;
+    if(b.id === CARD_DEFAULT.id) return 1;
+    return (a.createdAt - b.createdAt) || String(a.id).localeCompare(String(b.id));
+  });
+  return out;
+}
+function cardSaved(){ return Object.keys(S.cards || {}).length > 0; }
+function cardById(id){
+  var l = cards();
+  for(var i=0;i<l.length;i++) if(l[i].id === id) return l[i];
+  return null;
+}
+function cardKey(s){ return String(s==null?'':s).replace(/\s+/g,'').toLowerCase(); }
+/* 지출 한 건의 카드: 저장된 cardId → cardName → 내역 문구에 찍힌 카드 이름 순으로 찾는다 */
+function cardOf(x){
+  x = x || {};
+  if(payKey(x) !== 'card') return null;
+  var l = cards(), i, hit = null;
+  if(x.cardId){
+    hit = cardById(x.cardId);
+    if(hit) return {id:hit.id, name:hit.name, how:'id'};
+  }
+  if(x.cardName){
+    var nm = cardKey(x.cardName);
+    for(i=0;i<l.length;i++) if(cardKey(l[i].name) === nm) return {id:l[i].id, name:l[i].name, how:'name'};
+    return {id:'', name:String(x.cardName), how:'name'};
+  }
+  var t = cardKey(x.item), best = null;
+  l.forEach(function(c){
+    var k = cardKey(c.name);
+    if(k.length < 2 || t.indexOf(k) < 0) return;
+    if(!best || k.length > best.len) best = {id:c.id, name:c.name, len:k.length};
+  });
+  return best ? {id:best.id, name:best.name, how:'guess'} : null;
+}
+function cardSums(arr){
+  var l = cards(), o = {};
+  l.forEach(function(c){ o[c.id] = {id:c.id, name:c.name, amt:0, n:0}; });
+  var none = {id:'', name:'미지정', amt:0, n:0};
+  arr.forEach(function(x){
+    if(payKey(x) !== 'card') return;
+    var c = cardOf(x);
+    if(c && c.id && o[c.id]){ o[c.id].amt += (+x.amount || 0); o[c.id].n++; }
+    else { none.amt += (+x.amount || 0); none.n++; }
+  });
+  return {list:l.map(function(c){ return o[c.id]; }), none:none};
+}
+function cardChip(x){
+  var c = cardOf(x);
+  if(c) return '<span class="chip pcard' + (c.how === 'guess' ? ' guess' : '') + '" title="' + (c.how === 'guess' ? '내역에 적힌 이름으로 짚었어요' : '고른 카드') + '">💳 ' + esc(c.name) + '</span>';
+  return '<span class="chip pcard none">💳 카드 미지정</span>';
+}
+function addCard(name){
+  var nm = String(name==null?'':name).trim().slice(0,12);
+  if(!nm) return null;
+  var l = cards();
+  for(var i=0;i<l.length;i++) if(cardKey(l[i].name) === cardKey(nm)){ toast('이미 있는 카드예요'); return null; }
+  if(!cardSaved()) put('cards', CARD_DEFAULT.id, {name:CARD_DEFAULT.name, memo:'', createdAt:0});
+  var id = 'c' + Date.now().toString(36) + Math.random().toString(36).slice(2,4);
+  put('cards', id, {name:nm, memo:'', createdAt:Date.now()});
+  return {id:id, name:nm};
+}
+/* 지출 폼 안에서 카드를 바로 만들고 고른다 — 폼을 다시 그리면 적던 값이 날아가므로 그 자리에서 칩만 바꿔 준다 */
+function quickAddCard(wrap, name){
+  if(!wrap) return;
+  var q = wrap.querySelector('input[data-inp="cardnew"]');
+  var nm = String(name==null?'':name).trim();
+  if(!nm){ toast('카드 이름을 적어 주세요'); if(q) q.focus(); return; }
+  var made = addCard(nm);
+  if(!made) return;
+  var chips = wrap.querySelector('[data-cardchips]');
+  if(chips) chips.innerHTML = cardChips(made.id);
+  var hid = wrap.querySelector('input[name="card"]');
+  if(hid) hid.value = made.id;
+  var gs = wrap.querySelector('.cardguess'); if(gs) gs.hidden = true;
+  var box = wrap.querySelector('.cardaddbox'); if(box) box.hidden = true;
+  if(q) q.value = '';
+  toast('‘' + made.name + '’ 카드를 만들어 골랐어요');
+}
+function renameCard(id, name){
+  var nm = String(name==null?'':name).trim().slice(0,12);
+  if(!nm || !id) return false;
+  var l = cards(), dup = false, old = null;
+  l.forEach(function(c){ if(c.id === id) old = c; else if(cardKey(c.name) === cardKey(nm)) dup = true; });
+  if(dup){ toast('이미 있는 카드 이름이에요'); return false; }
+  var base = S.cards[id] || {name:CARD_DEFAULT.name, memo:''};
+  put('cards', id, Object.assign({}, base, {name:nm}));
+  /* 옛 이름만 보고 짚어 둔 지출은 이 카드에 확실히 붙여 둔다 (이름을 고쳐도 그대로 따라오게) */
+  var from = old ? cardKey(old.name) : '';
+  if(from && from !== cardKey(nm)){
+    list('ledger').forEach(function(x){
+      if(payKey(x) !== 'card' || x.cardId === id) return;
+      var hit = cardKey(x.cardName) === from || (!x.cardId && !x.cardName && cardKey(x.item).indexOf(from) >= 0);
+      if(!hit) return;
+      var nx = Object.assign({}, x);
+      delete nx.id; nx.cardId = id; nx.cardName = nm;
+      put('ledger', x.id, nx);
+    });
+  }
+  return true;
+}
+function deleteCard(id){
+  var l = cards();
+  if(l.length <= 1){ toast('카드는 한 장은 남겨 둘게요'); return; }
+  var snap = S.cards[id];
+  if(!snap) return;
+  var used = monthRows().filter(function(x){ var c = cardOf(x); return c && c.id === id; }).length;
+  del('cards', id, true);
+  renderSheet();
+  toast('‘' + snap.name + '’를 지웠어요' + (used ? ' · 지출 ' + used + '건은 “미지정”으로 보여요' : ''), '되돌리기', function(){
+    put('cards', id, Object.assign({}, snap)); renderSheet();
+  });
+}
+/* 지출 폼의 카드 고르기 — 결제수단이 카드일 때만 펼쳐진다 */
+function cardChips(cid){
+  var l = cards();
+  var h = l.map(function(c){
+    return '<button type="button" class="fchip cardchip' + (c.id === cid ? ' on' : '') + '" data-act="pickcard" data-v="' + esc(c.id) + '">💳 ' + esc(c.name) + '</button>';
+  }).join('');
+  h += '<button type="button" class="fchip cardchip none' + (cid ? '' : ' on') + '" data-act="pickcard" data-v="">미지정</button>';
+  h += '<button type="button" class="fchip cardchip add" data-act="cardadd">+ 카드 추가</button>';
+  return h;
+}
+function cardField(pay, chosen){
+  var cid = chosen && chosen.id ? chosen.id : '';
+  var guess = chosen && chosen.how === 'guess';
+  return '<div class="cardwrap" data-cardwrap' + (pay === 'card' ? '' : ' hidden') + '>' +
+    '<span class="flbl">어느 카드로 냈나요</span>' +
+    '<div class="chips cardchips" data-cardchips>' + cardChips(cid) + '</div>' +
+    '<div class="cardguess"' + (guess ? '' : ' hidden') + '>내역에 적힌 ‘' + esc(guess ? chosen.name : '') + '’로 짚었어요 · 다르면 골라 주세요</div>' +
+    '<div class="ce-add cardaddbox" hidden>' +
+      '<input data-inp="cardnew" maxlength="12" placeholder="새 카드 (예) 신한카드" aria-label="새 카드 이름">' +
+      '<button type="button" data-act="cardquicksave">추가</button></div>' +
+    '<input type="hidden" name="card" value="' + esc(cid) + '">' +
+  '</div>';
+}
 function saveCats(l){
   var o = {v:1, list:l, updatedAt:Date.now()};
   writeTs['ledgerCats/c'] = o.updatedAt;
@@ -1834,7 +2018,8 @@ function payBtns(sel){
 function payChip(x){
   var k = payKey(x);
   if(!k) return '<span class="chip pnone">결제수단 미정</span>';
-  return '<span class="chip ' + (k === 'card' ? 'pcard' : k === 'bank' ? 'pbank' : 'pcash') + '">' + PAY[k].e + ' ' + PAY[k].n + '</span>';
+  if(k === 'card') return cardChip(x);
+  return '<span class="chip ' + (k === 'bank' ? 'pbank' : 'pcash') + '">' + PAY[k].e + ' ' + PAY[k].n + '</span>';
 }
 /* 내역 문구에 따라 대분류·소분류를 자동으로 골라 준다.
    ① 지금 쓰는 분류의 소분류 이름이 그대로 들어 있으면 그것부터 (분류 편집으로 새로 넣은 것도 바로 인식)
@@ -1933,6 +2118,7 @@ function ledgerForm(x){
   }
   h += '<div><span class="flbl">결제수단</span><div class="payrow">' + payBtns(payKey(x)) + '</div>' +
     '<input type="hidden" name="pay" value="' + payKey(x) + '"></div>' +
+    cardField(payKey(x), cardOf(x)) +
     '<div class="fbtns"><button type="button" class="btn b2" data-act="formcancel">취소</button>' +
     '<button type="submit" class="btn b1">' + (eid ? '고치기' : '저장') + '</button></div>' +
     '</form>';
@@ -1976,6 +2162,26 @@ function catsEditorBody(){
   h += '<div class="ce-hint">분류를 지우면 그 분류로 적어 둔 지출은 이름만 남아요. ✎로 다시 골라 주면 돼요.</div>';
   return h;
 }
+function cardsEditorBody(){
+  var l = cards();
+  var csm = cardSums(monthRows()), sumFor = {};
+  csm.list.forEach(function(c){ sumFor[c.id] = c; });
+  var h = '<button type="button" class="more" data-act="cardsback">‹ 가계부로 돌아가기</button>';
+  h += '<div class="note"><span>카드를 등록해 두면 지출을 적을 때 골라 담을 수 있어요. 이름을 고치거나 지우면 이미 적어 둔 지출에도 그대로 보여요.</span></div>';
+  l.forEach(function(c){
+    var s = sumFor[c.id] || {amt:0, n:0};
+    h += '<div class="cedit">' +
+      '<div class="ce-top"><span class="ce-dot" style="background:#6E56D8"></span>' +
+        '<input class="ce-name" data-ce="card" data-key="' + esc(c.id) + '" value="' + esc(c.name) + '" maxlength="12" aria-label="카드 이름">' +
+        '<button type="button" class="ib del" data-act="carddel" data-key="' + esc(c.id) + '" aria-label="카드 지우기">✕</button></div>' +
+      '<div class="ce-sub">이번 달 <b>' + won(s.amt) + '원</b>' + (s.n ? ' · ' + s.n + '건' : ' · 아직 없어요') + '</div>' +
+    '</div>';
+  });
+  h += '<form class="ce-add" data-form="cardadd">' +
+    '<input name="name" maxlength="12" placeholder="새 카드 (예) 신한카드"><button type="submit">카드 추가</button></form>';
+  h += '<div class="ce-hint">카드를 지우면 그 카드로 적어 둔 지출은 <b>카드 미지정</b>으로 남아요. ✎로 그 지출을 고쳐 다시 골라 주면 돼요.</div>';
+  return h;
+}
 function ledgerTabs(){
   var n = list('loans').length;
   return '<div class="ltabs">' +
@@ -1985,6 +2191,7 @@ function ledgerTabs(){
 }
 function ledgerBody(){
   if(ui.catsEdit) return catsEditorBody();
+  if(ui.cardsEdit) return cardsEditorBody();
   if(ui.tab.ledger === 'loan') return ledgerTabs() + loansBody();
   var m = monthKey(), sp = m.split('-');
   var all = monthRows().sort(function(a,b){
@@ -2029,6 +2236,24 @@ function ledgerBody(){
     h += '<div class="splitnote">결제수단을 안 고른 지출 <b>' + ps.none.n + '건 · ' + won(ps.none.amt) + '원</b> · ' +
       '<button type="button" data-act="lspay" data-v="none">' + (fl.pay === 'none' ? '전체 보기' : '✎ 눌러서 카드/계좌 정하기') + '</button></div>';
   }
+  /* 카드로 걸렀을 때: 등록한 카드별 이번 달 합계 — 누르면 그 카드만 보기 */
+  if(fl.pay === 'card'){
+    var csm = cardSums(all);
+    h += '<div class="cardsum">' +
+      '<div class="cs-head"><span>💳 카드별 이번 달</span>' +
+        '<button type="button" data-act="cards">⚙️ 카드 관리</button></div>' +
+      csm.list.map(function(c){
+        return '<button type="button" class="cs-row' + (fl.card === c.id ? ' on' : '') + '" data-act="lscard" data-v="' + esc(c.id) + '">' +
+          '<span class="csn">' + esc(c.name) + '</span>' +
+          '<span class="csc">' + (c.n ? c.n + '건' : '–') + '</span>' +
+          '<span class="csv' + (c.amt ? '' : ' dim') + '">' + won(c.amt) + '<span>원</span></span></button>';
+      }).join('') +
+      '<button type="button" class="cs-row none' + (fl.card === 'none' ? ' on' : '') + '" data-act="lscard" data-v="none">' +
+        '<span class="csn">카드 미지정</span>' +
+        '<span class="csc">' + (csm.none.n ? csm.none.n + '건' : '–') + '</span>' +
+        '<span class="csv' + (csm.none.amt ? '' : ' dim') + '">' + won(csm.none.amt) + '<span>원</span></span></button>' +
+    '</div>';
+  }
   h += '<div class="bar' + (over ? ' over' : warn ? ' warn' : '') + '"><i style="width:' + pct.toFixed(1) + '%"></i></div>';
   h += '<div class="m-foot' + (over ? ' over' : '') + '">' + (bud > 0 ? '예산의 <b>' + Math.round(total / bud * 100) + '%</b> · ' :
       '') + (over ? '예산보다 <b>' + won(total - bud) + '원</b> 더 썼어요' : '남은 <b>' + won(Math.max(0, bud - total)) + '원</b>') + '</div>';
@@ -2059,7 +2284,8 @@ function ledgerBody(){
   var mx = 1;
   bars.forEach(function(b){ if(b.v > mx) mx = b.v; });
   h += '<div class="sect"><h4>' + (mmOn ? esc(mmOn.name) + ' 소분류' : '대분류별 지출') + '<em>' + all.length + '건</em></h4>' +
-    '<button type="button" data-act="cats">⚙️ 분류 편집</button></div>';
+    '<span class="stools"><button type="button" data-act="cards">💳 카드 관리</button>' +
+    '<button type="button" data-act="cats">⚙️ 분류 편집</button></span></div>';
   if(bars.length){
     h += '<div class="cats">' + bars.map(function(b){
       return '<div class="cat"><span class="cat-n">' + esc(b.name) + '</span>' +
@@ -2073,7 +2299,7 @@ function ledgerBody(){
     var cnt = {};
     all.forEach(function(x){ var c = itemCat(x); if(c.mkey) cnt[c.mkey] = (cnt[c.mkey] || 0) + 1; });
     h += '<div class="chips ledger">' +
-      '<button type="button" class="fchip' + (fl.major === 'all' && fl.pay === 'all' ? ' on' : '') + '" data-act="lsmajor" data-v="all">전체</button>' +
+      '<button type="button" class="fchip' + (fl.major === 'all' && fl.pay === 'all' && fl.card === 'all' ? ' on' : '') + '" data-act="lsmajor" data-v="all">전체</button>' +
       cl.map(function(c){
         return '<button type="button" class="fchip fcat' + (fl.major === c.key ? ' on' : '') + '" style="--c:' + c.color + '" ' +
           'data-act="lsmajor" data-v="' + c.key + '">' + esc(c.name) + (cnt[c.key] ? '<span class="n">' + cnt[c.key] + '</span>' : '') + '</button>';
@@ -2092,13 +2318,25 @@ function ledgerBody(){
   var shown = all.filter(function(x){
     if(fl.pay !== 'all' && (payKey(x) || 'none') !== fl.pay) return false;
     if(fl.major !== 'all' && itemCat(x).mkey !== fl.major) return false;
+    if(fl.pay === 'card' && fl.card !== 'all'){
+      var cx = cardOf(x);
+      if(fl.card === 'none'){ if(cx && cx.id) return false; }
+      else if(!cx || cx.id !== fl.card) return false;
+    }
     return true;
   });
   var shownSum = shown.reduce(function(s,x){ return s + (+x.amount || 0); }, 0);
+  var cardOn = fl.pay === 'card' && fl.card !== 'all';
+  var cardNm = '';
+  if(cardOn){
+    if(fl.card === 'none') cardNm = '카드 미지정';
+    else { var cc = cardById(fl.card); cardNm = cc ? cc.name : ''; }
+  }
   if(!all.length){
     h += emptyBox('🧾', '이 달에 적은 지출이 없어요', '영수증을 순이에게 보내도 되고, 아래 <b>+ 지출 추가</b>로 직접 적어도 돼요.');
   }else{
-    h += '<div class="sect"><h4>지출 내역<em>' + shown.length + '건' + (fl.pay !== 'all' || fl.major !== 'all' ? ' / 전체 ' + all.length + '건' : '') + '</em></h4>' +
+    h += '<div class="sect"><h4>지출 내역<em>' + shown.length + '건' + (fl.pay !== 'all' || fl.major !== 'all' || cardOn ? ' / 전체 ' + all.length + '건' : '') + '</em>' +
+      (cardNm ? ' <span class="chip pcard">💳 ' + esc(cardNm) + '</span>' : '') + '</h4>' +
       '<span class="amt" style="font-size:12.5px">' + won(shownSum) + '<span>원</span></span></div>';
     if(!shown.length){
       h += emptyBox('🔍', '이 조건에 맞는 지출이 없어요', '위에서 <b>전체</b>를 누르면 다 보여요.');
@@ -2535,6 +2773,7 @@ function footFor(room){
   if(ui.form[room]) return '';
   if(room === 'ledger'){
     if(ui.catsEdit) return '<button type="button" class="btn b2" data-act="catsback">다 됐어요</button>';
+    if(ui.cardsEdit) return '<button type="button" class="btn b2" data-act="cardsback">다 됐어요</button>';
     if(ui.form.loan) return '';
     if(ui.tab.ledger === 'loan') return '<button type="button" class="btn b1" data-act="form" data-form="loan">+ 대출 추가</button>';
     return '<button type="button" class="btn b1" data-act="form" data-form="ledger">+ 지출 추가</button>';
@@ -2576,7 +2815,7 @@ function renderAll(){
 }
 function openRoom(room, opts){
   ui.room = room;
-  if(room === 'ledger'){ monthKey(); ui.catsEdit = false; ui.tab.ledger = (opts && opts.tab === 'loan') ? 'loan' : 'spend'; }
+  if(room === 'ledger'){ monthKey(); ui.catsEdit = false; ui.cardsEdit = false; ui.tab.ledger = (opts && opts.tab === 'loan') ? 'loan' : 'spend'; }
   document.body.classList.add('open');
   var body = document.getElementById('shBody');
   body.innerHTML = '';
@@ -2586,7 +2825,7 @@ function openRoom(room, opts){
 function closeRoom(){
   ui.room = null;
   ui.formOpen = false;
-  ui.edit.meds = null; ui.edit.pantry = null; ui.edit.fridge = null; ui.edit.ledger = null; ui.edit.loan = null; ui.budgetEdit = false; ui.catsEdit = false;
+  ui.edit.meds = null; ui.edit.pantry = null; ui.edit.fridge = null; ui.edit.ledger = null; ui.edit.loan = null; ui.budgetEdit = false; ui.catsEdit = false; ui.cardsEdit = false;
   Object.keys(ui.form).forEach(function(k){ ui.form[k] = false; });
   document.body.classList.remove('open');
 }
@@ -2672,13 +2911,21 @@ document.addEventListener('click', function(e){
     if(ui.form.ledger) return;
     var pv = el.getAttribute('data-v');
     ui.filter.ledger.pay = (ui.filter.ledger.pay === pv ? 'all' : pv);
+    ui.filter.ledger.card = 'all';
+    ui.formOpen = false; renderSheet(); return;
+  }
+  if(act === 'lscard'){
+    if(ui.form.ledger) return;
+    var cdv = el.getAttribute('data-v') || '';
+    ui.filter.ledger.pay = 'card';
+    ui.filter.ledger.card = (ui.filter.ledger.card === cdv ? 'all' : cdv);
     ui.formOpen = false; renderSheet(); return;
   }
   if(act === 'lsmajor'){
     if(ui.form.ledger) return;
     var cv = el.getAttribute('data-v');
     ui.filter.ledger.major = cv;
-    if(cv === 'all') ui.filter.ledger.pay = 'all';
+    if(cv === 'all'){ ui.filter.ledger.pay = 'all'; ui.filter.ledger.card = 'all'; }
     ui.formOpen = false; renderSheet(); return;
   }
   if(act === 'pay'){
@@ -2690,8 +2937,51 @@ document.addEventListener('click', function(e){
       Array.prototype.forEach.call(form.querySelectorAll('.paybtn'), function(b){
         b.classList.toggle('on', b.getAttribute('data-v') === pvv);
       });
+      var cw = form.querySelector('[data-cardwrap]');
+      if(cw) cw.hidden = (pvv !== 'card');
     }
     return;
+  }
+  if(act === 'pickcard'){
+    var pw = el.closest('[data-cardwrap]');
+    if(!pw) return;
+    var pcid = el.getAttribute('data-v') || '';
+    var hid = pw.querySelector('input[name="card"]');
+    if(hid) hid.value = pcid;
+    Array.prototype.forEach.call(pw.querySelectorAll('.cardchip'), function(b){
+      if(b.classList.contains('add')) return;
+      b.classList.toggle('on', (b.getAttribute('data-v') || '') === pcid);
+    });
+    var gs = pw.querySelector('.cardguess'); if(gs) gs.hidden = true;
+    return;
+  }
+  if(act === 'cardadd'){
+    var pw2 = el.closest('[data-cardwrap]');
+    var af = pw2 ? pw2.querySelector('.cardaddbox') : null;
+    if(!af) return;
+    af.hidden = false;
+    var ai = af.querySelector('input');
+    if(ai) setTimeout(function(){ try{ ai.focus({preventScroll:true}); }catch(err){} }, 30);
+    return;
+  }
+  if(act === 'cardquicksave'){
+    var pw3 = el.closest('[data-cardwrap]');
+    if(!pw3) return;
+    var qi = pw3.querySelector('input[data-inp="cardnew"]');
+    quickAddCard(pw3, qi && qi.value);
+    return;
+  }
+  if(act === 'cards'){
+    ui.cardsEdit = true; ui.catsEdit = false;
+    Object.keys(ui.form).forEach(function(k){ ui.form[k] = false; });
+    ui.formOpen = false; ui.edit.ledger = null;
+    renderSheet(); return;
+  }
+  if(act === 'cardsback'){
+    ui.cardsEdit = false; renderSheet(); return;
+  }
+  if(act === 'carddel'){
+    deleteCard(el.getAttribute('data-key')); return;
   }
   if(act === 'cats'){
     ui.catsEdit = true;
@@ -2908,13 +3198,27 @@ document.addEventListener('submit', function(e){
     var qq = null;
     (mm.minors || []).forEach(function(z){ if(z.key === mik) qq = z; });
     var leid = f.getAttribute('data-id');
-    put('ledger', leid || newId(), {
+    var cidv = payv === 'card' ? g('card') : '';
+    var cnm = '';
+    if(cidv){ var cobj = cardById(cidv); if(cobj) cnm = cobj.name; }
+    var rec = {
       date:g('date') || today(), item:g('item') || '지출', amount:amt,
       major:mm.key, majorName:mm.name, minor:qq ? qq.key : '', minorName:qq ? qq.name : '', pay:payv
-    });
+    };
+    if(payv === 'card'){ rec.cardId = cidv; rec.cardName = cnm; }
+    put('ledger', leid || newId(), rec);
     ui.form.ledger = false; ui.formOpen = false; ui.edit.ledger = null;
     renderSheet();
-    toast((leid ? '고쳤어요 · ' : '지출을 적었어요 · ') + PAY[payv].e + ' ' + PAY[payv].n + ' ' + won(amt) + '원');
+    toast((leid ? '고쳤어요 · ' : '지출을 적었어요 · ') + PAY[payv].e + ' ' + (cnm || PAY[payv].n) + ' ' + won(amt) + '원');
+    return;
+  }
+  if(kind === 'cardadd'){
+    var cnm2 = g('name');
+    if(!cnm2){ toast('카드 이름을 적어 주세요'); return; }
+    var made = addCard(cnm2);
+    if(!made) return;
+    renderSheet();
+    toast('‘' + made.name + '’ 카드를 등록했어요');
     return;
   }
   if(kind === 'loan'){
@@ -3072,6 +3376,13 @@ document.addEventListener('change', function(e){
   }
 
   var ek = t.getAttribute('data-e');
+  var cek = t.getAttribute('data-ce');
+  if(cek === 'card'){
+    var rk = t.getAttribute('data-key');
+    if(renameCard(rk, t.value)) toast('카드 이름을 “' + String(t.value || '').trim() + '”로 바꿨어요');
+    renderSheet();
+    return;
+  }
   if(ek === 'major'){
     var key = t.getAttribute('data-key');
     var nm = String(t.value || '').trim();
@@ -3104,6 +3415,11 @@ document.getElementById('sheetWrap').addEventListener('mousedown', function(e){
   if(e.target === this) closeRoom();
 });
 document.addEventListener('keydown', function(e){
+  var kt = e.target;
+  if(e.key === 'Enter' && kt && kt.getAttribute && kt.getAttribute('data-inp') === 'cardnew'){
+    var kw = kt.closest ? kt.closest('[data-cardwrap]') : null;
+    if(kw){ e.preventDefault(); quickAddCard(kw, kt.value); return; }
+  }
   if(e.key === 'Escape' && ui.room) closeRoom();
 });
 
