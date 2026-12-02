@@ -19662,7 +19662,7 @@ main{flex:1 1 auto;min-height:0;display:block;padding:2px 12px 12px;position:rel
     school: '../lock/school.webp',
     rest: '../lock/rest.webp'
   };
-  var plLayer = null, plMode = '', plLock = null, plBusy = false, plCleared = false;
+  var plLayer = null, plMode = '', plLock = null, plBusy = false, plCleared = false, plClearedKey = '';
   var plPollT = null, plTickT = null, plSwapT = null, plBodyOverflow = '';
 
   function plEl(tag, cls, html) {
@@ -19822,7 +19822,17 @@ main{flex:1 1 auto;min-height:0;display:block;padding:2px 12px 12px;position:rel
   }
 
   /* 아침 7시가 지나 스스로 풀 때 */
-  function plRelease() {
+  /* 잠금 하나를 가리키는 열쇠 (mode + lockedAt) — 이미 푼 잠금이 늦게 다시 왔는지 가릴 때 쓴다 */
+  function plKey(lock) {
+    if (!lock) return '';
+    return lock.mode + ':' + (parseInt(lock.lockedAt, 10) || 0);
+  }
+
+  function plRelease(lock) {
+    /* 풀린 잠금의 열쇠를 기억한다 — 늦게 도착한 예전 GET 이 같은 잠금을 다시 띄우지 않게 */
+    var src = lock || plLock;
+    var k = plKey(src);
+    if (k) plClearedKey = k;
     plLock = null;
     plHide();
     if (plCleared) return;
@@ -19832,9 +19842,11 @@ main{flex:1 1 auto;min-height:0;display:block;padding:2px 12px 12px;position:rel
 
   function plApply(d) {
     var lock = (d && typeof d === 'object' && PL_TXT[d.mode]) ? d : null;
+    /* 방금 푼 바로 그 잠금이 늦게 도착하면 무시 (잠금 화면이 되살아나지 않게). 새 잠금은 그대로 받는다 */
+    if (lock && plKey(lock) === plClearedKey) return;
     if (lock) {
       var ua = parseInt(lock.unlockAt, 10) || 0;
-      if (ua && Date.now() >= ua) { plRelease(); return; }
+      if (ua && Date.now() >= ua) { plRelease(lock); return; }
       plCleared = false;
     }
     plLock = lock;
@@ -19877,6 +19889,7 @@ main{flex:1 1 auto;min-height:0;display:block;padding:2px 12px 12px;position:rel
     if (v.length !== 4) { err.textContent = '4자리 숫자를 입력해 주세요'; return; }
     if (v === String(pinCode)) {
       err.textContent = '';
+      plClearedKey = plKey(plLock) || plClearedKey;
       plLock = null;
       plCleared = true;
       plHide();

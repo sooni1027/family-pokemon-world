@@ -1274,7 +1274,7 @@ window.__info=()=>({calls:R.info.render.calls,tris:R.info.render.triangles,rails
   if(who!=='eunwoo'&&who!=='seungwoo') return;   /* 엄마·게스트 자동차 화면에는 걸지 않는다 */
 
   var $=function(id){return document.getElementById(id)};
-  var layer=null, mode='', lock=null, busy=false, cleared=false, bodyOv='', swapT=null;
+  var layer=null, mode='', lock=null, busy=false, cleared=false, clearedKey='', bodyOv='', swapT=null;
 
   function build(){
     if(layer) return layer;
@@ -1376,16 +1376,23 @@ window.__info=()=>({calls:R.info.render.calls,tris:R.info.render.triangles,rails
       body:(v===null?'null':JSON.stringify(v)),cache:'no-store'}).catch(function(){});
   }
 
-  function release(){
+  /* 잠금 하나를 가리키는 열쇠 (mode + lockedAt) */
+  function key(lk){ return lk ? (lk.mode+':'+(parseInt(lk.lockedAt,10)||0)) : '' }
+
+  function release(lk){
+    /* 풀린 잠금의 열쇠를 기억 — 늦게 온 예전 GET 이 같은 잠금을 다시 띄우지 않게 */
+    var k=key(lk||lock); if(k) clearedKey=k;
     lock=null; hide();
     if(cleared) return; cleared=true; put(null);
   }
 
   function apply(d){
     var lk=(d&&typeof d==='object'&&TXT[d.mode])?d:null;
+    /* 방금 푼 바로 그 잠금이 늦게 도착하면 무시. 새 잠금은 그대로 받는다 */
+    if(lk && key(lk)===clearedKey) return;
     if(lk){
       var ua=parseInt(lk.unlockAt,10)||0;
-      if(ua&&Date.now()>=ua){ release(); return }
+      if(ua&&Date.now()>=ua){ release(lk); return }
       cleared=false;
     }
     lock=lk;
@@ -1416,7 +1423,9 @@ window.__info=()=>({calls:R.info.render.calls,tris:R.info.render.triangles,rails
     var v=String(inp.value||'').replace(/\D/g,'').slice(0,4); inp.value=v;
     if(v.length!==4){ err.textContent='4자리 숫자를 입력해 주세요'; return }
     if(v===pinCodeNow()){
-      err.textContent=''; lock=null; cleared=true; hide(); put(null);
+      err.textContent='';
+      clearedKey=key(lock)||clearedKey;
+      lock=null; cleared=true; hide(); put(null);
       try{ toast2('🔓 잠금을 풀었어요') }catch(e){}
     }else{ err.textContent='PIN이 맞지 않아요'; inp.value='' }
   }
