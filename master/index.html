@@ -2212,6 +2212,16 @@ main{flex:1 1 auto;min-height:0;display:block;padding:2px 12px 12px;position:rel
 .pick-card.dino .pick-go{background:#eefaf3;border-color:#c7e5d3;color:#237a55}
 .pick-card.hanja{border-color:#ffe1b8;box-shadow:0 7px 0 rgba(210,150,60,.22)}
 .pick-card.hanja .pick-go{background:#fff6e6;border-color:#f6ddb0;color:#a3701c}
+/* 한 장짜리 가로 카드 (🀄 책장 한자 공부) */
+.pick-card.wide{
+  flex-direction:row;align-items:center;justify-content:flex-start;gap:20px;
+  width:min(86%,620px);min-height:0;padding:26px 28px;text-align:left;
+}
+.pick-card.wide .pick-ico{font-size:62px;flex:0 0 auto}
+.pick-card.wide .pick-copy{display:flex;flex-direction:column;gap:5px;min-width:0}
+.pick-card.wide b{font-size:24px}
+.pick-card.wide small{font-size:14px}
+.pick-card.wide .pick-go{margin:0 0 0 auto;flex:0 0 auto;padding:12px 20px 13px;font-size:15px}
 @media (max-width:900px){
   .pick-wrap{gap:12px;padding:12px}
   .pick-card{width:min(44%,240px);min-height:clamp(190px,28vh,280px);padding:20px 14px 18px}
@@ -2226,6 +2236,10 @@ main{flex:1 1 auto;min-height:0;display:block;padding:2px 12px 12px;position:rel
   .pick-card b{font-size:16px}
   .pick-card small{font-size:11.5px}
   .pick-card .pick-go{font-size:11.5px;padding:7px 13px 8px}
+  .pick-card.wide{flex-direction:column;align-items:center;text-align:center;gap:8px;width:min(90%,330px);padding:20px 14px 18px}
+  .pick-card.wide b{font-size:19px}
+  .pick-card.wide small{font-size:12.5px}
+  .pick-card.wide .pick-go{margin:4px 0 0;font-size:13px;padding:9px 16px 10px}
 }
 
 /* ---------- 📚 동화 탭 막대 (게임 막대와 같은 모양 · 높이만 조금 낮게) ---------- */
@@ -5461,11 +5475,13 @@ main{flex:1 1 auto;min-height:0;display:block;padding:2px 12px 12px;position:rel
       </div>
       <!-- 🀄 포켓몬 한자 공부 — 새 창에서 여는 학습 사이트 -->
       <div class="pick-wrap" id="storyHanja" hidden aria-label="포켓몬 한자 공부">
-        <a class="pick-card hanja" id="hanjaLink" href="https://goldxgeum-pkmedu.pages.dev/"
+        <a class="pick-card hanja wide" id="hanjaLink" href="https://goldxgeum-pkmedu.pages.dev/"
            target="_blank" rel="noopener">
           <span class="pick-ico" aria-hidden="true">🀄</span>
-          <b>포켓몬 한자 공부</b>
-          <small>포켓몬과 함께 한자를 익혀요</small>
+          <span class="pick-copy">
+            <b>포켓몬 한자 공부</b>
+            <small>포켓몬과 함께 한자를 익혀요</small>
+          </span>
           <span class="pick-go">새 창에서 열기 →</span>
         </a>
       </div>
