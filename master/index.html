@@ -3598,12 +3598,12 @@ main{flex:1 1 auto;min-height:0;display:block;padding:2px 12px 12px;position:rel
 /* ① 부화장치 고르기 · ② 알 고르기 */
 .lab-pick{
   position:absolute;left:16px;top:56px;width:47%;
-  max-height:calc(100% - var(--bubble-h) - 86px);
-  display:flex;flex-direction:column;gap:8px;padding:12px;overflow:auto;margin:0;
+  max-height:calc(100% - var(--bubble-h, 94px) - 72px);
+  display:flex;flex-direction:column;gap:8px;padding:12px;overflow:hidden;margin:0;
   animation:pop .16s cubic-bezier(.2,.9,.3,1.2);
 }
-.lp-head{font-size:12px;font-weight:900;color:#334155;letter-spacing:-.3px}
-.lp-grid{flex:0 1 auto;min-height:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;align-content:center;overflow:auto}
+.lp-head{flex:0 0 auto;font-size:12px;font-weight:900;color:#334155;letter-spacing:-.3px}
+.lp-grid{flex:1 1 auto;min-height:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;align-content:start;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;padding:2px 2px 4px}
 .lp-tile{
   display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;
   background:#f8fafc;border:2px solid #e2e8f0;border-radius:14px;padding:5px 3px;
@@ -3617,7 +3617,7 @@ main{flex:1 1 auto;min-height:0;display:block;padding:2px 12px 12px;position:rel
 .lp-tile.on i{color:#0f766e}
 .lp-ok{
   flex:0 0 auto;width:100%;padding:9px 12px;border-radius:999px;font-size:13px;font-weight:900;
-  color:#fff;background:#0ea5e9;letter-spacing:-.3px;box-shadow:0 4px 10px rgba(14,165,233,.3);
+  color:#fff;background:#0ea5e9;letter-spacing:-.3px;box-shadow:0 4px 10px rgba(14,165,233,.3);margin-top:2px;
 }
 .lp-ok:disabled{opacity:.42;box-shadow:none}
 .lp-ok:active:not(:disabled){transform:translateY(1px)}
