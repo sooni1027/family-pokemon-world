@@ -1245,6 +1245,7 @@ window.__info=()=>({calls:R.info.render.calls,tris:R.info.render.triangles,rails
    자동차 화면도 따라간다.  /padLock/{아이} 를 4초마다 확인.
    · ?who=eunwoo|seungwoo (또는 ?kid=, 없으면 저장된 기록)로 아이를 찾는다
    · 🌙 sleep 은 아침 7시(unlockAt)에 스스로 풀린다
+   · 🌿 rest 는 시간 제한 없이 엄마가 풀 때까지
    · 🔐 엄마 PIN(⚙️ 선물함과 같은 PIN, localStorage fpw:pin)으로 바로 푼다
    ========================================================== */
 (function(){
@@ -1252,8 +1253,10 @@ window.__info=()=>({calls:R.info.render.calls,tris:R.info.render.triangles,rails
   var TXT={
     meal:{t:'🍚 밥 먹을 시간입니다!',s:'맛있게 밥 먹고 나면 엄마가 열어줄게요'},
     school:{t:'🚌 등원 준비 시간입니다!',s:'옷 입고 양치하고 유치원 버스 타러 가자!'},
-    sleep:{t:'🌙 잠 잘 시간입니다!',s:'포켓몬들도 쿨쿨 자고 있어요 · 아침 7시에 다시 만나요'}
+    sleep:{t:'🌙 잠 잘 시간입니다!',s:'포켓몬들도 쿨쿨 자고 있어요 · 아침 7시에 다시 만나요'},
+    rest:{t:'🌿 잠깐 쉬는 시간입니다!',s:'눈을 쉬고 물 한 잔 마시고 오자! · 엄마가 열어줄 때까지'}
   };
+  var IMG={meal:'lock/meal.webp',school:'lock/school.webp',rest:'lock/rest.webp'};
   var q=new URLSearchParams(location.search);
   var who=(q.get('who')||q.get('kid')||'').toLowerCase();
   if(who!=='eunwoo'&&who!=='seungwoo'){
@@ -1352,7 +1355,7 @@ window.__info=()=>({calls:R.info.render.calls,tris:R.info.render.triangles,rails
       var main=$('pl2Main'), pika=$('pl2Pika'), snor=$('pl2Snor');
       if(m==='sleep'){ main.classList.remove('on'); pika.classList.add('on'); snor.classList.remove('on'); swapOn(true) }
       else{ swapOn(false); pika.classList.remove('on'); snor.classList.remove('on');
-        main.src=(m==='school'?'lock/school.webp':'lock/meal.webp'); main.classList.add('on') }
+        main.src=(IMG[m]||IMG.meal); main.classList.add('on') }
       if(!first) setTimeout(function(){ layer.classList.remove('pl2-switching') },60);
     }
     if(!layer.classList.contains('on')){

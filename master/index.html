@@ -19641,9 +19641,10 @@ main{flex:1 1 auto;min-height:0;display:block;padding:2px 12px 12px;position:rel
      엄마의 마이 홈(home/index.html)에서 건 잠금을 은우·승우 화면
      전체에 덮어 터치·스크롤을 막는다.
 
-       /padLock/{child} = { mode:'meal'|'school'|'sleep', lockedAt, unlockAt }
+       /padLock/{child} = { mode:'meal'|'school'|'sleep'|'rest', lockedAt, unlockAt }
        · 4초마다 + 화면에 다시 들어올 때 확인
        · 🌙 sleep 은 unlockAt(다음 아침 7시)이 지나면 스스로 풀리고 서버도 비운다
+       · 🌿 rest 는 시간 제한 없이 엄마가 풀 때까지 (PIN 으로도 풀린다)
        · 🔐 엄마 PIN(⚙️ 선물함과 같은 PIN)으로 바로 풀 수 있다
      ============================================================ */
   var PL_DB = 'https://family-pokemon-default-rtdb.firebaseio.com/padLock';
@@ -19653,7 +19654,13 @@ main{flex:1 1 auto;min-height:0;display:block;padding:2px 12px 12px;position:rel
   var PL_TXT = {
     meal: { t: '🍚 밥 먹을 시간입니다!', s: '맛있게 밥 먹고 나면 엄마가 열어줄게요' },
     school: { t: '🚌 등원 준비 시간입니다!', s: '옷 입고 양치하고 유치원 버스 타러 가자!' },
-    sleep: { t: '🌙 잠 잘 시간입니다!', s: '포켓몬들도 쿨쿨 자고 있어요 · 아침 7시에 다시 만나요' }
+    sleep: { t: '🌙 잠 잘 시간입니다!', s: '포켓몬들도 쿨쿨 자고 있어요 · 아침 7시에 다시 만나요' },
+    rest: { t: '🌿 잠깐 쉬는 시간입니다!', s: '눈을 쉬고 물 한 잔 마시고 오자! · 엄마가 열어줄 때까지' }
+  };
+  var PL_IMG = {
+    meal: '../lock/meal.webp',
+    school: '../lock/school.webp',
+    rest: '../lock/rest.webp'
   };
   var plLayer = null, plMode = '', plLock = null, plBusy = false, plCleared = false;
   var plPollT = null, plTickT = null, plSwapT = null, plBodyOverflow = '';
@@ -19782,7 +19789,7 @@ main{flex:1 1 auto;min-height:0;display:block;padding:2px 12px 12px;position:rel
         plSwapOn(false);
         pika.classList.remove('on');
         snor.classList.remove('on');
-        main.src = (mode === 'school' ? '../lock/school.webp' : '../lock/meal.webp');
+        main.src = (PL_IMG[mode] || PL_IMG.meal);
         main.classList.add('on');
       }
       if (!first) setTimeout(function () { plLayer.classList.remove('pl-switching'); }, 60);
