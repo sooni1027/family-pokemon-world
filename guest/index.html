@@ -2922,7 +2922,7 @@ main{flex:1 1 auto;min-height:0;display:block;padding:2px 12px 12px;position:rel
   position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 88%;
   user-select:none;-webkit-user-drag:none;pointer-events:none;
 }
-.v-yard{position:absolute;inset:0;z-index:2}
+.v-yard{position:absolute;inset:0;z-index:7;pointer-events:none}
 .v-hint{
   position:absolute;right:8px;top:8px;z-index:6;pointer-events:none;
   font-size:10.5px;font-weight:900;color:#41678a;background:rgba(255,255,255,.86);
@@ -2947,6 +2947,7 @@ main{flex:1 1 auto;min-height:0;display:block;padding:2px 12px 12px;position:rel
   display:flex;align-items:center;gap:4px;padding:3px 5px;border-radius:999px;
   background:rgba(255,255,255,.97);border:2px solid #cfd8ee;
   box-shadow:0 6px 16px rgba(40,70,120,.28);
+  pointer-events:auto;
 }
 .v-size[hidden]{display:none}
 .vs-btn{
@@ -2962,6 +2963,7 @@ main{flex:1 1 auto;min-height:0;display:block;padding:2px 12px 12px;position:rel
   position:absolute;z-index:3;transform:translate(-50%,-50%);
   display:flex;flex-direction:column;align-items:center;gap:0;
   background:none;border:0;padding:0;touch-action:none;cursor:grab;
+  pointer-events:auto;
 }
 .v-mon img{display:block;width:100%;height:auto;pointer-events:none;
   filter:drop-shadow(0 3px 3px rgba(40,70,110,.24))}
@@ -4256,18 +4258,22 @@ main{flex:1 1 auto;min-height:0;display:block;padding:2px 12px 12px;position:rel
   font-weight:400;font-style:normal;font-display:swap;
 }
 
-/* ---------- 마을 우체통 (진입점) ---------- */
+/* ---------- 마을 우체통 (진입점) ----------
+   배경 그림 속 작은 우체통 대신 그 자리에 큼직한 우체통 그림을 세운다.
+   크기·자리는 village.js 가 그림 비율에 맞춰 잡아 준다(px). */
 .v-mail{
-  position:absolute;left:0;top:0;width:5%;height:7%;z-index:6;
-  padding:0;margin:0;border:0;border-radius:45% 45% 22% 22%;
+  position:absolute;left:0;top:0;width:62px;height:83px;z-index:6;
+  padding:0;margin:0;border:0;border-radius:14px;
   background:transparent;cursor:pointer;-webkit-tap-highlight-color:transparent;
-  transition:box-shadow .15s ease, transform .1s ease;
+  filter:drop-shadow(0 5px 7px rgba(40,70,120,.26));
+  transition:filter .15s ease, transform .1s ease;
 }
-.v-mail:hover{box-shadow:0 0 0 2px rgba(255,255,255,.9), 0 0 0 5px rgba(255,196,90,.55)}
-.v-mail:focus-visible{outline:none;box-shadow:0 0 0 2px #fff, 0 0 0 5px #ffb43a}
-.v-mail:active{transform:scale(.95)}
+.v-mail-art{display:block;width:100%;height:100%;overflow:visible}
+.v-mail:hover{filter:drop-shadow(0 5px 7px rgba(40,70,120,.26)) drop-shadow(0 0 5px rgba(255,196,90,.95))}
+.v-mail:focus-visible{outline:3px solid #ffb43a;outline-offset:3px}
+.v-mail:active{transform:scale(.96)}
 .v-mail-tip{
-  position:absolute;left:50%;bottom:calc(100% + 6px);transform:translateX(-50%);
+  position:absolute;left:50%;top:calc(100% + 2px);transform:translateX(-50%);
   padding:3px 9px;border-radius:999px;white-space:nowrap;
   background:rgba(255,255,255,.96);border:1.5px solid #ffd08a;color:#8a5a12;
   font-size:11px;font-weight:900;letter-spacing:-.2px;
@@ -4275,8 +4281,10 @@ main{flex:1 1 auto;min-height:0;display:block;padding:2px 12px 12px;position:rel
   opacity:0;pointer-events:none;transition:opacity .14s ease;
 }
 .v-mail:hover .v-mail-tip,.v-mail:focus-visible .v-mail-tip{opacity:1}
+/* 손가락으로 누르는 기기(태블릿·폰)는 hover 가 없어 이름표를 늘 보여 준다 */
+@media (hover:none){.v-mail-tip{opacity:1}}
 .v-mail-badge{
-  position:absolute;left:50%;top:-4px;transform:translate(-50%,-100%);
+  position:absolute;left:50%;top:-6px;transform:translate(-50%,-100%);
   display:inline-flex;align-items:center;gap:2px;
   padding:2px 7px 3px;border-radius:999px;white-space:nowrap;
   background:linear-gradient(135deg,#ff7d9c,#f2426b);color:#fff;
@@ -4297,6 +4305,42 @@ main{flex:1 1 auto;min-height:0;display:block;padding:2px 12px 12px;position:rel
 }
 @keyframes vMailRing{0%{box-shadow:0 0 0 0 rgba(255,130,160,.55)}70%{box-shadow:0 0 0 9px rgba(255,130,160,0)}100%{box-shadow:0 0 0 0 rgba(255,130,160,0)}}
 @keyframes vMailPop{from{transform:translate(-50%,-100%) scale(.4);opacity:0}to{transform:translate(-50%,-100%) scale(1);opacity:1}}
+
+/* ---------- 🎁 눈사람 앞 선물 (받지 않은 포켓몬·알 선물이 있을 때만) ---------- */
+.v-gift{
+  position:absolute;left:0;top:0;width:56px;height:56px;z-index:8;
+  padding:0;margin:0;border:0;background:none;cursor:pointer;
+  -webkit-tap-highlight-color:transparent;
+  filter:drop-shadow(0 6px 7px rgba(40,70,120,.3));
+  transform-origin:50% 90%;
+  animation:vGiftHop 1.9s ease-in-out infinite;
+}
+.v-gift[hidden]{display:none}
+.v-gift .vg-art{display:block;width:100%;height:100%;overflow:visible}
+.v-gift .vg-spark{
+  position:absolute;left:-7px;top:-9px;font-size:15px;line-height:1;
+  animation:vGiftTwinkle 1.5s ease-in-out infinite;
+}
+.v-gift .vg-spark.b{left:auto;right:-6px;top:-2px;font-size:11px;animation-delay:.75s}
+.v-gift .vg-n{
+  position:absolute;right:-4px;top:-4px;min-width:17px;height:17px;padding:0 4px;
+  display:inline-flex;align-items:center;justify-content:center;border-radius:999px;
+  background:linear-gradient(135deg,#ff7d9c,#f2426b);color:#fff;
+  font-size:10.5px;font-weight:900;line-height:1;border:1.6px solid #fff;
+  box-shadow:0 3px 8px rgba(220,50,100,.38);
+}
+.v-gift .vg-n[hidden]{display:none}
+.v-gift .vg-tip{
+  position:absolute;left:50%;top:calc(100% + 1px);transform:translateX(-50%);
+  padding:2px 8px 3px;border-radius:999px;white-space:nowrap;
+  background:rgba(255,255,255,.97);border:1.6px solid #ffc947;color:#8a5a12;
+  font-size:10.5px;font-weight:900;letter-spacing:-.2px;
+  box-shadow:0 4px 11px rgba(150,110,20,.22);
+}
+.v-gift:active{animation:none;transform:scale(.93)}
+.v-gift:focus-visible{outline:3px solid #ffb43a;outline-offset:3px;border-radius:12px}
+@keyframes vGiftHop{0%,100%{transform:translateY(0) rotate(-2.5deg)}50%{transform:translateY(-5px) rotate(2.5deg)}}
+@keyframes vGiftTwinkle{0%,100%{opacity:.2;transform:scale(.75)}50%{opacity:1;transform:scale(1.2)}}
 
 /* ---------- 우편함 전체 화면 ---------- */
 .mail-layer{padding:0;background:rgba(30,48,80,.46)}
@@ -5206,8 +5250,62 @@ main{flex:1 1 auto;min-height:0;display:block;padding:2px 12px 12px;position:rel
           <button class="v-build house" type="button" data-building="house" aria-label="⟦NAME⟧ 집 들어가기"></button>
           <button class="v-build hatch" type="button" data-building="hatch" aria-label="오박사님 연구실 들어가기"></button>
           <button class="v-mail" type="button" id="mailBoxBtn" aria-label="가족 우편함 열기">
+            <svg class="v-mail-art" viewBox="0 0 120 160" aria-hidden="true" focusable="false">
+              <defs>
+                <linearGradient id="vmBody" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0" stop-color="#ff6f60"/><stop offset=".5" stop-color="#e5453c"/><stop offset="1" stop-color="#bc2a2c"/>
+                </linearGradient>
+                <linearGradient id="vmSnow" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#d9e9fb"/>
+                </linearGradient>
+              </defs>
+              <ellipse cx="60" cy="151" rx="33" ry="6.5" fill="rgba(60,100,150,.20)"/>
+              <rect x="53" y="96" width="14" height="52" rx="4" fill="#a8703c"/>
+              <rect x="53" y="96" width="5" height="52" rx="2.5" fill="#c9925f"/>
+              <path d="M16 100 V56 a44 40 0 0 1 88 0 V100 a6 6 0 0 1 -6 6 H22 a6 6 0 0 1 -6 -6 Z"
+                    fill="url(#vmBody)" stroke="#9c1f24" stroke-width="2.6"/>
+              <path d="M27 62 a33 31 0 0 1 40 -24" fill="none" stroke="rgba(255,255,255,.42)" stroke-width="5" stroke-linecap="round"/>
+              <rect x="29" y="66" width="62" height="15" rx="7.5" fill="#611020" stroke="#8d1b25" stroke-width="2"/>
+              <rect x="33" y="68.5" width="54" height="3.5" rx="1.8" fill="rgba(255,255,255,.20)"/>
+              <g transform="rotate(-7 60 66)">
+                <rect x="43" y="52" width="34" height="22" rx="3" fill="#fffdf8" stroke="#e7dac7" stroke-width="1.6"/>
+                <path d="M43 54 L60 66 L77 54" fill="none" stroke="#f3c3cb" stroke-width="1.8"/>
+              </g>
+              <path d="M20 34 c-4 -9 5 -17 14 -16 c3 -9 14 -13 21 -8 c6 -7 17 -6 22 1 c8 -3 17 5 16 13 c1 8 -7 12 -14 10 c-7 5 -20 5 -27 0 c-8 4 -22 4 -32 0 Z"
+                    fill="url(#vmSnow)" stroke="#cfe0f6" stroke-width="2.4" stroke-linejoin="round"/>
+              <rect x="100" y="44" width="3.6" height="44" rx="1.8" fill="#a82422"/>
+              <path d="M104 45 h13 l-3.6 6.6 3.6 6.6 h-13 Z" fill="#ffcb47" stroke="#dda11c" stroke-width="1.6" stroke-linejoin="round"/>
+            </svg>
             <span class="v-mail-badge" id="mailBadge" hidden>💌 0</span>
             <span class="v-mail-tip">💌 가족 우편함</span>
+          </button>
+          <button class="v-gift" type="button" id="vGiftBtn" hidden aria-label="눈사람 앞 선물 받으러 가기">
+            <svg class="vg-art" viewBox="0 0 120 120" aria-hidden="true" focusable="false">
+              <defs>
+                <linearGradient id="vgBox" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0" stop-color="#ff8391"/><stop offset=".55" stop-color="#ef4d63"/><stop offset="1" stop-color="#cf2f4c"/>
+                </linearGradient>
+                <linearGradient id="vgLid" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0" stop-color="#ff9aa6"/><stop offset="1" stop-color="#e73e58"/>
+                </linearGradient>
+                <linearGradient id="vgGold" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0" stop-color="#ffe586"/><stop offset="1" stop-color="#f2b52c"/>
+                </linearGradient>
+              </defs>
+              <ellipse cx="60" cy="109" rx="33" ry="7" fill="rgba(60,100,150,.22)"/>
+              <rect x="20" y="54" width="80" height="52" rx="9" fill="url(#vgBox)" stroke="#a8213a" stroke-width="3"/>
+              <rect x="53" y="40" width="14" height="66" fill="url(#vgGold)" stroke="#d99f1c" stroke-width="2"/>
+              <rect x="13" y="36" width="94" height="23" rx="9" fill="url(#vgLid)" stroke="#a8213a" stroke-width="3"/>
+              <rect x="53" y="36" width="14" height="23" fill="url(#vgGold)" stroke="#d99f1c" stroke-width="2"/>
+              <path d="M60 34 c-3 -15 -23 -21 -27 -9 c-4 11 13 13 27 9 Z" fill="url(#vgGold)" stroke="#d99f1c" stroke-width="2.6" stroke-linejoin="round"/>
+              <path d="M60 34 c3 -15 23 -21 27 -9 c4 11 -13 13 -27 9 Z" fill="url(#vgGold)" stroke="#d99f1c" stroke-width="2.6" stroke-linejoin="round"/>
+              <circle cx="60" cy="35" r="6.4" fill="#ffe08a" stroke="#d99f1c" stroke-width="2.4"/>
+              <path d="M38 88 c-6 -6 -3 -13 0 -9 c3 -4 6 3 0 9 Z" fill="#fff" opacity=".92"/>
+            </svg>
+            <span class="vg-spark" aria-hidden="true">✨</span>
+            <span class="vg-spark b" aria-hidden="true">✨</span>
+            <span class="vg-n" id="vGiftN" hidden>1</span>
+            <span class="vg-tip">선물이 왔어요!</span>
           </button>
           <div class="v-hint">건물을 누르면 들어가요</div>
           <div class="v-yard" id="villageYard" data-yard></div>
@@ -6878,8 +6976,8 @@ main{flex:1 1 auto;min-height:0;display:block;padding:2px 12px 12px;position:rel
     /* 🥚 포켓몬 알 · 🔮 부화장치 · 부화 중인 알 (백업·복원에도 함께 실린다) */
     merged.eggs = clamp(parseInt(s.eggs, 10) || 0, 0, 999);
     merged.eggsSpecial = clamp(parseInt(s.eggsSpecial, 10) || 0, 0, 999);
-    merged.hatchers = clamp(parseInt(s.hatchers, 10) || 0, 0, 999);
-    merged.hatchersSpecial = clamp(parseInt(s.hatchersSpecial, 10) || 0, 0, 999);
+    merged.hatchers = clamp(parseInt(s.hatchers, 10) || 0, 0, 10);
+    merged.hatchersSpecial = clamp(parseInt(s.hatchersSpecial, 10) || 0, 0, 10);
     merged.basicHatcherDay = (typeof s.basicHatcherDay === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(s.basicHatcherDay))
       ? s.basicHatcherDay : '';
     /* 부화 슬롯은 최대 2개 · 예전 단일 incubating 값은 1번 슬롯으로 그대로 이어받는다 */
@@ -8789,12 +8887,14 @@ main{flex:1 1 auto;min-height:0;display:block;padding:2px 12px 12px;position:rel
     var n = studyDoneN(KID);
     celebrate('✅', sj.nm + ' 완료!', '3문제 모두 맞혔어요! ' + (n >= 2 ? '변신카드가 곧 도착해요 ✨' : '한 개 더 하면 변신카드! (1/2)'));
     toast('📖 ' + sj.nm + ' 통과! 오늘 ' + n + '/3');
-    /* 3과목을 모두 마치면 특별한 부화장치를 꼭 준다 (하루 한 번) */
+    /* 3과목을 모두 마치면 특별한 부화장치를 꼭 준다 (하루 한 번)
+       · 부화장치는 최대 10개까지만 보관한다 — 10개가 꽉 차면 늘지 않고 안내만. */
     if (n >= 3 && !t.spHatch) {
       t.spHatch = 1;
-      state[KID].hatchersSpecial = specialHatcherCount(KID) + 1;
+      var gotHatch = addHatcher(KID, 'special');
       saveKid(KID);
       setTimeout(function () {
+        if (!gotHatch) { toast(HATCHER_FULL_MSG); return; }
         celebrate('🟣', '특별한 부화장치 획득!', '한글·수학·영어를 모두 마쳤어요 · 8시간이면 부화해요');
         toast('🟣 3과목 모두 완료! 특별한 부화장치를 받았어요');
       }, 2400);
@@ -8853,10 +8953,10 @@ main{flex:1 1 auto;min-height:0;display:block;padding:2px 12px 12px;position:rel
       d.cardUsed = 1;
       d.card = 1;
       /* 2과목 완료 → 가끔(25%) 특별한 부화장치, 아니면 일반 부화장치
-         3과목을 모두 마쳤으면 특별한 부화장치를 꼭 준다 */
+         3과목을 모두 마쳤으면 특별한 부화장치를 꼭 준다
+         · 부화장치는 최대 10개까지만 보관한다 */
       var gotSp = (studyDoneN(KID) >= 3) || (Math.random() < 0.25);
-      if (gotSp) state[KID].hatchersSpecial = specialHatcherCount(KID) + 1;
-      else state[KID].hatchers = hatcherCount(KID) + 1;
+      var gotHatch = addHatcher(KID, gotSp ? 'special' : 'normal');
       saveKid(KID);
       box.classList.remove('warping');
       box.classList.add('revealed');
@@ -8873,7 +8973,11 @@ main{flex:1 1 auto;min-height:0;display:block;padding:2px 12px 12px;position:rel
         if (fb) fb.hidden = false;
       };
       $('#warpMonName').textContent = warpName(next);
-      $('#warpNote').textContent = '변신 도감에 등록! ' + (gotSp ? '🟣 특별한 부화장치 +1' : '🔮 부화장치 +1') + ' (' + (dex.length) + '/' + WARP_DEX_MAX + ')';
+      $('#warpNote').textContent = '변신 도감에 등록! ' +
+        (gotHatch ? (gotSp ? '🟣 특별한 부화장치 +1' : '🔮 부화장치 +1')
+                  : '🔮 부화장치가 10개라 더 보관할 수 없어요') +
+        ' (' + (dex.length) + '/' + WARP_DEX_MAX + ')';
+      if (!gotHatch) toast(HATCHER_FULL_MSG);
       $('#warpReveal').hidden = false;
       $('#warpOk').hidden = false;
       /* 공부 탭 상단 메타몽도 바로 이 모습으로 */
@@ -12867,8 +12971,22 @@ main{flex:1 1 auto;min-height:0;display:block;padding:2px 12px 12px;position:rel
   /* ---------- 🥚 포켓몬 알 · 🔮 부화장치 (일반 · 특별한 알 / 기본 · 일반 · 특별 부화장치) ---------- */
   function eggCount(id) { return clamp(parseInt(state[id || KID].eggs, 10) || 0, 0, 999); }
   function specialEggCount(id) { return clamp(parseInt(state[id || KID].eggsSpecial, 10) || 0, 0, 999); }
-  function hatcherCount(id) { return clamp(parseInt(state[id || KID].hatchers, 10) || 0, 0, 999); }
-  function specialHatcherCount(id) { return clamp(parseInt(state[id || KID].hatchersSpecial, 10) || 0, 0, 999); }
+  /* 🔮 부화장치는 일반·특별 각각 최대 10개까지만 보관한다 (2026-12-02 진순님 요청) */
+  var HATCHER_MAX = 10;
+  function hatcherCount(id) { return clamp(parseInt(state[id || KID].hatchers, 10) || 0, 0, HATCHER_MAX); }
+  function specialHatcherCount(id) { return clamp(parseInt(state[id || KID].hatchersSpecial, 10) || 0, 0, HATCHER_MAX); }
+  /* 부화장치 한 개 더 — 10개가 꽉 찾으면 늘리지 않고 false (받은 화면에서 안내 문구를 띄운다) */
+  function addHatcher(id, kind) {
+    id = id || KID;
+    var s = state[id];
+    var sp = kind === 'special';
+    var cur = sp ? specialHatcherCount(id) : hatcherCount(id);
+    if (cur >= HATCHER_MAX) return false;
+    if (sp) s.hatchersSpecial = cur + 1; else s.hatchers = cur + 1;
+    saveKid(id);
+    return true;
+  }
+  var HATCHER_FULL_MSG = '🔮 부화장치가 이미 10개라 더 보관할 수 없어요!';
   var SPECIAL_EGG_CHANCE = 0.25;     /* 조기 완료 보상 알이 특별한 알일 확률 */
   function addEgg(id, kind) {
     var s = state[id || KID];
@@ -12878,8 +12996,10 @@ main{flex:1 1 auto;min-height:0;display:block;padding:2px 12px 12px;position:rel
     return eggCount(id) + specialEggCount(id);
   }
 
-  /* ---------- 마을 배치 (localStorage 저장) ---------- */
-  var V_FX = [0.03, 0.97], V_FY = [0.52, 0.96];
+  /* ---------- 마을 배치 (localStorage 저장) ----------
+     위쪽 끝(V_FY[0])은 지붕 위까지 — 상점·집·오박사님 연구실 지붕에 포켓몬을
+     올려 두고 옮길 수 있다. 상단 테두리·하늘 위로는 넘어가지 않게 0.06 에서 막는다. */
+  var V_FX = [0.03, 0.97], V_FY = [0.06, 0.96];
   var V_MAX = 40;
   /* 수납함에서 톡 눌러 처음 놓을 때 **눈밭 정가운데**부터 차례로 채워지도록
      가운데(0.50, 0.73)에서 가까운 순서로 늘어놓았다 (좌우·위아래로 퍼짐 · 40자리) */
@@ -12899,9 +13019,15 @@ main{flex:1 1 auto;min-height:0;display:block;padding:2px 12px 12px;position:rel
     house: [0.336, 0.088, 0.622, 0.462],
     hatch: [0.686, 0.100, 0.964, 0.452]
   };
-  /* 💌 집 앞 울타리 옆 빨간 우체통 자리 [fx0, fy0, fx1, fy1] — 배경 그림(1536×1024)의
-     우체통(546~586px · 366~420px)에 맞춘 좌표. 손가락으로 누르기 쉽게 조금 넉넉히 잡았다. */
-  var V_MAIL = [0.344, 0.346, 0.395, 0.417];
+  /* 💌 집 앞 울타리 옆 빨간 우체통 — 배경 그림(1536×1024) 속 우체통은 폭 3%·높이 2% 남짓으로
+     너무 작아서, 그 자리에 큼직한 우체통 그림을 세운다(눈에 띄고 손가락으로 누르기 쉽게).
+     cx = 우체통 가운데(그림 폭 비율) · base = 기둥이 닿는 눈밭(그림 높이 비율) ·
+     w = 우체통 그림 폭(그림 폭 비율). 높이는 그림 비율(120:160)로 따라간다. */
+  var V_MAIL = { cx: 0.3565, base: 0.4155, w: 0.068 };
+
+  /* 🎁 눈사람 앞 선물 자리 — 오른쪽 아래 눈사람(fx≈0.86) 왼쪽 앞 눈밭.
+     받지 않은 포켓몬·알 선물 편지가 있을 때만 여기에 선물상자가 나타난다. */
+  var V_GIFT = { cx: 0.792, cy: 0.845, w: 0.062 };
 
   var V_SCALE_MIN = 0.6, V_SCALE_MAX = 2.4;
 
@@ -13053,14 +13179,16 @@ main{flex:1 1 auto;min-height:0;display:block;padding:2px 12px 12px;position:rel
       b.style.height = Math.max(12, p1.y - p0.y).toFixed(2) + '%';
     });
 
-    /* 💌 우체통 버튼 자리 (집 앞 울타리 옆 빨간 우체통) */
+    /* 💌 우체통 (집 앞 울타리 옆 · 배경 그림 우체통 자리에 큼직하게) */
     var mbox = $('.v-mail', panel);
     if (mbox) {
-      var m0 = vToScreen(g, V_MAIL[0], V_MAIL[1]), m1 = vToScreen(g, V_MAIL[2], V_MAIL[3]);
-      mbox.style.left = m0.x.toFixed(2) + '%';
-      mbox.style.top = m0.y.toFixed(2) + '%';
-      mbox.style.width = Math.max(3, m1.x - m0.x).toFixed(2) + '%';
-      mbox.style.height = Math.max(4, m1.y - m0.y).toFixed(2) + '%';
+      var mw = Math.max(54, Math.round(g.dw * V_MAIL.w));
+      var mh = Math.round(mw * 160 / 120);      /* 그림 비율 120:160 */
+      var mp = vToScreen(g, V_MAIL.cx, V_MAIL.base);
+      mbox.style.left = (g.r.width * mp.x / 100 - mw / 2).toFixed(1) + 'px';
+      mbox.style.top = (g.r.height * mp.y / 100 - mh).toFixed(1) + 'px';
+      mbox.style.width = mw + 'px';
+      mbox.style.height = mh + 'px';
     }
 
     /* 눈밭 위 포켓몬 */
@@ -13080,6 +13208,7 @@ main{flex:1 1 auto;min-height:0;display:block;padding:2px 12px 12px;position:rel
     }
     ensureVSizeBox();
     paintVSizeBox();
+    paintVillageGift(id);
 
     /* 🧺 수납함 */
     var note = $('[data-tray-note]', panel);
@@ -13099,6 +13228,45 @@ main{flex:1 1 auto;min-height:0;display:block;padding:2px 12px 12px;position:rel
     }
     paintTrayList(id, caught, v.placed);
     paintTrayNav();
+  }
+
+  /* ---------- 🎁 눈사람 앞 선물 ----------
+     엄마(또는 형)가 우편함으로 보낸 **포켓몬** 또는 **포켓몬 알** 선물을 아직 받지
+     않았으면 눈사람 앞 눈밭에 선물상자가 나타난다. 다 받으면 바로 사라진다.
+     편지 데이터는 우편함(MB.letters)이 유일한 출처 — mbAfterData·수령 직후에
+     paintVillageGift 를 불러 다시 칠한다. */
+  function vUnclaimedGifts() {
+    var out = [];
+    if (typeof MB === 'undefined' || !MB || !MB.letters) return out;
+    Object.keys(MB.letters).forEach(function (k) {
+      var L = MB.letters[k];
+      if (!L || L.to !== KID) return;
+      var mon = !!(L.gift && !L.gift.claimed);
+      var egg = !!(L.egg && !L.eggClaimed);
+      if (mon || egg) out.push(L);
+    });
+    return out;
+  }
+  function paintVillageGift(id) {
+    var box = $('#vGiftBtn');
+    if (!box) return;
+    id = id || KID;
+    var list = vUnclaimedGifts();
+    var g = vGeo();
+    if (!list.length || !g || id !== KID) { box.hidden = true; return; }
+    var gw = Math.max(46, Math.round(g.dw * V_GIFT.w));
+    var pos = vToScreen(g, V_GIFT.cx, V_GIFT.cy);
+    box.style.left = (g.r.width * pos.x / 100 - gw / 2).toFixed(1) + 'px';
+    box.style.top = (g.r.height * pos.y / 100 - gw / 2).toFixed(1) + 'px';
+    box.style.width = gw + 'px';
+    box.style.height = gw + 'px';
+    var n = $('#vGiftN', box);
+    if (n) { n.hidden = list.length < 2; n.textContent = String(list.length); }
+    box.setAttribute('data-gifts', String(list.length));
+    var tips = list.length > 1 ? '선물 ' + list.length + '개가 왔어요!' : '선물이 왔어요!';
+    var tip = $('.vg-tip', box);
+    if (tip) tip.textContent = tips;
+    box.hidden = false;
   }
 
   /* 🧺 수납함 목록 — 마스터(1,073마리)면 검색·지방 필터로 골라 60마리씩 그린다 */
@@ -13729,6 +13897,9 @@ main{flex:1 1 auto;min-height:0;display:block;padding:2px 12px 12px;position:rel
       panel.setAttribute('data-wired', '1');
       panel.addEventListener('click', function (e) {
         if (vNoClick) return;
+        /* 🎁 눈사람 앞 선물 → 그 선물 편지를 바로 연다 */
+        var gf = e.target.closest ? e.target.closest('#vGiftBtn') : null;
+        if (gf) { if (typeof mbOpenGift === 'function') mbOpenGift(); return; }
         var sz = e.target.closest ? e.target.closest('[data-vsize],[data-vremove]') : null;
         if (sz) {
           if (sz.hasAttribute('data-vremove')) { var rp = vSel; vSel = 0; villageRemove(KID, rp); }
@@ -13826,6 +13997,33 @@ main{flex:1 1 auto;min-height:0;display:block;padding:2px 12px 12px;position:rel
             sel: m.classList.contains('sel') };
         }),
         sel: vSel,
+        gift: (function () {
+          var b = $('#vGiftBtn');
+          if (!b) return { shown: false };
+          var s = $('[data-vbox]').getBoundingClientRect();
+          var r = b.getBoundingClientRect();
+          return {
+            shown: !b.hidden, n: vUnclaimedGifts().length,
+            cx: +((r.left + r.width / 2 - s.left) / s.width).toFixed(3),
+            cy: +((r.top + r.height / 2 - s.top) / s.height).toFixed(3),
+            w: Math.round(r.width), h: Math.round(r.height),
+            label: (b.querySelector('.vg-tip') || {}).textContent || '',
+            count: (b.querySelector('.vg-n') || {}).textContent || '',
+            countHidden: (b.querySelector('.vg-n') || {}).hidden !== false
+          };
+        })(),
+        mail: (function () {
+          var b = $('#mailBoxBtn');
+          if (!b) return null;
+          var s = $('[data-vbox]').getBoundingClientRect();
+          var r = b.getBoundingClientRect();
+          return {
+            cx: +((r.left + r.width / 2 - s.left) / s.width).toFixed(3),
+            base: +((r.bottom - s.top) / s.height).toFixed(3),
+            w: Math.round(r.width), h: Math.round(r.height),
+            art: !!b.querySelector('.v-mail-art')
+          };
+        })(),
         ghosts: $$('.v-ghost').length,
         sizeBox: (function () {
           var b = $('[data-vsizebox]');
@@ -14109,8 +14307,9 @@ main{flex:1 1 auto;min-height:0;display:block;padding:2px 12px 12px;position:rel
       el.setAttribute('title', sp > 0 ? '일반 알 ' + eggs + '개 · 특별한 알 ' + sp + '개' : '일반 알 ' + eggs + '개');
     });
     $$('[data-lab-hatch]').forEach(function (el) {
-      el.textContent = '🔮 기본 ' + basic + ' · 일반 ' + hat + ' · 특별 ' + hsp;
-      el.setAttribute('title', '기본 부화장치 오늘 ' + basic + ' (16시간) · 일반 ' + hat + '개 (10시간) · 특별 ' + hsp + '개 (8시간)');
+      el.textContent = '🔮 기본 ' + basic + ' · 일반 ' + hat + '/' + HATCHER_MAX + ' · 특별 ' + hsp + '/' + HATCHER_MAX;
+      el.setAttribute('title', '기본 부화장치 오늘 ' + basic + ' (16시간) · 일반 ' + hat + '개 (10시간) · 특별 ' + hsp +
+        '개 (8시간) · 부화장치는 각각 최대 ' + HATCHER_MAX + '개까지 보관할 수 있어요');
     });
   }
 
@@ -14289,7 +14488,8 @@ main{flex:1 1 auto;min-height:0;display:block;padding:2px 12px 12px;position:rel
       labPanels('');
       labSay('공부 탭의 메타몽월드에서 한글·수학·영어 중 2개 이상을 끝내면 부화장치를 받을 수 있단다!',
         '특별한 부화장치는 3개를 모두 끝내면 꼭 받고, 2개만 끝내도 가끔 받을 수 있단다 · 지금 기본 ' +
-        (labBasicUsedToday(KID) ? '사용완료' : '가능') + ' · 일반 ' + hat + '개 · 특별 ' + hsp + '개', '확인', labGoMenu);
+        (labBasicUsedToday(KID) ? '사용완료' : '가능') + ' · 일반 ' + hat + '/' + HATCHER_MAX +
+        ' · 특별 ' + hsp + '/' + HATCHER_MAX + ' (각각 최대 ' + HATCHER_MAX + '개)', '확인', labGoMenu);
       return;
     }
     if (q === 4) {
@@ -14749,8 +14949,8 @@ main{flex:1 1 auto;min-height:0;display:block;padding:2px 12px 12px;position:rel
       var s = state[KID];
       if (o.eggs != null) s.eggs = clamp(parseInt(o.eggs, 10) || 0, 0, 99);
       if (o.eggsSpecial != null) s.eggsSpecial = clamp(parseInt(o.eggsSpecial, 10) || 0, 0, 99);
-      if (o.hatchers != null) s.hatchers = clamp(parseInt(o.hatchers, 10) || 0, 0, 99);
-      if (o.hatchersSpecial != null) s.hatchersSpecial = clamp(parseInt(o.hatchersSpecial, 10) || 0, 0, 99);
+      if (o.hatchers != null) s.hatchers = clamp(parseInt(o.hatchers, 10) || 0, 0, HATCHER_MAX);
+      if (o.hatchersSpecial != null) s.hatchersSpecial = clamp(parseInt(o.hatchersSpecial, 10) || 0, 0, HATCHER_MAX);
       if (o.basicHatcherDay != null) s.basicHatcherDay = String(o.basicHatcherDay || '');
       if (o.incubating === null) { s.hatches = []; s.incubating = null; }
       else if (o.incubating && typeof o.incubating === 'object') {
@@ -16652,6 +16852,8 @@ main{flex:1 1 auto;min-height:0;display:block;padding:2px 12px 12px;position:rel
   function mbAfterData() {
     mbPaintBadge();
     mbKoScan();
+    /* 🎁 받지 않은 포켓몬·알 선물 → 눈사람 앞 선물상자 */
+    try { paintVillageGift(KID); } catch (e) {}
     if (!MB.open) return;
     if (MB.tab === 'inbox') { mbPaintList('inbox'); mbPaintRead('inbox'); }
     else if (MB.tab === 'sent') { mbPaintList('sent'); mbPaintRead('sent'); }
@@ -16968,6 +17170,7 @@ main{flex:1 1 auto;min-height:0;display:block;padding:2px 12px 12px;position:rel
     mbPaintList('inbox');
     mbPaintRead(MB.tab === 'sent' ? 'sent' : 'inbox');
     mbPaintBadge();
+    try { paintVillageGift(KID); } catch (e) {}
   }
   function mbClaim(key) {
     var L = MB.letters[key];
@@ -17010,6 +17213,7 @@ main{flex:1 1 auto;min-height:0;display:block;padding:2px 12px 12px;position:rel
     mbPaintList('inbox');
     mbPaintRead(MB.tab === 'sent' ? 'sent' : 'inbox');
     mbPaintBadge();
+    try { paintVillageGift(KID); } catch (e) {}
     /* 선물 포켓몬은 잡기·부화와 달리 이름 조회가 없어서 도감·수납함에 No.614 로 남기 쉽다.
        수령할 때 한글 이름을 받아 기록과 화면(수납함·도감·마을)까지 바로 고친다. */
     if (!known) {
@@ -17519,6 +17723,47 @@ main{flex:1 1 auto;min-height:0;display:block;padding:2px 12px 12px;position:rel
     mbSetTab(tab || 'inbox');
     mbNet();
     mbRefresh(true);
+  }
+
+  /* 🎁 눈사람 앞 선물 → 그 선물 편지를 바로 펼쳐 🎁 받기 버튼이 보이게 한다 */
+  function mbGiftLetter() {
+    var arr = [];
+    Object.keys(MB.letters).forEach(function (k) {
+      var L = MB.letters[k];
+      if (!L || L.to !== KID) return;
+      if ((L.gift && !L.gift.claimed) || (L.egg && !L.eggClaimed)) arr.push(L);
+    });
+    arr.sort(mbNewest);
+    return arr[0] || null;
+  }
+  function mbOpenGift() {
+    MB.open = true;
+    openModal('mailLayer');
+    mbPaintBadge();
+    mbPaintList('inbox');
+    mbPaintList('sent');
+    mbSetTab('inbox');
+    mbNet();
+    function pick() {
+      var L = mbGiftLetter();
+      if (L) {
+        mbOpenLetter('inbox', L._k);
+        /* 좁은 화면(목록·편지 세로 배치)에서는 편지가 화면 밖일 수 있어 내려 준다 */
+        var rd = $('#mailRead');
+        if (rd && window.innerWidth <= 820 && rd.scrollIntoView) {
+          try { rd.scrollIntoView({ block: 'nearest' }); } catch (e) {}
+        }
+      }
+      try { paintVillageGift(KID); } catch (e) {}
+      return L;
+    }
+    var first = pick();      /* 지금 받아 둔 편지로 먼저 열고 */
+    mbRefresh(true).then(function () {      /* 새로고침 뒤 최신 선물 편지로 다시 맞춘다 */
+      var L = mbGiftLetter();
+      if (L && (!first || L._k !== first._k)) pick();
+      else if (!L && first) { MB.selIn = ''; mbPaintList('inbox'); mbPaintRead('inbox'); }
+      try { paintVillageGift(KID); } catch (e) {}
+    }, function () { try { paintVillageGift(KID); } catch (e) {} });
   }
   function mbQuickCheck() {
     if (MB.busy) return;
