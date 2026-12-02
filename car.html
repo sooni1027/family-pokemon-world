@@ -1044,7 +1044,9 @@ addEventListener('keydown',e=>{const k=e.key.toLowerCase();
  if(e.target.tagName==='INPUT')return;
  K[k]=1;if(['arrowup','arrowdown','arrowleft','arrowright',' '].includes(k))e.preventDefault()});
 addEventListener('keyup',e=>{K[e.key.toLowerCase()]=0});
-addEventListener('blur',()=>{for(const k in K)K[k]=0;padStop=0;resetStick();document.querySelectorAll('.pedal').forEach(p=>p.classList.remove('on'))});
+function clearInputs(){for(const k in K)K[k]=0;padStop=0;resetStick();document.querySelectorAll('.pedal').forEach(function(p){p.classList.remove('on')})}
+addEventListener('blur',clearInputs);
+document.addEventListener('visibilitychange',function(){if(document.hidden)clearInputs()});
 
 function toast(msg,ms){
  const t=$('#toast');t.textContent=msg;t.classList.add('on');clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove('on'),ms||1600)}
