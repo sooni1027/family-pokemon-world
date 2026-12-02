@@ -698,9 +698,14 @@ body.open #toast{bottom:104px;}
   .stp button{width:27px;}
 }
 
-/* ================= 🔒 아이들 패드 잠금 ================= */
+/* ================= 🔒 아이들 패드 잠금 · 🚨 로켓단 가두기 ================= */
+/* 왼쪽 위 두 카드(패드 잠금 + 로켓단)를 한 줄로 세운다 */
+.leftcol{
+  position:absolute;z-index:6;left:38px;top:206px;width:340px;
+  display:flex;flex-direction:column;gap:9px;
+}
 .padlock{
-  position:absolute;z-index:7;left:38px;top:206px;width:340px;
+  position:relative;z-index:7;width:auto;
   border-radius:22px;background:rgba(255,255,255,.965);border:1px solid #fff;
   box-shadow:0 22px 44px -30px rgba(88,58,120,.85),0 1px 0 rgba(255,255,255,.9) inset;
   overflow:hidden;
@@ -752,7 +757,8 @@ body.open #toast{bottom:104px;}
 .padlock .pl-unlock[disabled]{background:#EFEAF8;color:#B3A7C6;box-shadow:none;}
 .padlock .pl-note{margin-top:7px;font-size:10px;font-weight:660;color:#A291AE;text-align:center;line-height:1.4;}
 @media (max-width:700px){
-  .padlock{position:static;left:auto;top:auto;width:auto;margin:10px 14px 0;border-radius:20px;}
+  .leftcol{position:static;left:auto;top:auto;width:auto;margin:10px 14px 0;gap:8px;}
+  .padlock{position:static;left:auto;top:auto;width:auto;margin:0;border-radius:20px;}
   .padlock .pl-body{display:block;}
   .padlock .pl-caret{display:none;}
   .padlock .pl-mini{display:none;}
@@ -761,6 +767,42 @@ body.open #toast{bottom:104px;}
   .padlock .pl-mode{padding:10px 12px;}
   .padlock .pl-mode .tx{font-size:13px;}
 }
+
+/* ================= 🚨 로켓단 포켓몬 가두기 ================= */
+.rocketraid{
+  position:relative;width:auto;border-radius:22px;overflow:hidden;color:#fff;
+  background:linear-gradient(160deg,#2c1146 0%,#1a0b2b 100%);
+  border:1px solid rgba(255,255,255,.16);
+  box-shadow:0 22px 44px -30px rgba(40,10,70,.95),0 1px 0 rgba(255,255,255,.14) inset;
+}
+.rocketraid .rt-head{display:flex;align-items:center;gap:9px;padding:11px 12px 9px;}
+.rocketraid .rt-ico{
+  width:34px;height:34px;border-radius:12px;flex:0 0 auto;display:grid;place-items:center;
+  font-size:17px;line-height:1;background:linear-gradient(150deg,#ff5a70,#c9163a);
+  box-shadow:0 8px 18px -10px rgba(201,22,58,.95);
+}
+.rocketraid .rt-ht{display:flex;flex-direction:column;gap:2px;min-width:0;flex:1 1 auto;}
+.rocketraid .rt-name{font-size:12.6px;font-weight:840;letter-spacing:-.03em;color:#fff;white-space:nowrap;}
+.rocketraid .rt-mini{font-size:10.6px;font-weight:680;color:#c9b6e6;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.rocketraid .rt-body{padding:0 12px 12px;}
+.rocketraid .rt-chips{display:flex;gap:5px;margin-bottom:8px;}
+.rocketraid .rt-chips button{flex:1 1 0;padding:6px 0;border-radius:11px;background:rgba(255,255,255,.1);
+  color:#d9c9f2;font-size:11.6px;font-weight:800;letter-spacing:-.02em;}
+.rocketraid .rt-chips button.on{background:#ff3b57;color:#fff;box-shadow:0 8px 16px -10px rgba(255,59,87,.95);}
+.rocketraid .rt-status{display:flex;flex-direction:column;gap:4px;margin-bottom:9px;}
+.rocketraid .rt-badge{display:flex;align-items:center;gap:5px;padding:5px 9px;border-radius:10px;
+  background:rgba(255,255,255,.09);font-size:11.2px;font-weight:760;color:#d5c8ea;letter-spacing:-.02em;}
+.rocketraid .rt-badge.on{background:rgba(255,59,87,.22);color:#ffd5dc;}
+.rocketraid .rt-go{width:100%;padding:11px 0;border-radius:14px;
+  background:linear-gradient(150deg,#ff5a70,#c9163a);color:#fff;font-size:13px;font-weight:860;
+  letter-spacing:-.02em;box-shadow:0 14px 26px -16px rgba(201,22,58,.95);}
+.rocketraid .rt-go:active{transform:scale(.99);}
+.rocketraid .rt-go[disabled]{background:rgba(255,255,255,.1);color:#8f7fa8;box-shadow:none;}
+.rocketraid .rt-rescue{width:100%;margin-top:7px;padding:10px 0;border-radius:14px;
+  background:rgba(255,255,255,.93);color:#4b2a6b;font-size:12.6px;font-weight:860;letter-spacing:-.02em;}
+.rocketraid .rt-rescue:active{transform:scale(.99);}
+.rocketraid .rt-rescue[disabled]{background:rgba(255,255,255,.1);color:#8f7fa8;}
+.rocketraid .rt-note{margin-top:7px;font-size:10px;font-weight:660;color:#b6a3cf;text-align:center;line-height:1.4;}
 </style>
 </head>
 <body>
@@ -785,6 +827,7 @@ body.open #toast{bottom:104px;}
   </div>
 
   <div class="pl-dim" id="plDim" hidden></div>
+  <div class="leftcol" id="leftCol">
   <section class="padlock" id="padlock" aria-label="아이들 패드 잠금">
     <button type="button" class="pl-head" id="plHead" aria-expanded="false" aria-controls="plBody">
       <span class="pl-lock">🔒</span>
@@ -822,6 +865,31 @@ body.open #toast{bottom:104px;}
       <div class="pl-note">아이 태블릿 화면이 잠기고, 엄마 PIN으로도 풀 수 있어요</div>
     </div>
   </section>
+
+  <section class="rocketraid" id="rocketRaid" aria-label="로켓단 포켓몬 가두기">
+    <div class="rt-head">
+      <span class="rt-ico">🚨</span>
+      <span class="rt-ht">
+        <span class="rt-name">로켓단 포켓몬 가두기</span>
+        <span class="rt-mini" id="rtMini">은우 확인 중 · 승우 확인 중</span>
+      </span>
+    </div>
+    <div class="rt-body">
+      <div class="rt-chips" role="group" aria-label="로켓단을 보낼 아이">
+        <button type="button" data-rt="both" class="on">둘 다</button>
+        <button type="button" data-rt="eunwoo">은우만</button>
+        <button type="button" data-rt="seungwoo">승우만</button>
+      </div>
+      <div class="rt-status">
+        <span class="rt-badge" data-rtbadge="eunwoo">은우 · 확인 중</span>
+        <span class="rt-badge" data-rtbadge="seungwoo">승우 · 확인 중</span>
+      </div>
+      <button type="button" class="rt-go" id="rtGo">🚨 로켓단 출동 (1마리 가두기)</button>
+      <button type="button" class="rt-rescue" id="rtRescue" disabled>🔓 구출하기</button>
+      <div class="rt-note">아이 화면에 로켓단이 나타나 잡은 포켓몬 1마리를 철창에 가둬요 · 엄마 PIN으로도 풀 수 있어요</div>
+    </div>
+  </section>
+  </div>
 
   <div class="summary">
     <div class="sav">ㅅ</div>
@@ -3539,6 +3607,9 @@ var PL_MODE = {
   rest:{n:'🌿 잠깐 쉬는 중', short:'🌿'}
 };
 var PL = {target:'both', data:{eunwoo:null, seungwoo:null}, loaded:false, err:false, busy:false};
+/* 잠금·해제 요청이 오가는 중에 누른 버튼은 잊지 않고 이어서 처리한다 */
+var PL_QUEUE = null;
+function plBusyDone(){ var q = PL_QUEUE; PL_QUEUE = null; if(q) setTimeout(q, 0); }
 
 function plTargets(){
   if(PL.target === 'eunwoo') return ['eunwoo'];
@@ -3623,7 +3694,7 @@ function plPull(){
   }, function(){ PL.err = true; plRender(); });
 }
 function plLock(mode){
-  if(PL.busy) return;
+  if(PL.busy){ PL_QUEUE = function(){ plLock(mode); }; return; }
   var kids = plTargets();
   var body = {mode:mode, lockedAt:Date.now(), unlockAt:(mode === 'sleep' ? plNext7() : null)};
   PL.busy = true; plRender();
@@ -3637,13 +3708,15 @@ function plLock(mode){
         ? '🌿 ' + nm + ' 태블릿을 잠깐 쉬게 했어요 · 엄마가 풀 때까지 잠겨요'
         : '🔒 ' + nm + ' 태블릿을 잠갔어요 · 5초 안에 화면이 잠겨요'));
     plPull();
+    plBusyDone();
   }, function(){
     PL.busy = false; plRender();
     toast('잠금을 보내지 못했어요 · 인터넷을 확인해 주세요');
+    plBusyDone();
   });
 }
 function plUnlockAll(){
-  if(PL.busy) return;
+  if(PL.busy){ PL_QUEUE = function(){ plUnlockAll(); }; return; }
   var kids = ['eunwoo','seungwoo'].filter(function(k){ return !!PL.data[k]; });
   if(!kids.length) return;
   PL.busy = true; plRender();
@@ -3652,9 +3725,11 @@ function plUnlockAll(){
     PL.busy = false; plRender();
     toast('🔓 ' + kids.map(function(k){ return PL_NAME[k]; }).join('·') + ' 태블릿 잠금을 풀었어요');
     plPull();
+    plBusyDone();
   }, function(){
     PL.busy = false; plRender();
     toast('풀지 못했어요 · 인터넷을 확인해 주세요');
+    plBusyDone();
   });
 }
 (function plInit(){
@@ -3690,6 +3765,126 @@ function plUnlockAll(){
   setInterval(function(){ if(!document.hidden) plPull(); }, 10000);
   document.addEventListener('visibilitychange', function(){ if(!document.hidden) plPull(); });
   window.addEventListener('focus', plPull);
+})();
+
+/* ================= 🚨 로켓단 포켓몬 가두기 =================
+   /rocketRaid/{eunwoo|seungwoo} = { active:true, lockedAt }
+   · 대상 아이 화면에 로켓단이 나타나 잡은 포켓몬 1마리를 철창에 가둔다
+   · 아이는 마이 홈의 '구출하기' 또는 태블릿 엄마 PIN 으로 풀린다 */
+var RTB = 'https://family-pokemon-default-rtdb.firebaseio.com/rocketRaid';
+var RT_NAME = {eunwoo:'은우', seungwoo:'승우'};
+var RT = {target:'both', data:{eunwoo:null, seungwoo:null}, loaded:false, err:false, busy:false};
+
+function rtTargets(){
+  if(RT.target === 'eunwoo') return ['eunwoo'];
+  if(RT.target === 'seungwoo') return ['seungwoo'];
+  return ['eunwoo','seungwoo'];
+}
+function rtReq(path, opts){
+  opts = opts || {};
+  opts.cache = 'no-store';
+  var ctl = null, timer = null;
+  if(window.AbortController){ ctl = new AbortController(); opts.signal = ctl.signal;
+    timer = setTimeout(function(){ try{ ctl.abort(); }catch(e){} }, 8000); }
+  return fetch(RTB + path + '.json', opts).then(function(r){
+    if(timer) clearTimeout(timer);
+    if(!r.ok) throw new Error('rocket-' + r.status);
+    return r.json();
+  }, function(e){ if(timer) clearTimeout(timer); throw e; });
+}
+function rtPut(kid, v){
+  return rtReq('/' + kid, {method:'PUT', headers:{'Content-Type':'application/json'},
+    body: (v === null ? 'null' : JSON.stringify(v))});
+}
+function rtActive(){
+  return ['eunwoo','seungwoo'].filter(function(k){ return !!RT.data[k]; });
+}
+function rtRender(){
+  ['eunwoo','seungwoo'].forEach(function(k){
+    var b = document.querySelector('[data-rtbadge="' + k + '"]');
+    if(!b) return;
+    var d = RT.data[k];
+    b.className = 'rt-badge' + (d ? ' on' : '');
+    b.textContent = RT_NAME[k] + ' · ' + (d ? '🚨 출동 중 · 1마리 가두기' : (RT.loaded ? '열림' : '확인 중'));
+  });
+  var act = rtActive();
+  var go = document.getElementById('rtGo');
+  if(go) go.disabled = RT.busy;
+  var rs = document.getElementById('rtRescue');
+  if(rs){
+    rs.disabled = !act.length || RT.busy;
+    rs.textContent = act.length
+      ? '🔓 구출하기 (' + act.map(function(k){ return RT_NAME[k]; }).join('·') + ')'
+      : '🔓 구출하기';
+  }
+  var mini = document.getElementById('rtMini');
+  if(mini){
+    mini.textContent = ['eunwoo','seungwoo'].map(function(k){
+      return RT_NAME[k] + ' ' + (RT.data[k] ? '🚨' : '열림');
+    }).join(' · ') + (RT.err ? ' · 연결 확인 중' : '');
+  }
+  document.querySelectorAll('.rocketraid [data-rt]').forEach(function(b){
+    b.classList.toggle('on', b.getAttribute('data-rt') === RT.target);
+  });
+}
+function rtPull(){
+  return rtReq('').then(function(d){
+    RT.data = {eunwoo:null, seungwoo:null};
+    ['eunwoo','seungwoo'].forEach(function(k){
+      var v = d && d[k];
+      if(!v || typeof v !== 'object' || v.active !== true) return;
+      RT.data[k] = v;
+    });
+    RT.loaded = true; RT.err = false;
+    rtRender();
+  }, function(){ RT.err = true; rtRender(); });
+}
+function rtDispatch(){
+  if(RT.busy) return;
+  var kids = rtTargets();
+  var body = {active:true, lockedAt:Date.now()};
+  RT.busy = true; rtRender();
+  Promise.all(kids.map(function(k){ return rtPut(k, body); })).then(function(){
+    kids.forEach(function(k){ RT.data[k] = body; });
+    RT.busy = false; rtRender();
+    toast('🚨 ' + kids.map(function(k){ return RT_NAME[k]; }).join('·') +
+          '에게 로켓단을 보냈어요 · 5초 안에 포켓몬 1마리가 철창에 갇혀요');
+    rtPull();
+  }, function(){
+    RT.busy = false; rtRender();
+    toast('로켓단을 보내지 못했어요 · 인터넷을 확인해 주세요');
+  });
+}
+function rtRescueAll(){
+  if(RT.busy) return;
+  var kids = rtActive();
+  if(!kids.length) return;
+  RT.busy = true; rtRender();
+  Promise.all(kids.map(function(k){ return rtPut(k, null); })).then(function(){
+    kids.forEach(function(k){ RT.data[k] = null; });
+    RT.busy = false; rtRender();
+    toast('🔓 ' + kids.map(function(k){ return RT_NAME[k]; }).join('·') + '의 포켓몬을 구출했어요');
+    rtPull();
+  }, function(){
+    RT.busy = false; rtRender();
+    toast('구출하지 못했어요 · 인터넷을 확인해 주세요');
+  });
+}
+(function rtInit(){
+  var card = document.getElementById('rocketRaid');
+  if(!card) return;
+  card.addEventListener('click', function(e){
+    var t = e.target;
+    var chip = t.closest ? t.closest('[data-rt]') : null;
+    if(chip){ RT.target = chip.getAttribute('data-rt'); rtRender(); return; }
+    if(t.closest && t.closest('#rtGo')){ rtDispatch(); return; }
+    if(t.closest && t.closest('#rtRescue')){ rtRescueAll(); }
+  });
+  rtRender();
+  rtPull();
+  setInterval(function(){ if(!document.hidden) rtPull(); }, 10000);
+  document.addEventListener('visibilitychange', function(){ if(!document.hidden) rtPull(); });
+  window.addEventListener('focus', rtPull);
 })();
 
 /* ---------------- boot ---------------- */
