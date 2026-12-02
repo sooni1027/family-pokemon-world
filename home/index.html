@@ -3820,7 +3820,7 @@ function rtRender(){
   var mini = document.getElementById('rtMini');
   if(mini){
     mini.textContent = ['eunwoo','seungwoo'].map(function(k){
-      return RT_NAME[k] + ' ' + (RT.data[k] ? '🚨' : '열림');
+      return RT_NAME[k] + ' ' + (RT.data[k] ? '🚨' : (RT.loaded ? '열림' : '확인 중'));
     }).join(' · ') + (RT.err ? ' · 연결 확인 중' : '');
   }
   document.querySelectorAll('.rocketraid [data-rt]').forEach(function(b){
