@@ -500,8 +500,8 @@ body.open #toast{bottom:104px;}
   position:absolute;z-index:6;
   display:flex;align-items:stretch;gap:14px;
 }
-.sr-left{display:flex;flex-direction:column;justify-content:space-between;gap:10px;
-  width:var(--leftw);height:var(--room);min-width:0;}
+.sr-left{display:flex;flex-direction:column;justify-content:flex-start;gap:9px;
+  width:var(--leftw);min-height:var(--room);min-width:0;}
 
 /* 말풍선 */
 .sr-bubble{
@@ -574,6 +574,10 @@ body.open #toast{bottom:104px;}
 .sr-ico.amb svg{stroke:#D0801F;}
 .sr-ico.ros{background:linear-gradient(150deg,#FFEDF1,#FFD9E2);}
 .sr-ico.ros svg{stroke:#E2476A;}
+.sr-ico.cok{background:linear-gradient(150deg,#FFF4DE,#FFE3B6);}
+.sr-ico.cok svg{stroke:#C47A14;}
+/* 아이들 4칸 바 — 위 상태 바와 같은 모양, 바로 아래에 한 줄 더 */
+.sr-bar.kids{background:rgba(255,255,255,.94);}
 .sr-v{font-size:10.8px;font-weight:840;color:#3B2C4E;letter-spacing:-0.035em;white-space:nowrap;
   max-width:100%;overflow:hidden;text-overflow:ellipsis;}
 .sr-v.hot{color:#E2455F;}
@@ -606,8 +610,8 @@ body.open #toast{bottom:104px;}
   .sr-cell{padding:6px 1px 5px;}
 }
 
-/* ================= phone ================= */
-@media (max-width:700px){
+/* ================= phone (좁은 화면 · 낮은 가로 화면) ================= */
+@media (max-width:700px), (max-height:560px){
   .stage{display:flex;flex-direction:column;height:auto;min-height:100vh;overflow:visible;
     background:linear-gradient(180deg,#FDF6E9 0%,#FEF6E7 16%,#FFF3DF 84%,#FFF0D7 100%);}
   .head{position:static;padding:16px 17px 0;gap:10px;align-items:flex-start;}
@@ -639,6 +643,7 @@ body.open #toast{bottom:104px;}
   .sooniro[data-mode="day"] .sr-stage{border-radius:0;}
   .sr-mode{right:9px;bottom:9px;font-size:10px;padding:4px 10px;}
   .sr-bar{order:3;padding:9px 4px 8px;border-radius:24px;box-shadow:0 18px 34px -28px rgba(88,58,120,.8),0 1px 0 rgba(255,255,255,.9) inset;}
+  .sr-bar.kids{order:4;margin-top:2px;}
   .sr-cell{padding:6px 1px 5px;}
   .sr-ico{width:38px;height:38px;font-size:16px;}
   .sr-ico svg{width:19px;height:19px;}
@@ -699,19 +704,59 @@ body.open #toast{bottom:104px;}
 }
 
 /* ================= 🔒 아이들 패드 잠금 · 🚨 로켓단 가두기 ================= */
-/* 왼쪽 위 두 카드(패드 잠금 + 로켓단)를 한 줄로 세운다 */
-.leftcol{
-  position:absolute;z-index:6;left:38px;top:206px;width:340px;
-  display:flex;flex-direction:column;gap:9px;
-  /* 카드가 셋(잠금 · 로켓단 · 쿠키)이라 낮은 화면에서는 이 줄 안에서 스크롤한다 */
-  max-height:calc(100vh - 216px);overflow-y:auto;overscroll-behavior:contain;
-  padding:2px 4px 10px 2px;scrollbar-width:thin;
+/* 아이들 4개 아이콘 → 팝업(시트) : 본문에서는 숨기고 누른 것만 시트 안에서 보여 준다 */
+.kidwrap{
+  position:fixed;inset:0;z-index:70;display:flex;align-items:center;justify-content:center;padding:20px;
+  background:rgba(42,28,56,.46);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);
 }
-.leftcol::-webkit-scrollbar{width:6px}
-.leftcol::-webkit-scrollbar-thumb{background:rgba(150,120,190,.34);border-radius:99px}
-.leftcol::-webkit-scrollbar-track{background:transparent}
-/* 카드는 찌그러지지 않는다 — 자리가 모자라면 이 줄이 스크롤한다 (내용이 잘리지 않게) */
-.leftcol > section{flex:0 0 auto;}
+.kidwrap[hidden]{display:none;}
+.kidsheet{
+  position:relative;width:460px;max-width:100%;max-height:calc(100vh - 40px);
+  display:flex;flex-direction:column;overflow:hidden;
+  border-radius:28px;border:1px solid #fff;background:#FFFDFB;
+  box-shadow:0 44px 90px -44px rgba(50,35,70,.8);
+}
+.kidsheet .kx{
+  position:absolute;right:12px;top:12px;z-index:30;width:34px;height:34px;border-radius:50%;
+  display:grid;place-items:center;font-size:13px;font-weight:820;color:#6B5A7A;
+  background:rgba(255,255,255,.92);box-shadow:0 8px 18px -12px rgba(50,35,70,.75);
+}
+.kidsheet .kx:active{transform:scale(.94);}
+.kidbody{padding:0;flex:1 1 auto;min-height:0;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;}
+.kidbody > section{display:none;border:0;border-radius:0;box-shadow:none;}
+.kidsheet[data-kid="lock"] #padlock,
+.kidsheet[data-kid="allow"] #allowCard,
+.kidsheet[data-kid="rocket"] #rocketRaid,
+.kidsheet[data-kid="cookie"] #cookieGift{display:block;}
+/* 시트 안에서는 카드 머리를 시트 머리로 쓰고, 접기 화살표·작은 설명은 정리한다 */
+.kidsheet .kidbody .pl-head,.kidsheet .kidbody .al-head,.kidsheet .kidbody .rt-head,.kidsheet .kidbody .cg-head{padding:18px 58px 8px 20px;cursor:default;}
+.kidsheet .kidbody .pl-caret,.kidsheet .kidbody .al-caret{display:none;}
+.kidsheet .kidbody .pl-body,.kidsheet .kidbody .al-body,
+.kidsheet .kidbody .rt-body,.kidsheet .kidbody .cg-body{display:block;padding:2px 20px 20px;}
+.kidsheet .kidbody .pl-name,.kidsheet .kidbody .al-name,
+.kidsheet .kidbody .rt-name,.kidsheet .kidbody .cg-name{font-size:14.6px;}
+.kidsheet .kidbody .pl-mini,.kidsheet .kidbody .al-mini,
+.kidsheet .kidbody .rt-mini,.kidsheet .kidbody .cg-mini{font-size:11.2px;white-space:normal;line-height:1.45;}
+.kidsheet .kidbody .pl-chips button,.kidsheet .kidbody .rt-chips button,.kidsheet .kidbody .cg-chips button{font-size:12.4px;padding:8px 0;}
+.kidsheet .kidbody .pl-mode{padding:11px 12px;}
+.kidsheet .kidbody .pl-mode .tx{font-size:13px;}
+.kidsheet .kidbody .pl-unlock,.kidsheet .kidbody .rt-go{padding:13px 0;font-size:13.6px;}
+.kidsheet .kidbody .rt-rescue,.kidsheet .kidbody .al-pay{padding:11px 0;font-size:12.6px;}
+.kidsheet .kidbody .cg-cookie{padding:9px 10px;}
+.kidsheet .kidbody .pl-note,.kidsheet .kidbody .rt-note,.kidsheet .kidbody .cg-note,.kidsheet .kidbody .al-note{font-size:10.6px;}
+@media (max-width:700px), (max-height:560px){
+  .kidwrap{padding:0;align-items:flex-end;}
+  .kidsheet{width:100%;max-width:100%;max-height:92vh;border-radius:26px 26px 0 0;
+    padding-bottom:env(safe-area-inset-bottom);animation:kidup .24s cubic-bezier(.22,.9,.34,1);}
+  @keyframes kidup{from{transform:translateY(30px);opacity:.6}to{transform:none;opacity:1}}
+  .kidsheet .kx{width:32px;height:32px;}
+}
+body.kidopen{overflow:hidden;}
+/* 낮은 가로 화면(폰 돌림) — 토끼 방이 화면을 다 잡아먹지 않게 */
+@media (min-width:701px) and (max-height:560px){
+  .sooniro .sr-stage{width:min(100%,56vh);align-self:center;}
+  .sooniro .sr-bar{width:100%;}
+}
 .padlock{
   position:relative;z-index:7;width:auto;
   border-radius:22px;background:rgba(255,255,255,.965);border:1px solid #fff;
@@ -726,10 +771,6 @@ body.open #toast{bottom:104px;}
 .padlock .pl-mini{font-size:10.6px;font-weight:680;color:#8B7C99;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
 .padlock .pl-caret{font-size:11px;color:#B49FCF;flex:0 0 auto;transition:transform .18s ease;}
 .padlock.open .pl-caret{transform:rotate(180deg);}
-/* 펼쳤을 때 뒤를 살짝 가라앉혀 카드가 떠 보이게 (넓은 화면) */
-.pl-dim{position:fixed;inset:0;z-index:5;background:rgba(48,34,72,.2);
-  -webkit-backdrop-filter:blur(1.5px);backdrop-filter:blur(1.5px);}
-.pl-dim[hidden]{display:none;}
 .padlock .pl-body{display:none;padding:0 12px 12px;}
 .padlock.open .pl-body{display:block;}
 .padlock .pl-chips{display:flex;gap:5px;margin-bottom:8px;}
@@ -764,18 +805,6 @@ body.open #toast{bottom:104px;}
 .padlock .pl-unlock:active{transform:scale(.99);}
 .padlock .pl-unlock[disabled]{background:#EFEAF8;color:#B3A7C6;box-shadow:none;}
 .padlock .pl-note{margin-top:7px;font-size:10px;font-weight:660;color:#A291AE;text-align:center;line-height:1.4;}
-@media (max-width:700px){
-  .leftcol{position:static;left:auto;top:auto;width:auto;margin:10px 14px 0;gap:8px;
-    max-height:none;overflow:visible;}
-  .padlock{position:static;left:auto;top:auto;width:auto;margin:0;border-radius:20px;}
-  .padlock .pl-body{display:block;}
-  .padlock .pl-caret{display:none;}
-  .padlock .pl-mini{display:none;}
-  .pl-dim{display:none;}
-  .padlock .pl-name{font-size:13.4px;}
-  .padlock .pl-mode{padding:10px 12px;}
-  .padlock .pl-mode .tx{font-size:13px;}
-}
 
 /* ================= 🚨 로켓단 포켓몬 가두기 ================= */
 .rocketraid{
@@ -967,10 +996,12 @@ body.open #toast{bottom:104px;}
     </div>
   </div>
 
-  <div class="pl-dim" id="plDim" hidden></div>
-  <div class="leftcol" id="leftCol">
+  <div class="kidwrap" id="kidWrap" hidden>
+  <div class="kidsheet" id="kidSheet" role="dialog" aria-modal="true" aria-label="아이들 관리">
+    <button type="button" class="kx" data-act="kidclose" aria-label="닫기">✕</button>
+    <div class="kidbody" id="kidBody">
   <section class="padlock" id="padlock" aria-label="아이들 패드 잠금">
-    <button type="button" class="pl-head" id="plHead" aria-expanded="false" aria-controls="plBody">
+    <button type="button" class="pl-head" id="plHead" aria-expanded="true">
       <span class="pl-lock">🔒</span>
       <span class="pl-ht">
         <span class="pl-name">아이들 패드 잠금</span>
@@ -1008,7 +1039,7 @@ body.open #toast{bottom:104px;}
   </section>
 
   <section class="allowcard" id="allowCard" aria-label="주간 직업 용돈 1,000원">
-    <button type="button" class="al-head" id="alHead" aria-expanded="false" aria-controls="alBody">
+    <button type="button" class="al-head" id="alHead" aria-expanded="true">
       <span class="al-ico" aria-hidden="true">💵</span>
       <span class="al-ht">
         <span class="al-name">주간 직업 용돈 (1,000원)</span>
@@ -1088,6 +1119,8 @@ body.open #toast{bottom:104px;}
       <div class="cg-note">아이가 받은 쿠키를 <b>자기 포켓몬에게 먹이면</b> ❤️ 하트와 EXP가 올라요 · 하트 5칸을 처음 채우면 <b>✨ 반짝이 배지 + 🪙10</b></div>
     </div>
   </section>
+    </div>
+  </div>
   </div>
 
   <div class="summary">
@@ -1124,6 +1157,29 @@ body.open #toast{bottom:104px;}
           <span class="sr-ico ros"><svg viewBox="0 0 24 24"><path d="M6 9.4a6 6 0 0 1 12 0c0 4.2 1.6 5.8 1.6 5.8H4.4S6 13.6 6 9.4Z"/><path d="M9.8 18.6a2.3 2.3 0 0 0 4.4 0"/></svg></span>
           <span class="sr-v" id="sb-alerts">…</span>
           <span class="sr-lab">알림</span>
+        </button>
+      </div>
+
+      <div class="sr-bar kids" role="group" aria-label="아이들 관리">
+        <button type="button" class="sr-cell" data-act="kidopen" data-kid="lock" aria-label="아이들 패드 잠금 열기">
+          <span class="sr-ico lav"><svg viewBox="0 0 24 24"><rect x="4.8" y="10.4" width="14.4" height="10.4" rx="3.2"/><path d="M8.2 10.4V7.6a3.8 3.8 0 0 1 7.6 0v2.8"/><path d="M12 14.6v2.2"/></svg></span>
+          <span class="sr-v" id="kb-lock">확인 중</span>
+          <span class="sr-lab">패드 잠금</span>
+        </button>
+        <button type="button" class="sr-cell" data-act="kidopen" data-kid="allow" aria-label="주간 용돈 열기">
+          <span class="sr-ico amb"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.3"/><path d="M8.4 9.1l1.7 5.8 1.9-4.4 1.9 4.4 1.7-5.8"/></svg></span>
+          <span class="sr-v" id="kb-allow">확인 중</span>
+          <span class="sr-lab">주간 용돈</span>
+        </button>
+        <button type="button" class="sr-cell" data-act="kidopen" data-kid="rocket" aria-label="로켓단 열기">
+          <span class="sr-ico ros"><svg viewBox="0 0 24 24"><path d="M12 3.4c2.8 2.2 4.3 5.2 4.3 8.7v2.3H7.7v-2.3c0-3.5 1.5-6.5 4.3-8.7Z"/><path d="M7.9 14.9 6.2 18.8h11.6l-1.7-3.9"/><circle cx="12" cy="9.7" r="1.15"/></svg></span>
+          <span class="sr-v" id="kb-rocket">확인 중</span>
+          <span class="sr-lab">로켓단</span>
+        </button>
+        <button type="button" class="sr-cell" data-act="kidopen" data-kid="cookie" aria-label="쿠키 선물 열기">
+          <span class="sr-ico cok"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.2"/><circle cx="9.4" cy="10" r=".9"/><circle cx="14.6" cy="9.2" r=".9"/><circle cx="11.2" cy="14.6" r=".9"/><circle cx="15" cy="15.2" r=".9"/></svg></span>
+          <span class="sr-v" id="kb-cookie">확인 중</span>
+          <span class="sr-lab">쿠키 선물</span>
         </button>
       </div>
     </div>
@@ -1983,7 +2039,7 @@ function fitSooniro(){
   var sec = document.getElementById('sooniOffice');
   if(!sec) return;
   var vw = window.innerWidth, vh = window.innerHeight;
-  if(vw <= 700){
+  if(vw <= 700 || vh <= 560){
     sec.classList.remove('hero-side', 'hero-portrait');
     sec.style.width = '';
     sec.style.removeProperty('--room');
@@ -3234,6 +3290,8 @@ document.addEventListener('click', function(e){
   }
   if(act === 'mode'){ e.preventDefault(); cycleSooniMode(); return; }
   if(act === 'close'){ e.preventDefault(); closeRoom(); return; }
+  if(act === 'kidopen'){ e.preventDefault(); openKid(el.getAttribute('data-kid')); return; }
+  if(act === 'kidclose'){ e.preventDefault(); closeKid(); return; }
 
   if(act === 'tab'){
     ui.tab.schedule = el.getAttribute('data-tab');
@@ -3790,8 +3848,15 @@ document.addEventListener('keydown', function(e){
     var kw = kt.closest ? kt.closest('[data-cardwrap]') : null;
     if(kw){ e.preventDefault(); quickAddCard(kw, kt.value); return; }
   }
-  if(e.key === 'Escape' && ui.room) closeRoom();
+  if(e.key === 'Escape'){ if(kidIsOpen()){ closeKid(); return; } if(ui.room) closeRoom(); }
 });
+
+/* 아이들 팝업(시트) — 바깥을 누르면 닫힌다 */
+(function kidModalInit(){
+  var wrap = document.getElementById('kidWrap');
+  if(!wrap) return;
+  wrap.addEventListener('mousedown', function(e){ if(e.target === wrap) closeKid(); });
+})();
 
 /* ================= 🔒 아이들 패드 잠금 =================
    /padLock/{eunwoo|seungwoo} = {mode, lockedAt, unlockAt}
@@ -3872,6 +3937,7 @@ function plRender(){
     var same = k.every(function(id){ return PL.data[id] && PL.data[id].mode === b.getAttribute('data-pmode'); });
     b.classList.toggle('sel', !!same);
   });
+  renderKidsBar();
 }
 function plChips(){
   document.querySelectorAll('.padlock [data-pt]').forEach(function(b){
@@ -3934,23 +4000,7 @@ function plUnlockAll(){
 (function plInit(){
   var card = document.getElementById('padlock');
   if(!card) return;
-  var head = document.getElementById('plHead');
-  head.addEventListener('click', function(){
-    if(window.matchMedia('(max-width:700px)').matches) return;
-    card.classList.toggle('open');
-    var open = card.classList.contains('open');
-    head.setAttribute('aria-expanded', open ? 'true' : 'false');
-    var dim = document.getElementById('plDim');
-    if(dim) dim.hidden = !open;
-  });
-  document.addEventListener('click', function(e){
-    if(!card.classList.contains('open')) return;
-    if(card.contains(e.target)) return;
-    card.classList.remove('open');
-    head.setAttribute('aria-expanded', 'false');
-    var dim = document.getElementById('plDim');
-    if(dim) dim.hidden = true;
-  });
+  /* 이 카드는 이제 아이들 팝업 안에서만 보인다 — 늘 펼쳐 둔 상태 */
   card.addEventListener('click', function(e){
     var t = e.target;
     var chip = t.closest ? t.closest('[data-pt]') : null;
@@ -4041,6 +4091,7 @@ function rtRender(){
   document.querySelectorAll('.rocketraid [data-rt]').forEach(function(b){
     b.classList.toggle('on', b.getAttribute('data-rt') === RT.target);
   });
+  renderKidsBar();
 }
 function rtPull(){
   return rtReq('').then(function(d){
@@ -4183,6 +4234,7 @@ function cgRender(){
   document.querySelectorAll('.cookiegift [data-cg]').forEach(function(b){
     b.classList.toggle('on', b.getAttribute('data-cg') === CG.target);
   });
+  renderKidsBar();
 }
 function cgPull(){
   return cgReq('').then(function(d){
@@ -4351,6 +4403,7 @@ function alRender(){
   if(anyWin && !AL_OPEN && !AL_USER) alSetOpen(true);
   var miniEl = document.getElementById('alMini');
   if(miniEl) miniEl.textContent = mini.join(' · ') + (AL.err && AL.loaded ? ' · 연결 확인 중' : '');
+  renderKidsBar();
 }
 function alPull(){
   return alReq('').then(function(d){
@@ -4390,11 +4443,7 @@ function alSetPaid(k, on){
 (function alInit(){
   var card = document.getElementById('allowCard');
   if(!card) return;
-  var head = document.getElementById('alHead');
-  if(head) head.addEventListener('click', function(){
-    AL_USER = true;
-    alSetOpen(!AL_OPEN);
-  });
+  /* 이 카드는 이제 아이들 팝업 안에서만 보인다 — 늘 펼쳐 둔 상태 */
   card.addEventListener('click', function(e){
     var t = e.target;
     var pay = t.closest ? t.closest('[data-alpay]') : null;
@@ -4431,6 +4480,81 @@ window.__alState = function(){
     cancel: !!document.querySelector('[data-alcancel]')
   };
 };
+
+/* ================= 🧸 아이들 4칸 바 · 팝업(시트) =================
+   · 본문의 네 카드(패드 잠금 · 주간 용돈 · 로켓단 · 쿠키)는 팝업 안으로 들어갔다
+   · 바의 요약 글자만 바뀌고, 카드 안 기능은 그대로 쓴다 */
+var KID_OPEN = false, KID_KIND = null;
+function kidIsOpen(){ return KID_OPEN; }
+function openKid(kind){
+  var wrap = document.getElementById('kidWrap'), sheet = document.getElementById('kidSheet');
+  if(!wrap || !sheet || !kind) return;
+  sheet.setAttribute('data-kid', kind);
+  wrap.hidden = false;
+  document.body.classList.add('kidopen');
+  KID_OPEN = true; KID_KIND = kind;
+  try{ sheet.scrollTop = 0; }catch(e){}
+  var x = sheet.querySelector('.kx');
+  if(x) setTimeout(function(){ try{ x.focus({preventScroll:true}); }catch(e){} }, 40);
+}
+function closeKid(){
+  var wrap = document.getElementById('kidWrap');
+  if(!wrap) return;
+  wrap.hidden = true;
+  document.body.classList.remove('kidopen');
+  KID_OPEN = false; KID_KIND = null;
+}
+function kbSet(id, val, cls){
+  var el = document.getElementById(id);
+  if(!el) return;
+  if(el.textContent !== val) el.textContent = val;
+  var cn = 'sr-v' + (cls ? ' ' + cls : '');
+  if(el.className !== cn) el.className = cn;
+}
+function renderKidsBar(){
+  /* 🔒 패드 잠금 */
+  var t = '확인 중', c = '';
+  if(typeof PL !== 'undefined' && PL && PL.loaded){
+    var on = ['eunwoo','seungwoo'].filter(function(k){ return !!PL.data[k]; });
+    t = on.length ? '잠금 중' : '열림'; c = on.length ? 'hot' : 'good';
+  }
+  kbSet('kb-lock', t, c);
+
+  /* 💵 주간 용돈 — 불러오기 전에는 0/5가 아니라 '확인 중' */
+  t = '확인 중'; c = '';
+  var A = (typeof AL !== 'undefined') ? AL : null;
+  if(A && A.loaded && !A.err){
+    var st = AL_KIDS.map(function(k){ return {k:k, s:alKidState(k)}; });
+    var due = st.filter(function(x){ return x.s.reached && !x.s.paid; });
+    if(due.length){ t = '지급 대기'; c = 'hot'; }
+    else if(st.some(function(x){ return x.s.paid; })){ t = '지급 완료'; c = 'good'; }
+    else {
+      var best = null;
+      st.forEach(function(x){ if(x.s.count > 0 && (!best || x.s.count > best.s.count)) best = x; });
+      if(best){ t = AL_NAME[best.k] + ' ' + best.s.count + '/' + AL_NEED; c = best.s.count >= AL_NEED ? 'warm' : ''; }
+      else { t = '0/' + AL_NEED + '일'; }
+    }
+  }
+  kbSet('kb-allow', t, c);
+
+  /* 🚨 로켓단 — 갇힌 포켓몬 합계 */
+  t = '확인 중'; c = '';
+  var R = (typeof RT !== 'undefined') ? RT : null;
+  if(R && R.loaded){
+    var n = rtCountOf(R.data.eunwoo) + rtCountOf(R.data.seungwoo);
+    t = n ? n + '마리' : '대기'; c = n ? 'hot' : 'good';
+  }
+  kbSet('kb-rocket', t, c);
+
+  /* 🍪 쿠키 선물 — 아이가 아직 안 먹인 쿠키 */
+  t = '확인 중'; c = '';
+  var G = (typeof CG !== 'undefined') ? CG : null;
+  if(G && G.loaded){
+    var p = cgPending('eunwoo') + cgPending('seungwoo');
+    t = p ? p + '개 대기' : '먹이 주기'; c = p ? 'warm' : '';
+  }
+  kbSet('kb-cookie', t, c);
+}
 
 /* ---------------- boot ---------------- */
 loadLocal();
