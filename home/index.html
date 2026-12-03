@@ -710,6 +710,8 @@ body.open #toast{bottom:104px;}
 .leftcol::-webkit-scrollbar{width:6px}
 .leftcol::-webkit-scrollbar-thumb{background:rgba(150,120,190,.34);border-radius:99px}
 .leftcol::-webkit-scrollbar-track{background:transparent}
+/* 카드는 찌그러지지 않는다 — 자리가 모자라면 이 줄이 스크롤한다 (내용이 잘리지 않게) */
+.leftcol > section{flex:0 0 auto;}
 .padlock{
   position:relative;z-index:7;width:auto;
   border-radius:22px;background:rgba(255,255,255,.965);border:1px solid #fff;
@@ -763,7 +765,8 @@ body.open #toast{bottom:104px;}
 .padlock .pl-unlock[disabled]{background:#EFEAF8;color:#B3A7C6;box-shadow:none;}
 .padlock .pl-note{margin-top:7px;font-size:10px;font-weight:660;color:#A291AE;text-align:center;line-height:1.4;}
 @media (max-width:700px){
-  .leftcol{position:static;left:auto;top:auto;width:auto;margin:10px 14px 0;gap:8px;}
+  .leftcol{position:static;left:auto;top:auto;width:auto;margin:10px 14px 0;gap:8px;
+    max-height:none;overflow:visible;}
   .padlock{position:static;left:auto;top:auto;width:auto;margin:0;border-radius:20px;}
   .padlock .pl-body{display:block;}
   .padlock .pl-caret{display:none;}
@@ -937,8 +940,8 @@ body.open #toast{bottom:104px;}
         <span class="rt-badge" data-rtbadge="seungwoo">승우 · 확인 중</span>
       </div>
       <button type="button" class="rt-go" id="rtGo">🚨 로켓단 출동 (1마리 가두기)</button>
-      <button type="button" class="rt-rescue" id="rtRescue" disabled>🔓 구출하기</button>
-      <div class="rt-note">아이 화면에 로켓단이 나타나 잡은 포켓몬 1마리를 철창에 가둬요 · 엄마 PIN으로도 풀 수 있어요</div>
+      <button type="button" class="rt-rescue" id="rtRescue" disabled>🔓 1마리 구출하기</button>
+      <div class="rt-note">아이 화면에 로켓단이 나타나 잡은 포켓몬 1마리를 철창에 가둬요 · 최대 5마리까지 쌓이고, 구출은 1마리씩 · 엄마 PIN으로도 풀 수 있어요</div>
     </div>
   </section>
 
@@ -3860,11 +3863,14 @@ function plUnlockAll(){
 })();
 
 /* ================= 🚨 로켓단 포켓몬 가두기 =================
-   /rocketRaid/{eunwoo|seungwoo} = { active:true, lockedAt }
-   · 대상 아이 화면에 로켓단이 나타나 잡은 포켓몬 1마리를 철창에 가둔다
-   · 아이는 마이 홈의 '구출하기' 또는 태블릿 엄마 PIN 으로 풀린다 */
+   /rocketRaid/{eunwoo|seungwoo} = { active:true, count:1..5, lockedAt, releasedAt? }
+   · 출동(가두기) 한 번에 잡은 포켓몬 1마리가 철창에 갇히고, 최대 5마리까지 쌓인다
+   · 구출은 1마리씩 — 먼저 갇힌 포켓몬부터 풀린다 (0마리가 되면 서버를 비운다)
+   · 아이는 마이 홈의 '1마리 구출하기' 또는 태블릿 엄마 PIN 으로 풀린다
+   · 옛 데이터 { active:true, lockedAt } 는 1마리로 본다 */
 var RTB = 'https://family-pokemon-default-rtdb.firebaseio.com/rocketRaid';
 var RT_NAME = {eunwoo:'은우', seungwoo:'승우'};
+var RT_MAX = 5;
 var RT = {target:'both', data:{eunwoo:null, seungwoo:null}, loaded:false, err:false, busy:false};
 
 function rtTargets(){
@@ -3888,16 +3894,28 @@ function rtPut(kid, v){
   return rtReq('/' + kid, {method:'PUT', headers:{'Content-Type':'application/json'},
     body: (v === null ? 'null' : JSON.stringify(v))});
 }
+/* 서버 값에서 철창에 갇힌 마릿수 — 옛 데이터({active:true, lockedAt})는 1마리 */
+function rtCountOf(d){
+  if(!d || typeof d !== 'object' || d.active !== true) return 0;
+  var n = parseInt(d.count, 10);
+  if(!(n > 0)) n = 1;
+  return Math.min(RT_MAX, n);
+}
 function rtActive(){
-  return ['eunwoo','seungwoo'].filter(function(k){ return !!RT.data[k]; });
+  return ['eunwoo','seungwoo'].filter(function(k){ return rtCountOf(RT.data[k]) > 0; });
+}
+function rtBadgeText(k){
+  var n = rtCountOf(RT.data[k]);
+  if(n) return RT_NAME[k] + ' · 🚨 ' + n + '/' + RT_MAX + '마리 갇힘';
+  return RT_NAME[k] + ' · ' + (RT.loaded ? '열림' : '확인 중');
 }
 function rtRender(){
   ['eunwoo','seungwoo'].forEach(function(k){
     var b = document.querySelector('[data-rtbadge="' + k + '"]');
     if(!b) return;
-    var d = RT.data[k];
-    b.className = 'rt-badge' + (d ? ' on' : '');
-    b.textContent = RT_NAME[k] + ' · ' + (d ? '🚨 출동 중 · 1마리 가두기' : (RT.loaded ? '열림' : '확인 중'));
+    var n = rtCountOf(RT.data[k]);
+    b.className = 'rt-badge' + (n ? ' on' : '');
+    b.textContent = rtBadgeText(k);
   });
   var act = rtActive();
   var go = document.getElementById('rtGo');
@@ -3906,13 +3924,14 @@ function rtRender(){
   if(rs){
     rs.disabled = !act.length || RT.busy;
     rs.textContent = act.length
-      ? '🔓 구출하기 (' + act.map(function(k){ return RT_NAME[k]; }).join('·') + ')'
-      : '🔓 구출하기';
+      ? '🔓 1마리 구출하기 (' + act.map(function(k){ return RT_NAME[k]; }).join('·') + ')'
+      : '🔓 1마리 구출하기';
   }
   var mini = document.getElementById('rtMini');
   if(mini){
     mini.textContent = ['eunwoo','seungwoo'].map(function(k){
-      return RT_NAME[k] + ' ' + (RT.data[k] ? '🚨' : (RT.loaded ? '열림' : '확인 중'));
+      var n = rtCountOf(RT.data[k]);
+      return RT_NAME[k] + ' ' + (n ? '🚨' + n + '/' + RT_MAX : (RT.loaded ? '열림' : '확인 중'));
     }).join(' · ') + (RT.err ? ' · 연결 확인 중' : '');
   }
   document.querySelectorAll('.rocketraid [data-rt]').forEach(function(b){
@@ -3934,28 +3953,58 @@ function rtPull(){
 function rtDispatch(){
   if(RT.busy) return;
   var kids = rtTargets();
-  var body = {active:true, lockedAt:Date.now()};
+  var todo = kids.filter(function(k){ return rtCountOf(RT.data[k]) < RT_MAX; });
+  var full = kids.filter(function(k){ return rtCountOf(RT.data[k]) >= RT_MAX; });
+  if(!todo.length){
+    toast('🚨 ' + full.map(function(k){ return RT_NAME[k]; }).join('·') +
+          '는 이미 ' + RT_MAX + '/' + RT_MAX + '마리 가득 찼어요 · 먼저 1마리씩 구출해 주세요');
+    return;
+  }
   RT.busy = true; rtRender();
-  Promise.all(kids.map(function(k){ return rtPut(k, body); })).then(function(){
-    kids.forEach(function(k){ RT.data[k] = body; });
+  var now = Date.now();
+  var jobs = todo.map(function(k){
+    var d = RT.data[k] || {};
+    var body = {active:true, count: rtCountOf(d) + 1, lockedAt: now};
+    if(d.names) body.names = d.names;      /* 아이 화면이 적어 둔 이름은 지우지 않는다 */
+    return rtPut(k, body).then(function(){ RT.data[k] = body; });
+  });
+  Promise.all(jobs).then(function(){
     RT.busy = false; rtRender();
-    toast('🚨 ' + kids.map(function(k){ return RT_NAME[k]; }).join('·') +
-          '에게 로켓단을 보냈어요 · 5초 안에 포켓몬 1마리가 철창에 갇혀요');
+    var msg = '🚨 ' + todo.map(function(k){ return RT_NAME[k]; }).join('·') +
+      '에게 로켓단을 보냈어요 · 5초 안에 잡은 포켓몬 1마리가 철창에 갇혀요';
+    if(full.length){
+      msg += ' · ' + full.map(function(k){ return RT_NAME[k]; }).join('·') +
+        '는 이미 ' + RT_MAX + '마리 가득';
+    }
+    toast(msg);
     rtPull();
   }, function(){
     RT.busy = false; rtRender();
     toast('로켓단을 보내지 못했어요 · 인터넷을 확인해 주세요');
   });
 }
-function rtRescueAll(){
+/* 🔓 1마리 구출하기 — 대상 아이마다 한 마리씩 (0이 되면 서버를 비운다) */
+function rtRescueOne(){
   if(RT.busy) return;
   var kids = rtActive();
   if(!kids.length) return;
   RT.busy = true; rtRender();
-  Promise.all(kids.map(function(k){ return rtPut(k, null); })).then(function(){
-    kids.forEach(function(k){ RT.data[k] = null; });
+  var now = Date.now();
+  var jobs = kids.map(function(k){
+    var d = RT.data[k] || {};
+    var n = rtCountOf(d) - 1;
+    var body = null;
+    if(n > 0){
+      body = {active:true, count:n, lockedAt: d.lockedAt || now, releasedAt: now};
+      if(d.names) body.names = d.names;
+    }
+    return rtPut(k, body).then(function(){ RT.data[k] = body; });
+  });
+  Promise.all(jobs).then(function(){
     RT.busy = false; rtRender();
-    toast('🔓 ' + kids.map(function(k){ return RT_NAME[k]; }).join('·') + '의 포켓몬을 구출했어요');
+    toast('🔓 ' + kids.map(function(k){ return RT_NAME[k]; }).join('·') +
+          '의 포켓몬을 1마리씩 구출했어요' +
+          (kids.some(function(k){ return rtCountOf(RT.data[k]) > 0; }) ? ' · 남은 철창은 한 마리씩 더 풀 수 있어요' : ''));
     rtPull();
   }, function(){
     RT.busy = false; rtRender();
@@ -3970,7 +4019,7 @@ function rtRescueAll(){
     var chip = t.closest ? t.closest('[data-rt]') : null;
     if(chip){ RT.target = chip.getAttribute('data-rt'); rtRender(); return; }
     if(t.closest && t.closest('#rtGo')){ rtDispatch(); return; }
-    if(t.closest && t.closest('#rtRescue')){ rtRescueAll(); }
+    if(t.closest && t.closest('#rtRescue')){ rtRescueOne(); }
   });
   rtRender();
   rtPull();
