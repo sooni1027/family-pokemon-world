@@ -858,6 +858,92 @@ body.open #toast{bottom:104px;}
 .cookiegift .cg-badge.wait{background:rgba(150,150,150,.1);color:#9a8a70;}
 .cookiegift .cg-note{margin-top:8px;font-size:10px;font-weight:660;color:#a98446;text-align:center;line-height:1.45;}
 .cookiegift .cg-note b{color:#8a4d00}
+
+/* ================= 💵 주간 직업 용돈 (1,000원) ================= */
+.allowcard{
+  position:relative;width:auto;border-radius:22px;overflow:hidden;color:#4a3212;
+  background:linear-gradient(165deg,#fffdf3 0%,#fff6d9 52%,#ffeab9 100%);
+  border:1px solid rgba(206,160,52,.34);
+  box-shadow:0 22px 44px -32px rgba(150,100,20,.7),0 1px 0 rgba(255,255,255,.9) inset;
+  transition:box-shadow .25s ease, border-color .25s ease;
+}
+/* 5일을 채운 아이가 있으면 카드가 은은하게 빛난다 */
+.allowcard.win{
+  border-color:rgba(240,170,40,.85);
+  box-shadow:0 22px 44px -28px rgba(214,150,20,.85),0 0 0 3px rgba(255,210,110,.35) inset;
+}
+.allowcard .al-head{display:flex;align-items:center;gap:9px;padding:11px 12px 9px;width:100%;text-align:left;
+  background:none;border:0;font:inherit;color:inherit;cursor:pointer;}
+.allowcard .al-head:active{transform:scale(.995)}
+.allowcard .al-ico{
+  width:34px;height:34px;border-radius:12px;flex:0 0 auto;display:grid;place-items:center;
+  font-size:17px;line-height:1;background:linear-gradient(150deg,#ffe08f,#f0b13a);
+  box-shadow:0 8px 18px -10px rgba(196,132,20,.9);
+}
+.allowcard .al-ht{display:flex;flex-direction:column;gap:2px;min-width:0;flex:1 1 auto;}
+.allowcard .al-name{font-size:12.6px;font-weight:840;letter-spacing:-.03em;color:#5a3c10;white-space:nowrap;}
+.allowcard .al-mini{font-size:10.6px;font-weight:680;color:#a98446;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.allowcard.win .al-mini{color:#c0620a;font-weight:800}
+.allowcard .al-week{flex:0 0 auto;padding:3px 8px;border-radius:999px;background:rgba(214,160,50,.14);
+  font-size:9.6px;font-weight:800;color:#9a6f20;letter-spacing:-.02em;white-space:nowrap;}
+.allowcard .al-caret{flex:0 0 auto;font-size:11px;color:#c2a061;transition:transform .18s ease;}
+.allowcard.open .al-caret{transform:rotate(180deg);}
+.allowcard .al-body{display:none;padding:0 12px 12px;}
+.allowcard.open .al-body{display:block;}
+.allowcard .al-rows{display:flex;flex-direction:column;gap:7px;}
+.allowcard .al-row{
+  padding:8px 9px 9px;border-radius:15px;background:rgba(255,255,255,.85);
+  border:1.5px solid rgba(212,168,86,.3);
+}
+.allowcard .al-row.wait{opacity:.85}
+.allowcard .al-row.win{border-color:#f3bc4c;background:linear-gradient(160deg,#fffdf4,#fff0c9);
+  box-shadow:0 8px 18px -14px rgba(196,142,30,.85);}
+.allowcard .al-row.paid{border-color:#c3e7d5;background:linear-gradient(160deg,#f7fffb,#eafaf1);}
+.allowcard .al-top{display:flex;align-items:center;gap:6px;margin-bottom:6px;}
+.allowcard .al-who{font-size:12px;font-weight:860;color:#5a3c10;letter-spacing:-.03em;flex:0 0 auto;}
+.allowcard .al-st{margin-left:auto;font-size:10.2px;font-weight:800;color:#a1793a;letter-spacing:-.02em;
+  text-align:right;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.allowcard .al-row.win .al-st{color:#c0620a}
+.allowcard .al-row.paid .al-st{color:#0f7a55}
+.allowcard .al-dots{display:flex;align-items:flex-start;gap:3px;}
+.allowcard .al-dot{flex:1 1 0;display:flex;flex-direction:column;align-items:center;gap:2px;min-width:0;}
+.allowcard .al-dot i{
+  width:18px;height:18px;border-radius:50%;display:block;
+  background:#fff;border:1.8px dashed #d3bd93;position:relative;
+}
+.allowcard .al-dot.on i{
+  border:1.8px solid #243049;
+  background:linear-gradient(180deg,#ef4d4d 0%,#ef4d4d 47%,#243049 47%,#243049 56%,#f8fafd 56%,#f8fafd 100%);
+}
+.allowcard .al-dot.on i::after{
+  content:'';position:absolute;left:50%;top:50%;width:6px;height:6px;margin:-3px 0 0 -3px;
+  border-radius:50%;background:#fff;border:1.4px solid #243049;
+}
+.allowcard .al-dot b{font-size:8.6px;font-weight:800;color:#b8a37c;letter-spacing:-.02em;line-height:1;}
+.allowcard .al-dot.on b{color:#a8620c}
+.allowcard .al-dot.today b{color:#5b4bd6}
+.allowcard .al-acts{display:flex;align-items:center;gap:5px;margin-top:8px;}
+.allowcard .al-pay{
+  flex:1 1 auto;padding:9px 8px;border-radius:12px;border:0;cursor:pointer;
+  background:linear-gradient(150deg,#ffcf5a,#efa71c);color:#5a3600;
+  font-size:11.6px;font-weight:860;letter-spacing:-.03em;
+  box-shadow:0 10px 20px -14px rgba(200,140,20,.95);
+}
+.allowcard .al-pay:active{transform:scale(.99)}
+.allowcard .al-pay[disabled]{background:#f0ebdf;color:#b3a992;box-shadow:none;cursor:default;}
+.allowcard .al-cancel{
+  flex:0 0 auto;padding:8px 9px;border-radius:11px;border:1.5px solid #dfe9e3;background:#fff;cursor:pointer;
+  font-size:10.4px;font-weight:800;color:#7c9a8b;letter-spacing:-.02em;
+}
+.allowcard .al-cancel:active{transform:scale(.98)}
+.allowcard .al-note{margin-top:8px;font-size:10px;font-weight:660;color:#a98446;text-align:center;line-height:1.45;}
+.allowcard .al-note b{color:#8a4d00}
+.allowcard .al-empty{padding:6px 2px;font-size:10.6px;font-weight:700;color:#a98446;text-align:center;}
+/* 💵 폰에서는 용돈 카드를 접지 않고 펼쳐 둔다 (아래쪽 화면은 그대로 스크롤) */
+@media (max-width:700px){
+  .allowcard .al-body{display:block;}
+  .allowcard .al-caret{display:none;}
+}
 </style>
 </head>
 <body>
@@ -918,6 +1004,24 @@ body.open #toast{bottom:104px;}
       </div>
       <button type="button" class="pl-unlock" id="plUnlock" disabled>🔓 잠금 풀기</button>
       <div class="pl-note">아이 태블릿 화면이 잠기고, 엄마 PIN으로도 풀 수 있어요</div>
+    </div>
+  </section>
+
+  <section class="allowcard" id="allowCard" aria-label="주간 직업 용돈 1,000원">
+    <button type="button" class="al-head" id="alHead" aria-expanded="false" aria-controls="alBody">
+      <span class="al-ico" aria-hidden="true">💵</span>
+      <span class="al-ht">
+        <span class="al-name">주간 직업 용돈 (1,000원)</span>
+        <span class="al-mini" id="alMini">은우 확인 중 · 승우 확인 중</span>
+      </span>
+      <span class="al-week" id="alWeek">이번 주</span>
+      <span class="al-caret" aria-hidden="true">▾</span>
+    </button>
+    <div class="al-body" id="alBody">
+      <div class="al-rows" id="alRows">
+        <div class="al-empty">직업 도장을 불러오는 중…</div>
+      </div>
+      <div class="al-note">일~토 한 주에 <b>직업 도장 5일</b>이면 1,000원 · 여기서 지급하면 아이 화면 지폐가 바로 <b>지급 완료 ✓</b>로 바뀌어요</div>
     </div>
   </section>
 
@@ -4128,6 +4232,205 @@ function cgSend(type){
   document.addEventListener('visibilitychange', function(){ if(!document.hidden) cgPull(); });
   window.addEventListener('focus', cgPull);
 })();
+
+/* ================= 💵 주간 직업 용돈 (1,000원) =================
+   /allowance/{eunwoo|seungwoo} = { weekKey, count, days, paid, paidAt, updatedAt }
+   · 아이 화면이 직업 도장이 바뀔 때마다 이 값을 올려 둔다 (아이 화면은 6초마다 확인)
+   · 여기서 '지급 완료'를 누르면 paid:true, paidAt:now 로 저장 → 아이 화면 지폐가 6초 안에 '지급 완료 ✓'
+   · 일~토 한 주에 5일 이상 · 아직 지급 전일 때만 버튼이 살아나고, '지급 취소'로 되돌릴 수 있다
+   · 주가 바뀌면(일요일) 아이 화면이 새 weekKey 로 다시 올려 0/5부터 시작한다 */
+var ALB = 'https://family-pokemon-default-rtdb.firebaseio.com/allowance';
+var AL_NAME = {eunwoo:'은우', seungwoo:'승우'};
+var AL_EMOJI = {eunwoo:'🧒', seungwoo:'👦'};
+var AL_KIDS = ['eunwoo','seungwoo'];
+var AL_NEED = 5, AL_MONEY = 1000;
+var AL_DOW = ['일','월','화','수','목','금','토'];
+var AL = {data:{eunwoo:null, seungwoo:null}, loaded:false, err:false, busy:''};
+var AL_TODAY = null;   /* 검증용 시각 고정 (window.__alNow) — 보통은 기기 시계를 따른다 */
+var AL_OPEN = false, AL_USER = false;   /* 카드를 펼쳤는가 · 엄마가 직접 접었는가 */
+
+function alSetOpen(on){
+  AL_OPEN = !!on;
+  var card = document.getElementById('allowCard');
+  if(card) card.classList.toggle('open', AL_OPEN);
+  var h = document.getElementById('alHead');
+  if(h) h.setAttribute('aria-expanded', AL_OPEN ? 'true' : 'false');
+}
+
+function alKey(d){
+  return d.getFullYear() + '-' + ('0' + (d.getMonth()+1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2);
+}
+function alToday(){ return AL_TODAY ? new Date(AL_TODAY.getTime()) : new Date(); }
+/* 이번 주(일~토) */
+function alWeek(){
+  var now = alToday(); now.setHours(0,0,0,0);
+  var s = new Date(now.getTime()); s.setDate(s.getDate() - s.getDay());
+  var days = [], tk = alKey(now);
+  for(var i=0;i<7;i++){
+    var x = new Date(s.getTime()); x.setDate(s.getDate() + i);
+    days.push({date:alKey(x), label:AL_DOW[i], md:(x.getMonth()+1)+'/'+x.getDate(), today:alKey(x)===tk});
+  }
+  return {key:alKey(s), start:days[0], end:days[6], days:days};
+}
+/* 한 아이의 이번 주 상태 — 지난 주 기록은 0/5로 본다 */
+function alKidState(k){
+  var wk = alWeek();
+  var d = AL.data[k];
+  var out = {weekKey:wk.key, count:0, days:{}, paid:false, paidAt:0, fresh:true};
+  if(d && typeof d === 'object' && d.weekKey === wk.key){
+    out.fresh = false;
+    var days = {};
+    if(d.days && typeof d.days === 'object'){
+      Object.keys(d.days).forEach(function(x){ if(d.days[x]) days[x] = 1; });
+    }
+    var c = 0;
+    wk.days.forEach(function(w){ if(days[w.date]) c++; });
+    var has = false;
+    Object.keys(days).forEach(function(){ has = true; });
+    out.days = days;
+    out.count = has ? c : (parseInt(d.count, 10) || 0);
+    out.paid = !!d.paid;
+    out.paidAt = parseInt(d.paidAt, 10) || 0;
+  }
+  out.reached = out.count >= AL_NEED;
+  return out;
+}
+function alReq(path, opts){
+  opts = opts || {};
+  opts.cache = 'no-store';
+  var ctl = null, timer = null;
+  if(window.AbortController){ ctl = new AbortController(); opts.signal = ctl.signal;
+    timer = setTimeout(function(){ try{ ctl.abort(); }catch(e){} }, 8000); }
+  return fetch(ALB + path + '.json', opts).then(function(r){
+    if(timer) clearTimeout(timer);
+    if(!r.ok) throw new Error('allowance-' + r.status);
+    return r.json();
+  }, function(e){ if(timer) clearTimeout(timer); throw e; });
+}
+function alRender(){
+  var rows = document.getElementById('alRows');
+  if(!rows) return;
+  var wk = alWeek();
+  var wkEl = document.getElementById('alWeek');
+  if(wkEl) wkEl.textContent = wk.start.md + ' ~ ' + wk.end.md;
+  var anyWin = false, mini = [];
+  rows.innerHTML = AL_KIDS.map(function(k){
+    var st = alKidState(k);
+    if(st.reached && !st.paid) anyWin = true;
+    var cls = '', status = '';
+    if(!AL.loaded){ cls = 'wait'; status = '확인 중'; }
+    else if(AL.err){ cls = 'wait'; status = '연결 확인 중'; }
+    else if(st.paid){ cls = 'paid'; status = '💵 지급 완료 ✓'; }
+    else if(st.reached){ cls = 'win'; status = '🎉 ' + st.count + '/' + AL_NEED + '일 달성! (미지급)'; }
+    else if(st.count > 0){ status = st.count + '/' + AL_NEED + '일 진행 중'; }
+    else { status = '이번 주 0/' + AL_NEED + '일 · 아직 도장 없음'; }
+    if(!AL.loaded || AL.err) mini.push(AL_NAME[k] + ' 확인 중');
+    else if(st.paid) mini.push(AL_NAME[k] + ' 💵완료');
+    else if(st.reached) mini.push(AL_NAME[k] + ' 🎉' + st.count + '/' + AL_NEED);
+    else mini.push(AL_NAME[k] + ' ' + st.count + '/' + AL_NEED + '일');
+    var dots = wk.days.map(function(d){
+      var on = !!st.days[d.date];
+      return '<span class="al-dot' + (on ? ' on' : '') + (d.today ? ' today' : '') + '"' +
+        ' title="' + d.md + ' ' + d.label + (on ? ' · 도장' : ' · 아직') + '"' +
+        ' aria-label="' + d.md + ' ' + d.label + (on ? ' 도장' : '') + '"><i></i><b>' + d.label + '</b></span>';
+    }).join('');
+    var canPay = AL.loaded && !AL.err && st.reached && !st.paid && !AL.busy;
+    var pay = '<button type="button" class="al-pay" data-alpay="' + k + '"' + (canPay ? '' : ' disabled') + '>' +
+      '💵 ' + AL_NAME[k] + ' ' + AL_MONEY.toLocaleString('ko-KR') + '원 지급 완료</button>';
+    var cancel = st.paid ? '<button type="button" class="al-cancel" data-alcancel="' + k + '">지급 취소</button>' : '';
+    return '<div class="al-row ' + cls + '" data-alrow="' + k + '">' +
+      '<div class="al-top"><span class="al-who">' + AL_EMOJI[k] + ' ' + AL_NAME[k] + '</span>' +
+        '<span class="al-st">' + status + '</span></div>' +
+      '<div class="al-dots">' + dots + '</div>' +
+      '<div class="al-acts">' + pay + cancel + '</div>' +
+    '</div>';
+  }).join('');
+  var card = document.getElementById('allowCard');
+  if(card) card.classList.toggle('win', anyWin);
+  /* 지급할 아이가 생기면 카드가 한 번 스스로 펼쳐진다 (엄마가 직접 접었으면 그대로 둔다 · 지급 뒤에 저절로 접지도 않는다) */
+  if(anyWin && !AL_OPEN && !AL_USER) alSetOpen(true);
+  var miniEl = document.getElementById('alMini');
+  if(miniEl) miniEl.textContent = mini.join(' · ') + (AL.err && AL.loaded ? ' · 연결 확인 중' : '');
+}
+function alPull(){
+  return alReq('').then(function(d){
+    AL.data = {eunwoo:null, seungwoo:null};
+    AL_KIDS.forEach(function(k){
+      var v = d && d[k];
+      if(v && typeof v === 'object') AL.data[k] = v;
+    });
+    AL.loaded = true; AL.err = false;
+    alRender();
+  }, function(){ AL.err = true; alRender(); });
+}
+/* 지급/취소 — 도장·날짜는 건드리지 않고 paid/paidAt 만 바꾼다 */
+function alSetPaid(k, on){
+  if(AL.busy) return;
+  var st = alKidState(k);
+  if(on && (!st.reached || st.paid)) return;
+  if(!on && !st.paid) return;
+  AL.busy = k;
+  alRender();
+  var body = on ? {paid:true, paidAt:Date.now()} : {paid:false, paidAt:null};
+  alReq('/' + k, {method:'PATCH', headers:{'Content-Type':'application/json'}, body:JSON.stringify(body)})
+    .then(function(){
+      AL.busy = '';
+      if(on){
+        toast('💵 ' + AL_NAME[k] + ' 이번 주 용돈 1,000원 지급 완료! 아이 화면에도 6초 안에 보여요');
+      } else {
+        toast('💵 ' + AL_NAME[k] + ' 지급을 취소했어요 · 아이 화면에 다시 지폐가 나타나요');
+      }
+      return alPull();
+    }, function(){
+      AL.busy = '';
+      alRender();
+      toast('저장하지 못했어요 · 인터넷을 확인해 주세요');
+    });
+}
+(function alInit(){
+  var card = document.getElementById('allowCard');
+  if(!card) return;
+  var head = document.getElementById('alHead');
+  if(head) head.addEventListener('click', function(){
+    AL_USER = true;
+    alSetOpen(!AL_OPEN);
+  });
+  card.addEventListener('click', function(e){
+    var t = e.target;
+    var pay = t.closest ? t.closest('[data-alpay]') : null;
+    if(pay){ e.preventDefault(); alSetPaid(pay.getAttribute('data-alpay'), true); return; }
+    var can = t.closest ? t.closest('[data-alcancel]') : null;
+    if(can){ e.preventDefault(); alSetPaid(can.getAttribute('data-alcancel'), false); }
+  });
+  alRender();
+  alPull();
+  setInterval(function(){ if(!document.hidden) alPull(); }, 8000);
+  document.addEventListener('visibilitychange', function(){ if(!document.hidden) alPull(); });
+  window.addEventListener('focus', alPull);
+  window.addEventListener('online', alPull);
+})();
+
+/* 검증용(읽기 전용) — 이번 주 용돈 카드 상태 · 시각 고정 */
+window.__alNow = function(ymd){
+  AL_TODAY = ymd ? new Date(ymd + 'T12:00:00') : null;
+  alRender();
+  return AL_TODAY ? alKey(AL_TODAY) : null;
+};
+window.__alPull = function(){ return alPull(); };
+window.__alState = function(){
+  var st = {};
+  AL_KIDS.forEach(function(k){ st[k] = alKidState(k); });
+  var card = document.getElementById('allowCard');
+  var pay = document.querySelector('[data-alpay]');
+  return {
+    week: alWeek().key, loaded: AL.loaded, err: AL.err, busy: AL.busy,
+    kids: st, server: AL.data, open: AL_OPEN,
+    win: !!(card && card.classList.contains('win')),
+    mini: document.getElementById('alMini') ? document.getElementById('alMini').textContent : '',
+    payDisabled: pay ? !!pay.disabled : null,
+    cancel: !!document.querySelector('[data-alcancel]')
+  };
+};
 
 /* ---------------- boot ---------------- */
 loadLocal();
