@@ -397,7 +397,7 @@ body.open .pin,body.open .hint,body.open .summary,body.open .sooniro{filter:blur
 .cs-row .csv.dim{color:#BFB2CE;}
 .cs-row .csv span{font-size:10px;font-weight:730;color:#A291AE;margin-left:1px;}
 .cs-row.none .csn{color:#8C7EA0;font-weight:760;}
-.stools{display:flex;gap:5px;flex-wrap:wrap;justify-content:flex-end;}
+.stools{display:flex;gap:5px;flex-wrap:wrap;justify-content:flex-end;flex:0 1 auto;margin-left:auto;}
 .ce-sub{font-size:10.9px;font-weight:700;color:#9C8DA8;margin:6px 0 0 3px;}
 .ce-sub b{font-weight:830;color:#6C52C7;}
 
@@ -423,6 +423,34 @@ body.open .pin,body.open .hint,body.open .summary,body.open .sooniro{filter:blur
 .lsum-cell.all b{font-size:17px;color:#5B3FD0;}
 .lsum-note{font-size:10.9px;font-weight:680;color:#9C8DA8;margin:8px 0 0;line-height:1.55;}
 .lsum-note b{font-weight:830;color:#6C52C7;}
+/* ledger · 📅 결제 예정(매달 고정으로 나가는 돈) */
+.psum{background:linear-gradient(135deg,#FFF7EE,#F4EFFF);border:1px solid #F3E7DB;border-radius:20px;padding:14px 15px 13px;margin:0 0 12px;}
+.psum-top{display:grid;grid-template-columns:1fr 1fr;gap:10px;}
+.psum-c{min-width:0;}
+.psum-c span{display:block;font-size:10.6px;font-weight:760;color:#9C8DA8;margin-bottom:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.psum-c b{display:block;font-size:19px;font-weight:860;color:#3E3150;letter-spacing:-0.045em;line-height:1.1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.psum-c b i{font-style:normal;font-size:11.5px;font-weight:750;color:#8B7C99;margin-left:2px;}
+.psum-c em{display:block;font-style:normal;font-size:10.4px;font-weight:700;color:#A291AE;margin-top:4px;}
+.psum-c.hot b{color:#B4491F;}
+.psum-note{font-size:10.8px;font-weight:650;color:#9C8DA8;line-height:1.6;margin:11px 0 0;padding-top:10px;border-top:1px dashed #EDDFCF;}
+.psum-note b{font-weight:830;color:#7A5FC0;}
+.planlist{display:flex;flex-direction:column;gap:9px;}
+.plan{background:#fff;border:1px solid #F0E8FA;border-radius:18px;padding:12px 13px 11px;box-shadow:0 12px 24px -22px rgba(80,55,140,.65);}
+.plan.paid{background:#FBFDFC;border-color:#DDEFE7;}
+.pl-top{display:flex;align-items:center;gap:7px;}
+.pl-day{font-size:10.6px;font-weight:820;color:#6A4FD4;background:#F1EAFB;border-radius:999px;padding:3px 9px;letter-spacing:-0.01em;white-space:nowrap;}
+.pl-day b{font-size:11.8px;font-weight:880;letter-spacing:-0.02em;}
+.plan.paid .pl-day{background:#E4F3EC;color:#1F7D67;}
+.pl-top .amt{margin-left:auto;font-size:15px;}
+.pl-name{font-size:14.2px;font-weight:760;color:#392C47;letter-spacing:-0.02em;line-height:1.35;margin-top:7px;word-break:break-word;}
+.plan.paid .pl-name{color:#7E7189;}
+.pl-meta{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-top:5px;}
+.pl-kind{font-size:10.4px;font-weight:800;border-radius:999px;padding:2.5px 8px;white-space:nowrap;}
+.pl-memo{font-size:11.3px;font-weight:600;color:#9C8DA8;line-height:1.4;word-break:break-word;}
+.pl-foot{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-top:9px;}
+.pl-toggle{font-size:10.9px;font-weight:800;color:#8B7C99;background:#F7F2FC;border:1px solid #EEE4F8;border-radius:999px;padding:6px 11px;letter-spacing:-0.02em;}
+.pl-toggle.on{background:#E4F3EC;border-color:#C9E7DA;color:#1F7D67;}
+.pl-acts{margin-left:auto;display:flex;gap:5px;}
 .loan{position:relative;background:#fff;border:1px solid #EFE7FA;border-radius:19px;padding:13px 13px 12px;margin:0 0 10px;box-shadow:0 14px 26px -24px rgba(80,55,140,.7);}
 .loan.paid{border-color:#D8EDE4;background:#FCFEFD;}
 .loan.fin{background:#FAF9FE;border-color:#EEE8F9;}
@@ -492,7 +520,7 @@ body.open .pin,body.open .hint,body.open .summary,body.open .sooniro{filter:blur
 .segbtn.on.opn{background:#C4801C;border-color:#C4801C;box-shadow:0 10px 18px -15px rgba(160,100,20,.95);}
 
 /* travel */
-.sect{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:6px 0 9px;}
+.sect{display:flex;align-items:center;justify-content:space-between;gap:8px 9px;flex-wrap:wrap;row-gap:6px;margin:6px 0 9px;}
 .sect h4{margin:0;font-size:12.5px;font-weight:830;color:#5C4B6C;letter-spacing:-0.02em;}
 .sect em{font-style:normal;font-size:11px;font-weight:720;color:#A291AE;margin-left:5px;}
 .sect button{font-size:11.5px;font-weight:800;color:#7B5CE6;background:#F1EAFB;border-radius:999px;padding:6px 11px;}
@@ -1288,6 +1316,7 @@ body.kidopen{overflow:hidden;}
      /home/ledger/<id>        {date,item,amount,major,majorName,minor,minorName,pay,updatedAt}
      /home/ledgerCats         {v,list:[{key,name,color,minors:[{key,name}]}],updatedAt}
      /home/cards/<id>         {name,memo,updatedAt}   ※ 비어 있으면 기본 '우리카드' 한 장
+     /home/planned/<id>       {name,day,amount,kind,memo,paidMonth,updatedAt}   ※ 매달 고정으로 나가는 돈
      /home/loans/<id>         {name,total,paid,amount,day,memo,balance,lastPaid,links,updatedAt}   ※ balance 있으면 남은 원리금은 그값 우선
      /home/fridge/<id>        {name,place,exp,qty,opened,done,updatedAt}   ※ qty 없으면 1개, opened 없으면 미개봉
      /home/meds/<id>          {name,use,exp,amount,updatedAt}
@@ -1384,9 +1413,9 @@ var MED_AMT = { enough:{n:'충분',c:'q-good'}, some:{n:'보통',c:'q-mid'}, low
 var TRIP_TAG = { trip:'나들이', event:'행사', travel:'여행' };
 
 /* ---------------- state ---------------- */
-var ALL = ['schedule','ledger','loans','fridge','meds','pantry','cards','travel.events','travel.checks'];
+var ALL = ['schedule','ledger','loans','fridge','meds','pantry','cards','planned','travel.events','travel.checks'];
 var S = {
-  schedule:{}, ledger:{}, loans:{}, fridge:{}, meds:{}, pantry:{}, cards:{},
+  schedule:{}, ledger:{}, loans:{}, fridge:{}, meds:{}, pantry:{}, cards:{}, planned:{},
   travel:{events:{},checks:{}},
   budget:{amount:800000,updatedAt:0},
   ledgerCats:{v:1,list:[],updatedAt:0},
@@ -1399,13 +1428,13 @@ var pulling = false;
 var writeTs = {};   /* 'coll/id' → 방금 내가 쓴 시각 (늦게 도착한 옛 스냅샷을 무시) */
 var ui = {
   room:null, tab:{schedule:'today', ledger:'spend'}, month:'', filter:{fridge:'all', ledger:{pay:'all',major:'all',card:'all',method:'all'}},
-  form:{schedule:false,ledger:false,loan:false,fridge:false,meds:false,pantry:false,travel:false,travelcheck:false},
-  edit:{meds:null,pantry:null,fridge:null,ledger:null,loan:null}, budgetEdit:false, showDone:false, catsEdit:false, cardsEdit:false,
+  form:{schedule:false,ledger:false,loan:false,fridge:false,meds:false,pantry:false,travel:false,travelcheck:false,planned:false},
+  edit:{meds:null,pantry:null,fridge:null,ledger:null,loan:null,planned:null}, budgetEdit:false, showDone:false, catsEdit:false, cardsEdit:false, plannedView:false,
   hideNote:{}, formOpen:false, busy:false, loanLink:{}
 };
 
 function blankState(){
-  return {schedule:{},ledger:{},loans:{},fridge:{},meds:{},pantry:{},cards:{},travel:{events:{},checks:{}},budget:{amount:800000,updatedAt:0},ledgerCats:{v:1,list:[],updatedAt:0},meta:{},briefing:null};
+  return {schedule:{},ledger:{},loans:{},fridge:{},meds:{},pantry:{},cards:{},planned:{},travel:{events:{},checks:{}},budget:{amount:800000,updatedAt:0},ledgerCats:{v:1,list:[],updatedAt:0},meta:{},briefing:null};
 }
 function obj(v){ return (v && typeof v === 'object' && !Array.isArray(v)) ? v : {}; }
 function normalize(raw){
@@ -1413,7 +1442,7 @@ function normalize(raw){
   if(!raw || typeof raw !== 'object') return o;
   o.schedule = clean(raw.schedule); o.ledger = clean(raw.ledger); o.loans = clean(raw.loans);
   o.fridge = clean(raw.fridge); o.meds = clean(raw.meds); o.pantry = clean(raw.pantry);
-  o.cards = clean(raw.cards);
+  o.cards = clean(raw.cards); o.planned = clean(raw.planned);
   var tr = obj(raw.travel);
   o.travel.events = clean(tr.events); o.travel.checks = clean(tr.checks);
   if(raw.budget && typeof raw.budget === 'object' && raw.budget.amount) o.budget = raw.budget;
@@ -1629,7 +1658,7 @@ function pushAll(){
 function stripIds(st){
   function c(m){ var o={}; Object.keys(m).forEach(function(k){ var v=Object.assign({},m[k]); delete v.id; o[k]=v; }); return o; }
   return {
-    schedule:c(st.schedule), ledger:c(st.ledger), loans:c(st.loans), fridge:c(st.fridge), meds:c(st.meds), pantry:c(st.pantry), cards:c(st.cards),
+    schedule:c(st.schedule), ledger:c(st.ledger), loans:c(st.loans), fridge:c(st.fridge), meds:c(st.meds), pantry:c(st.pantry), cards:c(st.cards), planned:c(st.planned),
     travel:{events:c(st.travel.events), checks:c(st.travel.checks)},
     budget:st.budget, ledgerCats:st.ledgerCats, meta:st.meta
   };
@@ -2130,6 +2159,10 @@ function subFor(room){
     return (tab === 'today' ? '오늘' : tab === 'week' ? '이번 주' : '전체') + ' · ' + n + '건' + (tab === 'today' ? (tl ? ' · ' + tl + '개 남았어요' : ' · 다 끝냈어요') : '');
   }
   if(room === 'ledger'){
+    if(ui.plannedView){
+      var pss = plannedSums();
+      return '결제 예정 ' + pss.n + '건 · 이번 달 남은 ' + won(pss.left) + '원';
+    }
     if(ui.catsEdit) return '대분류·소분류 편집 · 저장돼요';
     if(ui.cardsEdit) return '내 카드 관리 · 카드 ' + cards().length + '장 · 이번 달 카드 지출 ' + won(cardSums(monthRows()).list.reduce(function(s,c){ return s + c.amt; }, 0)) + '원';
     if(ui.tab.ledger === 'loan'){
@@ -2640,6 +2673,114 @@ function cardsEditorBody(){
   h += '<div class="ce-hint">카드를 지우면 그 카드로 적어 둔 지출은 <b>카드 미지정</b>으로 남아요. ✎로 그 지출을 고쳐 다시 골라 주면 돼요.</div>';
   return h;
 }
+
+/* ---------------- ledger · 📅 결제 예정(매달 고정으로 나가는 돈) ---------------- */
+/* kind: insurance 보험 / loan 대출 / card 카드대금 / life 생활·기타 */
+var PLAN_KIND = {
+  insurance:{n:'보험',   e:'🛡️', c:'#7C8BE8'},
+  loan:     {n:'대출',   e:'🏦', c:'#8E7BD6'},
+  card:     {n:'카드대금',e:'💳', c:'#D6436A'},
+  life:     {n:'생활·기타',e:'🌿', c:'#4FB3A0'}
+};
+function planKind(k){ return PLAN_KIND[k] || PLAN_KIND.life; }
+function planDay(p){ return Math.min(31, Math.max(1, Math.round(+(p && p.day) || 1))); }
+function plannedPaid(p){ return String((p && p.paidMonth) || '') === payMonth(); }
+function plannedList(){
+  return list('planned').sort(function(a,b){
+    return planDay(a) - planDay(b) || String(a.name || '').localeCompare(String(b.name || ''), 'ko');
+  });
+}
+function plannedSums(){
+  var mk = payMonth(), total = 0, left = 0, n = 0, ln = 0;
+  list('planned').forEach(function(p){
+    var a = Math.max(0, Math.round(+p.amount || 0));
+    total += a; n++;
+    if(String(p.paidMonth || '') !== mk){ left += a; ln++; }
+  });
+  return {mk:mk, total:total, left:left, n:n, leftN:ln};
+}
+function plannedRow(p){
+  var k = planKind(p.kind), paid = plannedPaid(p);
+  return '<div class="plan' + (paid ? ' paid' : '') + '">' +
+    '<div class="pl-top">' +
+      '<span class="pl-day">매월 <b>' + planDay(p) + '</b>일</span>' +
+      '<span class="amt">' + won(p.amount) + '<span>원</span></span>' +
+    '</div>' +
+    '<div class="pl-name">' + esc(p.name || '(이름 없음)') + '</div>' +
+    '<div class="pl-meta">' +
+      '<span class="pl-kind" style="background:' + k.c + '1C;color:' + k.c + '">' + k.e + ' ' + k.n + '</span>' +
+      (p.memo ? '<span class="pl-memo">' + esc(p.memo) + '</span>' : '') +
+    '</div>' +
+    '<div class="pl-foot">' +
+      '<button type="button" class="pl-toggle' + (paid ? ' on' : '') + '" data-act="planpaid" data-id="' + p.id + '">' +
+        (paid ? '✓ 이번 달 나감' : '이번 달 나감') + '</button>' +
+      '<span class="pl-acts">' +
+        '<button type="button" class="ib" data-act="planedit" data-id="' + p.id + '" aria-label="수정">✎</button>' +
+        '<button type="button" class="ib del" data-act="del" data-coll="planned" data-id="' + p.id + '" aria-label="삭제">✕</button>' +
+      '</span>' +
+    '</div></div>';
+}
+function plannedForm(x){
+  x = x || {};
+  var eid = x.id || '';
+  var kd = PLAN_KIND[x.kind] ? x.kind : 'insurance';
+  return '<form class="form" data-form="planned"' + (eid ? ' data-id="' + eid + '"' : '') + '>' +
+    (eid ? '<div class="fnote">✎ ' + esc(x.name || '') + ' 고치는 중</div>' : '') +
+    '<label><span class="flbl">무엇을 내나요</span><input name="name" maxlength="40" placeholder="예) 현대캐피탈 신차할부" value="' + esc(x.name || '') + '" required></label>' +
+    '<div class="fl">' +
+      '<label><span class="flbl">매월 며칠</span><input name="day" inputmode="numeric" placeholder="예) 25" value="' + esc((x.day != null && x.day !== '') ? x.day : 15) + '" required></label>' +
+      '<label><span class="flbl">금액(원)</span><input name="amount" inputmode="numeric" placeholder="예) 15000" value="' + esc(x.amount || '') + '" required></label>' +
+    '</div>' +
+    '<label><span class="flbl">구분</span><select name="kind">' +
+      Object.keys(PLAN_KIND).map(function(k){
+        return '<option value="' + k + '"' + (k === kd ? ' selected' : '') + '>' + PLAN_KIND[k].e + ' ' + PLAN_KIND[k].n + '</option>';
+      }).join('') +
+    '</select></label>' +
+    '<label><span class="flbl">메모 (선택)</span><input name="memo" maxlength="50" placeholder="예) 주말이면 다음 평일" value="' + esc(x.memo || '') + '"></label>' +
+    '<div class="fnote">여기 넣어 두면 <b>이번 달에 아직 안 나간 돈</b>만 모아 보여 줘요. 실제로 나간 날 <b>나감</b>을 눌러 주세요.</div>' +
+    '<div class="fbtns"><button type="button" class="btn b2" data-act="formcancel">취소</button>' +
+    '<button type="submit" class="btn b1">' + (eid ? '고치기' : '저장') + '</button></div>' +
+  '</form>';
+}
+function plannedBody(){
+  var s = plannedSums(), sp = s.mk.split('-');
+  var h = '<button type="button" class="more" data-act="planback">‹ 가계부로 돌아가기</button>';
+  h += '<div class="psum">' +
+    '<div class="psum-top">' +
+      '<div class="psum-c' + (s.left ? ' hot' : '') + '"><span>' + (+sp[1]) + '월 앞으로 나갈 예정</span>' +
+        '<b>' + won(s.left) + '<i>원</i></b><em>' + (s.leftN ? '남은 ' + s.leftN + '건' : '이번 달은 다 나갔어요') + '</em></div>' +
+      '<div class="psum-c"><span>매달 고정 합계</span>' +
+        '<b>' + won(s.total) + '<i>원</i></b><em>' + s.n + '건 · 매달 같은 돈</em></div>' +
+    '</div>' +
+    '<div class="psum-note">3개월 계좌 내역으로 찾은 <b>매달 나가는 돈</b>이에요. 나간 건 <b>✓</b>로 표시하면 위의 <b>앞으로 나갈 예정</b>에서 빼요. 카드대금처럼 매달 달라지는 건 그 달 금액으로 고쳐 주세요.</div>' +
+  '</div>';
+  if(ui.form.planned){
+    var src = ui.edit.planned && items('planned')[ui.edit.planned];
+    h += plannedForm(src ? Object.assign({id:ui.edit.planned}, src) : {});
+  }
+  var ls = plannedList();
+  if(!ls.length){
+    h += emptyBox('📅', '등록된 결제 예정이 없어요', '아래 <b>+ 결제 예정 추가</b>로 보험료·대출·카드대금처럼 매달 나가는 돈을 넣어 두면 한눈에 볼 수 있어요.');
+    return h;
+  }
+  h += '<div class="sect"><h4>매달 나가는 돈<em>' + ls.length + '건</em></h4></div>';
+  h += '<div class="planlist">' + ls.map(plannedRow).join('') + '</div>';
+  return h;
+}
+function plannedPay(id){
+  var p = items('planned')[id];
+  if(!p) return;
+  var mk = payMonth();
+  var was = String(p.paidMonth || '');
+  if(was === mk){
+    var nx = Object.assign({}, p); delete nx.paidMonth;
+    put('planned', id, nx);
+    toast('‘' + (p.name || '') + '’ 이번 달 나감을 풀었어요', '되돌리기', function(){ plannedPay(id); });
+  }else{
+    put('planned', id, Object.assign({}, p, {paidMonth:mk}));
+    toast('‘' + (p.name || '') + '’ 이번 달 나간 걸로 표시했어요', '되돌리기', function(){ plannedPay(id); });
+  }
+}
 function ledgerTabs(){
   var n = list('loans').length, t = ui.tab.ledger;
   return '<div class="ltabs">' +
@@ -2649,6 +2790,7 @@ function ledgerTabs(){
   '</div>';
 }
 function ledgerBody(){
+  if(ui.plannedView) return plannedBody();
   if(ui.catsEdit) return catsEditorBody();
   if(ui.cardsEdit) return cardsEditorBody();
   if(ui.tab.ledger === 'loan') return ledgerTabs() + loansBody();
@@ -2744,7 +2886,8 @@ function ledgerBody(){
   var mx = 1;
   bars.forEach(function(b){ if(b.v > mx) mx = b.v; });
   h += '<div class="sect"><h4>' + (mmOn ? esc(mmOn.name) + ' 소분류' : '대분류별 지출') + '<em>' + all.length + '건</em></h4>' +
-    '<span class="stools"><button type="button" data-act="cards">💳 카드 관리</button>' +
+    '<span class="stools"><button type="button" data-act="planned">📅 결제 예정</button>' +
+    '<button type="button" data-act="cards">💳 카드 관리</button>' +
     '<button type="button" data-act="cats">⚙️ 분류 편집</button></span></div>';
   if(bars.length){
     h += '<div class="cats">' + bars.map(function(b){
@@ -3344,6 +3487,7 @@ function bodyFor(room){
 function footFor(room){
   if(ui.form[room]) return '';
   if(room === 'ledger'){
+    if(ui.plannedView) return ui.form.planned ? '' : '<button type="button" class="btn b1" data-act="form" data-form="planned">+ 결제 예정 추가</button>';
     if(ui.catsEdit) return '<button type="button" class="btn b2" data-act="catsback">다 됐어요</button>';
     if(ui.cardsEdit) return '<button type="button" class="btn b2" data-act="cardsback">다 됐어요</button>';
     if(ui.form.loan) return '';
@@ -3387,7 +3531,7 @@ function renderAll(){
 }
 function openRoom(room, opts){
   ui.room = room;
-  if(room === 'ledger'){ monthKey(); ui.catsEdit = false; ui.cardsEdit = false; ui.tab.ledger = (opts && opts.tab === 'loan') ? 'loan' : 'spend'; }
+  if(room === 'ledger'){ monthKey(); ui.catsEdit = false; ui.cardsEdit = false; ui.plannedView = false; ui.tab.ledger = (opts && opts.tab === 'loan') ? 'loan' : 'spend'; }
   document.body.classList.add('open');
   var body = document.getElementById('shBody');
   body.innerHTML = '';
@@ -3397,7 +3541,7 @@ function openRoom(room, opts){
 function closeRoom(){
   ui.room = null;
   ui.formOpen = false;
-  ui.edit.meds = null; ui.edit.pantry = null; ui.edit.fridge = null; ui.edit.ledger = null; ui.edit.loan = null; ui.budgetEdit = false; ui.catsEdit = false; ui.cardsEdit = false;
+  ui.edit.meds = null; ui.edit.pantry = null; ui.edit.fridge = null; ui.edit.ledger = null; ui.edit.loan = null; ui.edit.planned = null; ui.budgetEdit = false; ui.catsEdit = false; ui.cardsEdit = false; ui.plannedView = false;
   Object.keys(ui.form).forEach(function(k){ ui.form[k] = false; });
   document.body.classList.remove('open');
 }
@@ -3448,7 +3592,7 @@ document.addEventListener('click', function(e){
     if(ltv === ui.tab.ledger) return;
     ui.tab.ledger = ltv;
     Object.keys(ui.form).forEach(function(k){ ui.form[k] = false; });
-    ui.formOpen = false; ui.edit.loan = null; ui.edit.ledger = null;
+    ui.formOpen = false; ui.edit.loan = null; ui.edit.ledger = null; ui.edit.planned = null; ui.plannedView = false;
     renderSheet(); return;
   }
   if(act === 'loanpay'){
@@ -3551,7 +3695,7 @@ document.addEventListener('click', function(e){
     return;
   }
   if(act === 'cards'){
-    ui.cardsEdit = true; ui.catsEdit = false;
+    ui.cardsEdit = true; ui.catsEdit = false; ui.plannedView = false;
     Object.keys(ui.form).forEach(function(k){ ui.form[k] = false; });
     ui.formOpen = false; ui.edit.ledger = null;
     renderSheet(); return;
@@ -3563,11 +3707,36 @@ document.addEventListener('click', function(e){
     deleteCard(el.getAttribute('data-key')); return;
   }
   if(act === 'cats'){
-    ui.catsEdit = true;
+    ui.catsEdit = true; ui.plannedView = false;
     Object.keys(ui.form).forEach(function(k){ ui.form[k] = false; });
     ui.formOpen = false; ui.edit.ledger = null;
     renderSheet(); return;
   }
+  /* 📅 결제 예정 — 카드 관리처럼 가계부 안의 하위 화면 */
+  if(act === 'planned'){
+    ui.plannedView = true; ui.catsEdit = false; ui.cardsEdit = false;
+    Object.keys(ui.form).forEach(function(k){ ui.form[k] = false; });
+    ui.formOpen = false; ui.edit.ledger = null; ui.edit.loan = null; ui.edit.planned = null;
+    renderSheet();
+    var pb = document.getElementById('shBody'); if(pb) pb.scrollTop = 0;
+    return;
+  }
+  if(act === 'planback'){
+    ui.plannedView = false; ui.form.planned = false; ui.formOpen = false; ui.edit.planned = null;
+    renderSheet(); return;
+  }
+  if(act === 'planedit'){
+    var plid = el.getAttribute('data-id');
+    if(!items('planned')[plid]) return;
+    ui.edit.planned = plid;
+    Object.keys(ui.form).forEach(function(k){ ui.form[k] = false; });
+    ui.form.planned = true; ui.formOpen = true;
+    renderSheet();
+    var plf = document.querySelector('#shBody form[data-form="planned"] input[name="name"]');
+    if(plf) setTimeout(function(){ try{ plf.focus({preventScroll:true}); }catch(err){} }, 60);
+    return;
+  }
+  if(act === 'planpaid'){ plannedPay(el.getAttribute('data-id')); return; }
   if(act === 'catsback'){
     ui.catsEdit = false; renderSheet(); return;
   }
@@ -3599,7 +3768,7 @@ document.addEventListener('click', function(e){
     if(!items('ledger')[lid]) return;
     ui.edit.ledger = lid;
     ui.tab.ledger = 'spend';            /* 고치기는 지출 내역 탭에서 연다 */
-    ui.catsEdit = false; ui.cardsEdit = false;
+    ui.catsEdit = false; ui.cardsEdit = false; ui.plannedView = false;
     Object.keys(ui.form).forEach(function(k){ ui.form[k] = false; });
     ui.form.ledger = true; ui.formOpen = true;
     renderSheet();
@@ -3623,7 +3792,8 @@ document.addEventListener('click', function(e){
     if(f !== 'ledger') ui.edit.ledger = null;
     if(f !== 'loan') ui.edit.loan = null;
     if(f !== 'fridge') ui.edit.fridge = null;
-    if(f === 'ledger' || f === 'loan') ui.catsEdit = false;
+    if(f !== 'planned'){ ui.edit.planned = null; }
+    if(f === 'ledger' || f === 'loan'){ ui.catsEdit = false; ui.plannedView = false; }
     renderSheet();
     var first = document.querySelector('#shBody form[data-form="' + f + '"] input');
     if(first) setTimeout(function(){ try{ first.focus({preventScroll:true}); }catch(err){ first.focus(); } }, 60);
@@ -3631,7 +3801,7 @@ document.addEventListener('click', function(e){
   }
   if(act === 'formcancel'){
     Object.keys(ui.form).forEach(function(k){ ui.form[k] = false; });
-    ui.formOpen = false; ui.edit.meds = null; ui.edit.pantry = null; ui.edit.fridge = null; ui.edit.ledger = null; ui.edit.loan = null; ui.budgetEdit = false;
+    ui.formOpen = false; ui.edit.meds = null; ui.edit.pantry = null; ui.edit.fridge = null; ui.edit.ledger = null; ui.edit.loan = null; ui.edit.planned = null; ui.budgetEdit = false;
     renderSheet(); return;
   }
   if(act === 'edit'){
@@ -3822,6 +3992,24 @@ document.addEventListener('submit', function(e){
     ui.form.loan = false; ui.formOpen = false; ui.edit.loan = null;
     renderSheet();
     toast((leid2 ? '고쳤어요' : '대출을 등록했어요') + ' · 잔여 ' + (ltot - lpaid) + '회');
+    return;
+  }
+  if(kind === 'planned'){
+    var pnm = g('name');
+    if(!pnm){ toast('무엇을 내는지 적어 주세요'); return; }
+    var pday = parseInt(String(g('day')).replace(/[^0-9]/g,''), 10);
+    if(!pday || pday < 1 || pday > 31){ toast('매월 며칠인지 1~31 사이로 적어 주세요'); return; }
+    var pamt = parseInt(String(g('amount')).replace(/[^0-9]/g,''), 10);
+    if(!pamt){ toast('금액을 숫자로 적어 주세요'); return; }
+    var pkind = g('kind'); if(!PLAN_KIND[pkind]) pkind = 'life';
+    var peid = f.getAttribute('data-id');
+    var baseP = peid && items('planned')[peid] ? items('planned')[peid] : {};
+    put('planned', peid || newId(), Object.assign({}, baseP, {
+      name:pnm, day:pday, amount:pamt, kind:pkind, memo:g('memo')
+    }));
+    ui.form.planned = false; ui.formOpen = false; ui.edit.planned = null;
+    renderSheet();
+    toast((peid ? '고쳤어요' : '결제 예정에 담아 뒀어요') + ' · 매월 ' + pday + '일 ' + won(pamt) + '원');
     return;
   }
   if(kind === 'catminor'){
