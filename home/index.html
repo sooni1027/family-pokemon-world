@@ -416,6 +416,7 @@ body.open .pin,body.open .hint,body.open .summary,body.open .sooniro{filter:blur
 .ln-money .dot{color:#CFC2DD;}
 .ln-sub{font-size:11.2px;font-weight:680;color:#9C8DA8;margin:4px 0 0;line-height:1.55;}
 .ln-sub b{font-weight:830;color:#6C52C7;}
+.ln-src{display:inline-block;margin-left:6px;padding:2px 7px;border-radius:999px;background:#F1EAFB;color:#7B5CE6;font-size:10.2px;font-weight:800;}
 .ln-memo{font-size:11px;font-weight:660;color:#8C7EA0;margin:6px 0 0;background:#F8F4FD;border-radius:9px;padding:5px 9px;display:inline-block;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
 .ln-pay{margin:11px 0 0;border-top:1px dashed #EEE4FA;padding-top:10px;}
 .ln-link{display:flex;align-items:flex-start;gap:7px;font-size:11.3px;font-weight:740;color:#7B6A8E;line-height:1.45;margin:0 0 9px;cursor:pointer;}
@@ -1262,7 +1263,7 @@ body.kidopen{overflow:hidden;}
      /home/ledger/<id>        {date,item,amount,major,majorName,minor,minorName,pay,updatedAt}
      /home/ledgerCats         {v,list:[{key,name,color,minors:[{key,name}]}],updatedAt}
      /home/cards/<id>         {name,memo,updatedAt}   ※ 비어 있으면 기본 '우리카드' 한 장
-     /home/loans/<id>         {name,total,paid,amount,day,memo,lastPaid,links,updatedAt}
+     /home/loans/<id>         {name,total,paid,amount,day,memo,balance,lastPaid,links,updatedAt}   ※ balance 있으면 남은 원리금은 그값 우선
      /home/fridge/<id>        {name,place,exp,qty,opened,done,updatedAt}   ※ qty 없으면 1개, opened 없으면 미개봉
      /home/meds/<id>          {name,use,exp,amount,updatedAt}
      /home/pantry/<id>        {name,qty,unit,min,updatedAt}
@@ -2783,9 +2784,10 @@ function loanCalc(l){
   var amount = Math.max(0, Math.round(+l.amount || 0));
   var day = Math.min(31, Math.max(1, Math.round(+l.day || 1)));
   var paidThis = String(l.lastPaid || '') === payMonth();
+  var bal = Math.max(0, Math.round(+l.balance || 0));
   return {total:total, paid:paid, remain:remain, amount:amount, day:day, paidThis:paidThis,
     pct: total ? Math.min(100, Math.round(paid / total * 100)) : 0,
-    left: remain * amount,
+    left: bal > 0 ? bal : remain * amount, direct: bal > 0, balance: bal,
     maturity: loanMaturity(remain, paidThis)};
 }
 /* 남은 회차와 이번 달 납입 여부로 예상 만기를 계산 (납입은 이번 달부터 시작한다고 본다) */
@@ -2868,8 +2870,9 @@ function loanForm(x){
       '<label><span class="flbl">월 상환액(원)</span><input name="amount" inputmode="numeric" placeholder="예) 850000" value="' + esc(v('amount')) + '"></label>' +
       '<label><span class="flbl">매월 납입일</span><input name="day" inputmode="numeric" placeholder="예) 25" value="' + esc(v('day', 25)) + '"></label>' +
     '</div>' +
+    '<label><span class="flbl">남은 실제 잔액 (선택)</span><input name="balance" inputmode="numeric" placeholder="만기유예 등 있을 때만 입력" value="' + esc((+x.balance || 0) > 0 ? x.balance : '') + '"></label>' +
     '<label><span class="flbl">메모 (선택)</span><input name="memo" maxlength="40" placeholder="예) 국민은행 주거래 계좌" value="' + esc(x.memo || '') + '"></label>' +
-    '<div class="fnote">남은 회차·진행률·예상 만기는 저장하면 자동으로 계산해 둬요.</div>' +
+    '<div class="fnote">남은 회차·진행률·예상 만기는 저장하면 자동으로 계산해 둬요. 만기유예처럼 월 상환액×남은 회차와 실제 잔액이 다르면 <b>남은 실제 잔액</b>을 넣어 주세요.</div>' +
     '<div class="fbtns"><button type="button" class="btn b2" data-act="formcancel">취소</button>' +
     '<button type="submit" class="btn b1">' + (eid ? '고치기' : '저장') + '</button></div>' +
   '</form>';
@@ -2889,7 +2892,8 @@ function loanCard(l, c){
     '<div class="ln-bar"><i style="width:' + c.pct + '%"></i></div>' +
     '<div class="ln-money">월 <b>' + won(c.amount) + '</b>원 <span class="dot">·</span> 매월 ' + c.day + '일 납입</div>' +
     '<div class="ln-sub">' + (done ? '상환 완료 · 그동안 낸 상환액 <b>' + won(c.paid * c.amount) + '원</b>'
-      : '예상 만기 <b>' + c.maturity + '</b> · 남은 원리금 <b>' + won(c.left) + '원</b>') + '</div>' +
+      : '예상 만기 <b>' + c.maturity + '</b> · 남은 원리금 <b>' + won(c.left) + '원</b>' +
+        (c.direct ? '<span class="ln-src">직접 입력한 실제 잔액 기준</span>' : '')) + '</div>' +
     (l.memo ? '<div class="ln-memo">' + esc(l.memo) + '</div>' : '') +
     '<div class="ln-pay">' +
       (done
@@ -2904,10 +2908,10 @@ function loanCard(l, c){
 }
 function loansBody(){
   var ls = list('loans');
-  var calc = {}, sumMonth = 0, sumLeft = 0, doneThis = 0, active = 0;
+  var calc = {}, sumMonth = 0, sumLeft = 0, doneThis = 0, active = 0, anyDirect = false;
   ls.forEach(function(l){
     var c = loanCalc(l); calc[l.id] = c;
-    if(c.remain > 0){ active++; sumMonth += c.amount; sumLeft += c.left; if(c.paidThis) doneThis++; }
+    if(c.remain > 0){ active++; sumMonth += c.amount; sumLeft += c.left; if(c.paidThis) doneThis++; if(c.direct) anyDirect = true; }
   });
   var h = '<div class="lsum">' +
     '<div class="lsum-top">' +
@@ -2916,7 +2920,9 @@ function loansBody(){
     '</div>' +
     '<div class="lsum-cell all"><span>전체 남은 상환 원리금</span><b>' + won(sumLeft) + '<i>원</i></b></div>' +
     '<div class="lsum-note">' + (ls.length
-      ? '이번 달 납입 완료 <b>' + doneThis + '/' + active + '건</b> · 월 상환액 × 남은 회차로 계산했어요'
+      ? '이번 달 납입 완료 <b>' + doneThis + '/' + active + '건</b> · ' + (anyDirect
+          ? '월 상환액 × 남은 회차로 계산하고, <b>직접 입력한 실제 잔액</b>이 있으면 그 금액을 먼저 썼어요'
+          : '월 상환액 × 남은 회차로 계산했어요')
       : '대출을 넣으면 <b>이번 달 상환액</b>과 <b>남은 원리금</b>을 자동으로 계산해 둬요.') + '</div>' +
   '</div>';
   if(ui.form.loan){
@@ -3660,10 +3666,11 @@ document.addEventListener('submit', function(e){
     if(lamt < 1){ toast('월 상환액을 숫자로 적어 주세요'); return; }
     var lday = parseInt(String(g('day')).replace(/[^0-9]/g,''), 10) || 1;
     lday = Math.min(31, Math.max(1, lday));
+    var lbal = parseInt(String(g('balance')).replace(/[^0-9]/g,''), 10) || 0;
     var leid2 = f.getAttribute('data-id');
     var baseL = leid2 && items('loans')[leid2] ? items('loans')[leid2] : {};
     put('loans', leid2 || newId(), Object.assign({}, baseL, {
-      name:lnm, total:ltot, paid:lpaid, amount:lamt, day:lday, memo:g('memo')
+      name:lnm, total:ltot, paid:lpaid, amount:lamt, day:lday, memo:g('memo'), balance:lbal
     }));
     ui.form.loan = false; ui.formOpen = false; ui.edit.loan = null;
     renderSheet();
