@@ -332,6 +332,25 @@ body.open .pin,body.open .hint,body.open .summary,body.open .sooniro{filter:blur
 .chip.pbank{background:#E2F6EE;color:#1F7D67;}
 .chip.pcash{background:#FFF0DA;color:#A8690F;}
 .chip.pnone{background:#F3F0F7;color:#A291AE;font-weight:720;}
+/* ledger · 카드·계좌 탭 */
+.msum{background:linear-gradient(135deg,#FBF6FF,#FFF9F1);border:1px solid #F1E7FF;border-radius:20px;padding:14px 15px 12px;margin:0 0 12px;}
+.msum-top{display:flex;align-items:baseline;justify-content:space-between;gap:10px;}
+.msum-top span{font-size:11px;font-weight:760;color:#9C8DA8;}
+.msum-top b{font-size:21px;font-weight:860;color:#392C47;letter-spacing:-0.045em;white-space:nowrap;}
+.msum-top b i{font-style:normal;font-size:11.5px;font-weight:750;color:#8B7C99;margin-left:2px;}
+.msum-bar{display:flex;height:10px;border-radius:999px;background:#EFE7F9;overflow:hidden;margin:11px 0 9px;}
+.msum-bar i{display:block;height:100%;}
+.msum-foot{display:flex;align-items:center;gap:8px 10px;flex-wrap:wrap;}
+.msum-leg{flex:1 1 auto;display:flex;flex-wrap:wrap;gap:4px 11px;font-size:11px;font-weight:730;color:#8B7C99;}
+.msum-leg span{display:inline-flex;align-items:center;gap:5px;white-space:nowrap;font-variant-numeric:tabular-nums;}
+.msum-leg i{width:8px;height:8px;border-radius:50%;display:block;flex:0 0 auto;}
+.msum-cards{flex:0 0 auto;font-size:10.6px;font-weight:800;color:#6A4FD4;background:#EFE6FF;border-radius:999px;padding:5px 10px;}
+.mhead{display:flex;align-items:center;gap:6px;margin:14px 0 8px;}
+.mhead:first-of-type{margin-top:2px;}
+.mhead .me{font-size:14px;flex:0 0 auto;}
+.mhead h4{margin:0;font-size:12.8px;font-weight:840;color:#4A3A5C;letter-spacing:-0.02em;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+.mhead em{font-style:normal;font-size:11px;font-weight:720;color:#A291AE;white-space:nowrap;}
+.mhead .amt{margin-left:auto;font-size:13.5px;}
 .payrow{display:flex;gap:7px;margin:2px 0 0;}
 .paybtn{flex:1;padding:10px 4px;border-radius:13px;background:#fff;border:1px solid #E9DFF8;font-size:12.3px;font-weight:790;color:#8C7BA0;white-space:nowrap;}
 .paybtn.card.on{background:#6E56D8;border-color:#6E56D8;color:#fff;box-shadow:0 12px 22px -16px rgba(90,60,190,.95);}
@@ -384,10 +403,16 @@ body.open .pin,body.open .hint,body.open .summary,body.open .sooniro{filter:blur
 
 /* ledger · 대출 현황 */
 .ltabs{display:flex;gap:5px;background:#F3ECFA;border:1px solid #EDE3FA;border-radius:15px;padding:4px;margin:2px 0 13px;}
-.ltab{flex:1;display:flex;align-items:center;justify-content:center;gap:5px;padding:9px 6px;border-radius:11px;font-size:12.4px;font-weight:820;color:#9A8AA9;letter-spacing:-0.03em;white-space:nowrap;transition:background .15s ease,color .15s ease;}
+.ltab{flex:1 1 0;min-width:0;display:flex;align-items:center;justify-content:center;gap:4px;padding:9px 5px;border-radius:11px;font-size:12.2px;font-weight:820;color:#9A8AA9;letter-spacing:-0.04em;white-space:nowrap;transition:background .15s ease,color .15s ease;}
 .ltab.on{background:#fff;color:#5B3FD0;box-shadow:0 8px 16px -13px rgba(80,55,170,.95);}
-.ltab .n{min-width:17px;height:17px;padding:0 5px;border-radius:999px;background:#E9DFFB;color:#6A4FD4;font-size:10px;font-weight:850;display:inline-grid;place-items:center;}
+.ltab .n{min-width:16px;height:16px;padding:0 4px;border-radius:999px;background:#E9DFFB;color:#6A4FD4;font-size:9.6px;font-weight:850;display:inline-grid;place-items:center;}
 .ltab.on .n{background:#6A4FD4;color:#fff;}
+/* 390px·360px 폰에서도 3개 탭이 한 줄에 들어가게 (글자만 살짝 줄인다) */
+@media (max-width:400px){
+  .ltabs{gap:4px;padding:3px;}
+  .ltab{font-size:11.3px;padding:8px 3px;gap:3px;letter-spacing:-0.05em;}
+  .ltab .n{min-width:14px;height:14px;font-size:9px;padding:0 3px;}
+}
 .lsum{background:linear-gradient(135deg,#F7F2FF,#FFF8F0);border:1px solid #EFE5FF;border-radius:20px;padding:14px 15px 13px;margin:0 0 12px;}
 .lsum-top{display:grid;grid-template-columns:1fr 1fr;gap:10px;}
 .lsum-cell{min-width:0;}
@@ -1373,7 +1398,7 @@ var lastSync = '';
 var pulling = false;
 var writeTs = {};   /* 'coll/id' → 방금 내가 쓴 시각 (늦게 도착한 옛 스냅샷을 무시) */
 var ui = {
-  room:null, tab:{schedule:'today', ledger:'spend'}, month:'', filter:{fridge:'all', ledger:{pay:'all',major:'all',card:'all'}},
+  room:null, tab:{schedule:'today', ledger:'spend'}, month:'', filter:{fridge:'all', ledger:{pay:'all',major:'all',card:'all',method:'all'}},
   form:{schedule:false,ledger:false,loan:false,fridge:false,meds:false,pantry:false,travel:false,travelcheck:false},
   edit:{meds:null,pantry:null,fridge:null,ledger:null,loan:null}, budgetEdit:false, showDone:false, catsEdit:false, cardsEdit:false,
   hideNote:{}, formOpen:false, busy:false, loanLink:{}
@@ -1935,14 +1960,25 @@ function cycleSooniMode(){
     : '지금 시각에 맞는 ' + SOONI_LABEL[sooniMode()] + ' 모습으로 돌아왔어요');
 }
 
-/* 알림 — 미납 · 창고 부족 · 냉장고 임박 · 주말 행사 · 캡슐 */
+/* 알림 — 대출 납입일 · 창고 부족 · 냉장고 임박 · 주말 행사 · 캡슐 */
+/* 납입일이 된 대출만 알린다 (납입일이 오기 전에는 조용히) */
+function loanDueList(){
+  var d = +(today().slice(8,10));
+  return list('loans').filter(function(l){
+    var c = loanCalc(l);
+    return c.remain > 0 && !c.paidThis && d >= c.day;
+  });
+}
 function sooniAlertRows(){
   var out = [];
-  var lns = list('loans').filter(function(l){ return loanCalc(l).remain > 0; });
-  var unpaid = lns.filter(function(l){ return !loanCalc(l).paidThis; });
-  if(unpaid.length){
-    out.push({e:'🏦', cls:'amb', room:'ledger', tab:'loan', t:'대출 이번 달 ' + unpaid.length + '건 미납',
-      s: unpaid.map(function(l){ return esc(l.name || '대출'); }).join(' · ') + ' — 이번 달 납입을 확인해 주세요'});
+  var due = loanDueList();
+  if(due.length){
+    var dd = +(today().slice(8,10));
+    var isToday = due.some(function(l){ return loanCalc(l).day === dd; });
+    out.push({e:'🏦', cls:'amb', room:'ledger', tab:'loan',
+      t: isToday ? '오늘은 대출 납입일이에요' : '대출 납입일이 지났어요',
+      s: due.map(function(l){ return esc(l.name || '대출') + ' ' + loanCalc(l).day + '일'; }).join(' · ') +
+        ' — 입금했으면 납입 완료를 눌러 주세요'});
   }
   var low = pantryLow();
   if(low.length){
@@ -1967,8 +2003,7 @@ function sooniAlertRows(){
   return out;
 }
 function sooniAlertCount(){
-  var unpaid = list('loans').filter(function(l){ var c = loanCalc(l); return c.remain > 0 && !c.paidThis; }).length;
-  return unpaid + pantryLow().length + fridgeSoon().length;
+  return loanDueList().length + pantryLow().length + fridgeSoon().length;
 }
 function alertsBody(){
   var n = sooniAlertCount();
@@ -2021,15 +2056,8 @@ function renderSooniBar(){
   /* 냉장고 */
   var fs = fridgeSoon();
   setBar('sb-fridge', fs.length ? '임박 ' + fsum(fs) : '정상', fs.length ? 'hot' : 'good');
-  /* 가계부 — 미납이 있으면 대출 현황 탭으로 */
-  var lns = list('loans').filter(function(l){ return loanCalc(l).remain > 0; });
-  var unpaid = lns.filter(function(l){ return !loanCalc(l).paidThis; }).length;
-  var cell = document.querySelector('.sr-cell[data-room="ledger"]');
-  if(cell){
-    if(unpaid) cell.setAttribute('data-ltab', 'loan');
-    else cell.removeAttribute('data-ltab');
-  }
-  setBar('sb-ledger', unpaid ? '미납 ' + unpaid : man(monthTotal()), unpaid ? 'hot' : '');
+  /* 가계부 — 이번 달 지출 요약 */
+  setBar('sb-ledger', man(monthTotal()), '');
   /* 알림 */
   var n = sooniAlertCount();
   setBar('sb-alerts', n ? n + '건' : '체크 중', n ? 'warm' : 'good');
@@ -2110,6 +2138,9 @@ function subFor(room){
       return '대출 ' + lns.length + '건 · 이번 달 상환 ' + won(sm) + '원 · 남은 원리금 ' + won(sl) + '원';
     }
     var m = monthKey().split('-');
+    if(ui.tab.ledger === 'method'){
+      return m[0] + '년 ' + (+m[1]) + '월 · 결제수단 ' + methodGroups(monthRows()).length + '종 · ' + won(monthTotal()) + '원';
+    }
     return m[0] + '년 ' + (+m[1]) + '월 · 지출 ' + monthRows().length + '건 · ' + won(monthTotal()) + '원';
   }
   if(room === 'fridge'){
@@ -2610,16 +2641,18 @@ function cardsEditorBody(){
   return h;
 }
 function ledgerTabs(){
-  var n = list('loans').length;
+  var n = list('loans').length, t = ui.tab.ledger;
   return '<div class="ltabs">' +
-    '<button type="button" class="ltab' + (ui.tab.ledger !== 'loan' ? ' on' : '') + '" data-act="ltab" data-v="spend">📒 지출 내역</button>' +
-    '<button type="button" class="ltab' + (ui.tab.ledger === 'loan' ? ' on' : '') + '" data-act="ltab" data-v="loan">🏦 대출 현황' + (n ? '<span class="n">' + n + '</span>' : '') + '</button>' +
+    '<button type="button" class="ltab' + (t === 'spend' ? ' on' : '') + '" data-act="ltab" data-v="spend">📒 지출 내역</button>' +
+    '<button type="button" class="ltab' + (t === 'method' ? ' on' : '') + '" data-act="ltab" data-v="method">💳 카드·계좌</button>' +
+    '<button type="button" class="ltab' + (t === 'loan' ? ' on' : '') + '" data-act="ltab" data-v="loan">🏦 대출' + (n ? '<span class="n">' + n + '</span>' : '') + '</button>' +
   '</div>';
 }
 function ledgerBody(){
   if(ui.catsEdit) return catsEditorBody();
   if(ui.cardsEdit) return cardsEditorBody();
   if(ui.tab.ledger === 'loan') return ledgerTabs() + loansBody();
+  if(ui.tab.ledger === 'method') return methodBody();
   var m = monthKey(), sp = m.split('-');
   var all = monthRows().sort(function(a,b){
     return (String(b.date || '')).localeCompare(String(a.date || '')) || ((+b.updatedAt || 0) - (+a.updatedAt || 0));
@@ -2771,6 +2804,113 @@ function ledgerBody(){
       h += '<div class="list">' + shown.map(ledgerRow).join('') + '</div>';
     }
   }
+  return h;
+}
+
+/* ---------------- ledger · 카드·계좌(결제수단)별 ---------------- */
+/* 이번 달 지출을 결제수단별로 묶는다 — 카드(등록 순) → 카드 미지정 → 계좌 → 현금 → 결제수단 미정 */
+function methodGroups(rows){
+  var gs = cards().map(function(c){ return {key:'c:' + c.id, e:'💳', name:c.name, color:'#6E56D8', rows:[]}; });
+  var gNone = {key:'cnone', e:'💳', name:'카드 미지정', color:'#A99BC4', rows:[]};
+  var gBank = {key:'bank', e:'🏦', name:'계좌', color:'#2C8E76', rows:[]};
+  var gCash = {key:'cash', e:'💵', name:'현금', color:'#C4801C', rows:[]};
+  var gUn   = {key:'unset', e:'❔', name:'결제수단 미정', color:'#C6B9D4', rows:[]};
+  var byCard = {};
+  gs.forEach(function(g){ byCard[g.key.slice(2)] = g; });
+  rows.forEach(function(x){
+    var k = payKey(x);
+    if(k === 'card'){
+      var c = cardOf(x);
+      ((c && c.id && byCard[c.id]) ? byCard[c.id] : gNone).rows.push(x);
+    }else if(k === 'bank') gBank.rows.push(x);
+    else if(k === 'cash') gCash.rows.push(x);
+    else gUn.rows.push(x);
+  });
+  var out = gs.concat([gNone, gBank, gCash, gUn]).filter(function(g){ return g.rows.length; });
+  out.forEach(function(g){
+    g.total = g.rows.reduce(function(s,x){ return s + (+x.amount || 0); }, 0);
+  });
+  return out;
+}
+/* 결제수단별 목록의 한 줄 — 결제수단은 그룹 이름으로 이미 보이니 빼고 날짜·분류·금액만 */
+function methodRow(x){
+  var c = itemCat(x);
+  var badge = '<span class="chip pcat" style="background:' + c.color + '1C;color:' + c.color + '">' +
+    esc(c.mname) + (c.miname ? ' › ' + esc(c.miname) : '') + '</span>';
+  return '<div class="item">' +
+    '<div class="r-main"><div class="r-t">' + esc(x.item || '(내용 없음)') + '</div>' +
+      '<div class="r-s">' + esc(shortDate(x.date)) + ' · ' + badge +
+      (x.sample ? ' <span class="chip sample">예시</span>' : '') + '</div></div>' +
+    '<div class="amt">' + won(x.amount) + '<span>원</span></div>' +
+    '<div class="racts">' +
+      '<button type="button" class="ib" data-act="ledit" data-id="' + x.id + '" aria-label="수정">✎</button>' +
+      '<button type="button" class="ib del" data-act="del" data-coll="ledger" data-id="' + x.id + '" aria-label="삭제">✕</button>' +
+    '</div></div>';
+}
+function methodBody(){
+  var m = monthKey(), sp = m.split('-');
+  var all = monthRows().sort(function(a,b){
+    return (String(b.date || '')).localeCompare(String(a.date || '')) || ((+b.updatedAt || 0) - (+a.updatedAt || 0));
+  });
+  var groups = methodGroups(all);
+  var total = all.reduce(function(s,x){ return s + (+x.amount || 0); }, 0);
+  var sum = {card:0, bank:0, cash:0, unset:0};
+  all.forEach(function(x){ var k = payKey(x) || 'unset'; sum[k] += (+x.amount || 0); });
+  var fl = ui.filter.ledger.method || 'all';
+
+  var h = ledgerTabs() + '<div class="mbar">' +
+    '<button type="button" data-act="month" data-d="-1" aria-label="이전 달">‹</button>' +
+    '<div class="mlbl">' + sp[0] + '년 ' + (+sp[1]) + '월</div>' +
+    '<button type="button" data-act="month" data-d="1" aria-label="다음 달">›</button>' +
+  '</div>';
+
+  /* 지출 적기·고치기 — 이 탭에서도 폼이 바로 열린다 */
+  if(ui.form.ledger){
+    var fsrc = ui.edit.ledger && items('ledger')[ui.edit.ledger];
+    var fed = fsrc ? Object.assign({id:ui.edit.ledger}, fsrc) : null;
+    if(fed && !fed.major){ var fic = itemCat(fed); fed.major = fic.mkey; fed.minor = fic.mik; }
+    h += ledgerForm(fed || {});
+  }
+
+  var segs = [
+    {v:sum.card, color:'#6E56D8'}, {v:sum.bank, color:'#2C8E76'},
+    {v:sum.cash, color:'#C4801C'}, {v:sum.unset, color:'#C6B9D4'}
+  ].filter(function(s){ return s.v > 0; });
+  var leg = [['💳','카드',sum.card,'#6E56D8'], ['🏦','계좌',sum.bank,'#2C8E76'], ['💵','현금',sum.cash,'#C4801C']];
+  if(sum.unset) leg.push(['❔','미정',sum.unset,'#C6B9D4']);
+  h += '<div class="msum">' +
+    '<div class="msum-top"><span>이번 달 지출</span><b>' + won(total) + '<i>원</i></b></div>' +
+    '<div class="msum-bar">' + segs.map(function(s){
+      return '<i style="width:' + (s.v / (total || 1) * 100).toFixed(2) + '%;background:' + s.color + '"></i>';
+    }).join('') + '</div>' +
+    '<div class="msum-foot"><div class="msum-leg">' + leg.map(function(t){
+      return '<span><i style="background:' + t[3] + '"></i>' + t[0] + ' ' + t[1] + ' ' + won(t[2]) + '원</span>';
+    }).join('') + '</div>' +
+    '<button type="button" class="msum-cards" data-act="cards">⚙️ 카드 관리</button></div></div>';
+
+  if(!all.length){
+    h += emptyBox('🧾', '이 달에 적은 지출이 없어요', '영수증을 순이에게 보내도 되고, 아래 <b>+ 지출 추가</b>로 직접 적어도 돼요.');
+    return h;
+  }
+
+  h += '<div class="chips ledger">' +
+    '<button type="button" class="fchip' + (fl === 'all' ? ' on' : '') + '" data-act="lsmethod" data-v="all">전체<span class="n">' + all.length + '</span></button>' +
+    groups.map(function(g){
+      return '<button type="button" class="fchip' + (fl === g.key ? ' on' : '') + '" data-act="lsmethod" data-v="' + esc(g.key) + '">' +
+        g.e + ' ' + esc(g.name) + '<span class="n">' + g.rows.length + '</span></button>';
+    }).join('') + '</div>';
+
+  var shown = groups.filter(function(g){ return fl === 'all' || g.key === fl; });
+  if(!shown.length){
+    h += emptyBox('🔍', '이 결제수단에 맞는 지출이 없어요', '위에서 <b>전체</b>를 누르면 다 보여요.');
+    return h;
+  }
+  shown.forEach(function(g){
+    h += '<div class="mhead"><span class="me">' + g.e + '</span><h4>' + esc(g.name) + '</h4><em>' + g.rows.length + '건</em>' +
+      '<span class="amt">' + won(g.total) + '<span>원</span></span></div>' +
+      '<div class="list">' + g.rows.map(methodRow).join('') + '</div>';
+  });
+  h += sampleNote('ledger');
   return h;
 }
 
@@ -3355,6 +3495,11 @@ document.addEventListener('click', function(e){
     ui.filter.ledger.card = (ui.filter.ledger.card === cdv ? 'all' : cdv);
     ui.formOpen = false; renderSheet(); return;
   }
+  if(act === 'lsmethod'){
+    var mv = el.getAttribute('data-v') || 'all';
+    ui.filter.ledger.method = (ui.filter.ledger.method === mv ? 'all' : mv);
+    ui.formOpen = false; renderSheet(); return;
+  }
   if(act === 'lsmajor'){
     if(ui.form.ledger) return;
     var cv = el.getAttribute('data-v');
@@ -3453,6 +3598,8 @@ document.addEventListener('click', function(e){
     var lid = el.getAttribute('data-id');
     if(!items('ledger')[lid]) return;
     ui.edit.ledger = lid;
+    ui.tab.ledger = 'spend';            /* 고치기는 지출 내역 탭에서 연다 */
+    ui.catsEdit = false; ui.cardsEdit = false;
     Object.keys(ui.form).forEach(function(k){ ui.form[k] = false; });
     ui.form.ledger = true; ui.formOpen = true;
     renderSheet();
