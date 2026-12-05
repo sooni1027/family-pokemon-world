@@ -942,7 +942,7 @@ body.kidopen{overflow:hidden;}
 .cookiegift .cg-note{margin-top:8px;font-size:10px;font-weight:660;color:#a98446;text-align:center;line-height:1.45;}
 .cookiegift .cg-note b{color:#8a4d00}
 
-/* ================= 💵 주간 직업 용돈 (1,000원) ================= */
+/* ================= 💵 주간 직업 용돈 (2,000원) ================= */
 .allowcard{
   position:relative;width:auto;border-radius:22px;overflow:hidden;color:#4a3212;
   background:linear-gradient(165deg,#fffdf3 0%,#fff6d9 52%,#ffeab9 100%);
@@ -1092,11 +1092,11 @@ body.kidopen{overflow:hidden;}
     </div>
   </section>
 
-  <section class="allowcard" id="allowCard" aria-label="주간 직업 용돈 1,000원">
+  <section class="allowcard" id="allowCard" aria-label="주간 직업 용돈 2,000원">
     <button type="button" class="al-head" id="alHead" aria-expanded="true">
       <span class="al-ico" aria-hidden="true">💵</span>
       <span class="al-ht">
-        <span class="al-name">주간 직업 용돈 (1,000원)</span>
+        <span class="al-name">주간 직업 용돈 (2,000원)</span>
         <span class="al-mini" id="alMini">은우 확인 중 · 승우 확인 중</span>
       </span>
       <span class="al-week" id="alWeek">이번 주</span>
@@ -1106,7 +1106,7 @@ body.kidopen{overflow:hidden;}
       <div class="al-rows" id="alRows">
         <div class="al-empty">직업 도장을 불러오는 중…</div>
       </div>
-      <div class="al-note">일~토 한 주에 <b>직업 도장 5일</b>이면 1,000원 · 여기서 지급하면 아이 화면 지폐가 바로 <b>지급 완료 ✓</b>로 바뀌어요</div>
+      <div class="al-note">일~토 한 주에 <b>직업 도장 5일</b>이면 2,000원 · 여기서 지급하면 아이 화면 지폐가 바로 <b>지급 완료 ✓</b>로 바뀌어요</div>
     </div>
   </section>
 
@@ -4627,7 +4627,7 @@ function cgSend(type){
   window.addEventListener('focus', cgPull);
 })();
 
-/* ================= 💵 주간 직업 용돈 (1,000원) =================
+/* ================= 💵 주간 직업 용돈 (2,000원) =================
    /allowance/{eunwoo|seungwoo} = { weekKey, count, days, paid, paidAt, updatedAt }
    · 아이 화면이 직업 도장이 바뀔 때마다 이 값을 올려 둔다 (아이 화면은 6초마다 확인)
    · 여기서 '지급 완료'를 누르면 paid:true, paidAt:now 로 저장 → 아이 화면 지폐가 6초 안에 '지급 완료 ✓'
@@ -4637,7 +4637,7 @@ var ALB = 'https://family-pokemon-default-rtdb.firebaseio.com/allowance';
 var AL_NAME = {eunwoo:'은우', seungwoo:'승우'};
 var AL_EMOJI = {eunwoo:'🧒', seungwoo:'👦'};
 var AL_KIDS = ['eunwoo','seungwoo'];
-var AL_NEED = 5, AL_MONEY = 1000;
+var AL_NEED = 5, AL_MONEY = 2000;   /* 주간 직업 5일 달성 용돈 (2026-12-05 1,000 → 2,000) */
 var AL_DOW = ['일','월','화','수','목','금','토'];
 var AL = {data:{eunwoo:null, seungwoo:null}, loaded:false, err:false, busy:''};
 var AL_TODAY = null;   /* 검증용 시각 고정 (window.__alNow) — 보통은 기기 시계를 따른다 */
@@ -4771,7 +4771,7 @@ function alSetPaid(k, on){
     .then(function(){
       AL.busy = '';
       if(on){
-        toast('💵 ' + AL_NAME[k] + ' 이번 주 용돈 1,000원 지급 완료! 아이 화면에도 6초 안에 보여요');
+        toast('💵 ' + AL_NAME[k] + ' 이번 주 용돈 ' + AL_MONEY.toLocaleString('ko-KR') + '원 지급 완료! 아이 화면에도 6초 안에 보여요');
       } else {
         toast('💵 ' + AL_NAME[k] + ' 지급을 취소했어요 · 아이 화면에 다시 지폐가 나타나요');
       }
