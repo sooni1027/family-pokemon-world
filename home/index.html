@@ -178,6 +178,63 @@ h1{margin:4px 0 0;font-size:25px;font-weight:840;letter-spacing:-0.045em;line-he
 .hint .h-ic svg{width:11px;height:11px;fill:none;stroke:#8A6FE0;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;}
 .hint b{font-weight:780;color:#7A5FD8;}
 
+/* ================= 🔖 스크랩함 ================= */
+.scrapbar{
+  position:absolute;z-index:5;left:50%;bottom:8px;transform:translateX(-50%);
+  display:flex;align-items:center;gap:11px;width:min(760px,calc(100vw - 76px));
+  padding:8px 14px 8px 9px;border-radius:19px;text-align:left;
+  background:rgba(255,255,255,.965);border:1px solid #fff;
+  box-shadow:0 3px 4px rgba(60,45,80,.05),0 22px 40px -22px rgba(60,45,80,.6);
+  transition:transform .12s ease,box-shadow .12s ease;
+}
+.scrapbar::before{
+  content:"";position:absolute;inset:-10px;border-radius:28px;z-index:-1;
+  background:radial-gradient(closest-side,rgba(255,255,255,.72),rgba(255,255,255,0));
+}
+.scrapbar:active{transform:translateX(-50%) scale(.99);box-shadow:0 3px 4px rgba(60,45,80,.05),0 12px 22px -16px rgba(60,45,80,.6);}
+.scrapbar .sb-ico{
+  width:38px;height:38px;border-radius:13px;flex:0 0 auto;display:grid;place-items:center;
+  font-size:18px;background:linear-gradient(150deg,#EAF8F2,#D2EEE2);box-shadow:inset 0 1px 0 rgba(255,255,255,.8);
+}
+.scrapbar .sb-tx{min-width:0;display:flex;flex-direction:column;gap:3px;flex:1 1 auto;}
+.scrapbar .sb-nm{font-size:13.8px;font-weight:830;letter-spacing:-0.035em;color:#392C47;white-space:nowrap;}
+.scrapbar .sb-mini{font-size:11.6px;font-weight:640;color:#8B7C99;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;letter-spacing:-0.015em;}
+.scrapbar .sb-mini b{font-weight:820;color:#5C4B6C;}
+.scrapbar .sb-more{font-size:10.8px;font-weight:800;color:#6A4FD4;background:#F1EAFB;border-radius:999px;padding:5px 10px;white-space:nowrap;flex:0 0 auto;}
+body.open .scrapbar{filter:blur(1.5px);opacity:.5;}
+
+/* 🔖 스크랩함 시트 */
+.scsearch{display:flex;align-items:center;gap:8px;background:#fff;border:1px solid #E6DBF7;border-radius:14px;padding:0 10px;margin:0 0 9px;}
+.scsearch input{border:0;background:transparent;padding:10px 0;font-size:13.5px;font-weight:650;}
+.scsearch input:focus{box-shadow:none;border-color:transparent;}
+.scsearch .scsi{font-size:13.5px;flex:0 0 auto;opacity:.65;}
+.scsearch .scx{flex:0 0 auto;font-size:12px;color:#B5A4C9;padding:4px 2px;}
+.scchips{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 12px;align-items:center;}
+.scchips .fchip{font-size:11.1px;padding:6px 10px;letter-spacing:-0.02em;}
+.scchips .fchip b{font-weight:860;margin-left:3px;opacity:.8;font-variant-numeric:tabular-nums;}
+.scchips .scadd{padding:6px 10px;border-radius:999px;background:#fff;border:1px dashed #D9C9F6;color:#7B5CE6;font-size:10.9px;font-weight:800;white-space:nowrap;}
+.scard{background:#fff;border:1px solid #EEE4FB;border-radius:16px;padding:11px 12px;display:flex;flex-direction:column;gap:5px;margin-bottom:8px;}
+.scard .sc-top{display:flex;align-items:center;gap:6px;flex-wrap:wrap;}
+.scbadge{font-size:10.4px;font-weight:820;padding:3px 8px;border-radius:999px;white-space:nowrap;letter-spacing:-0.02em;}
+.scard .sc-dom{font-size:10.3px;font-weight:700;color:#A291AE;margin-left:auto;max-width:46%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.sc-t{font-size:13.8px;font-weight:780;color:#392C47;line-height:1.35;letter-spacing:-0.02em;word-break:break-word;}
+.sc-m{font-size:11.6px;font-weight:600;color:#8B7C99;line-height:1.45;word-break:break-word;}
+.sc-foot{display:flex;align-items:center;gap:6px;margin-top:2px;}
+.sc-date{font-size:10.5px;font-weight:700;color:#B0A3BD;margin-right:auto;font-variant-numeric:tabular-nums;}
+.sclink{font-size:10.8px;font-weight:830;color:#1B7F63;background:#E7F7F0;border-radius:999px;padding:5px 10px;text-decoration:none;white-space:nowrap;}
+.sclink:active{background:#D8F0E6;}
+.scib{width:27px;height:27px;border-radius:50%;background:#F2EAFB;color:#A28FBD;display:grid;place-items:center;font-size:11.5px;font-weight:800;flex:0 0 auto;}
+.scib:active{background:#E8DCF8;}
+.scib.del{color:#C9A9C1;}
+.sc-sug{display:flex;align-items:center;gap:5px;background:#F3FBFF;border:1px dashed #C9E6F4;color:#3B7BA6;font-size:11.1px;font-weight:640;padding:8px 10px;border-radius:11px;line-height:1.45;word-break:keep-all;}
+.sc-sug[hidden]{display:none;}
+.sc-sug b{font-weight:840;color:#256B96;}
+.sc-flbl i{font-style:normal;font-weight:700;color:#B4A6C0;}
+.sc-empty{background:#FBF7FF;border:1px dashed #E2D5F7;border-radius:16px;padding:16px 14px;text-align:center;color:#8B7C99;font-size:11.8px;font-weight:640;line-height:1.6;}
+.sc-empty .sce{font-size:26px;display:block;margin-bottom:6px;}
+.sc-empty b{color:#6A4FD4;font-weight:830;}
+.sc-note{font-size:10.6px;font-weight:620;color:#A291AE;line-height:1.5;padding:2px 4px 10px;}
+
 /* ================= sheet ================= */
 body.open{overflow:hidden;}
 .sheetwrap{
@@ -852,6 +909,21 @@ body.open #toast{bottom:104px;}
   .p-trip{--x:25.5%;--y:72%;}
   .p-aid{--x:75.5%;--y:74%;}
 
+  .scrapbar{
+    position:relative;left:auto;bottom:auto;transform:none;
+    width:auto;margin:8px 14px 0;padding:9px 12px 9px 9px;border-radius:18px;
+    box-shadow:0 2px 3px rgba(60,45,80,.05),0 16px 26px -18px rgba(60,45,80,.55);
+  }
+  .scrapbar::before{inset:-7px;border-radius:24px;}
+  .scrapbar:active{transform:scale(.99);}
+  .scrapbar .sb-ico{width:36px;height:36px;border-radius:12px;font-size:17px;}
+  .scrapbar .sb-nm{font-size:12.4px;}
+  .scrapbar .sb-mini{font-size:10.4px;}
+  .scrapbar .sb-more{font-size:9.8px;padding:4px 8px;}
+  .scard{padding:10px;}
+  .sc-t{font-size:13.2px;}
+  .scchips .fchip{font-size:10.6px;padding:6px 9px;}
+
   .hint{
     position:static;left:0;top:0;margin:18px 0 26px;padding:0 20px;
     justify-content:center;font-size:10px;gap:6px;color:#B09FB9;white-space:normal;text-align:center;
@@ -1484,6 +1556,15 @@ body.kidopen{overflow:hidden;}
     </button>
   </div>
 
+  <button type="button" class="scrapbar" data-act="open" data-room="scraps" aria-label="🔖 스크랩함 열기">
+    <span class="sb-ico" aria-hidden="true">🔖</span>
+    <span class="sb-tx">
+      <span class="sb-nm">스크랩함</span>
+      <span class="sb-mini" id="scrapMini">불러오는 중…</span>
+    </span>
+    <span class="sb-more">모두 보기 ›</span>
+  </button>
+
   <div class="hint">
     <div class="h-ic"><svg viewBox="0 0 24 24"><path d="M8 3.5h8a2 2 0 0 1 2 2V19a1.5 1.5 0 0 1-1.5 1.5h-9A1.5 1.5 0 0 1 6 19V5.5a2 2 0 0 1 2-2Z"/><path d="M10 8h4"/></svg></div>
     <span>영수증·음식 사진은 <b>순이에게 톡</b>으로 보내면 알아서 정리해 둬요</span>
@@ -1523,6 +1604,8 @@ body.kidopen{overflow:hidden;}
      /home/filters/<id>       {name,cat,lastDate,cycleMonths,stock,memo,updatedAt}   ※ 🫧 필터 관리 (방마다·기기마다 따로 등록)
      /home/travel/events/<id> {title,date,place,note,tag,updatedAt}
      /home/travel/checks/<id> {text,done,updatedAt}
+     /home/scraps/<id>        {url,title,cat,memo,createdAt,updatedAt}   ※ 🔖 스크랩함
+     /home/scrapCats          {v,list:[{key,name,em}],updatedAt}        ※ 비어 있으면 기본 6주제
      /home/school             {checks:{<항목id>:true}, prepDate, memo, updatedAt}   ※ 🎒 은우 입학 (가계부처럼 한 덩어리로 저장)
      /home/budget             {amount,updatedAt}
      /home/meta               {seeded,seededAt,v}
@@ -1614,13 +1697,14 @@ var MED_AMT = { enough:{n:'충분',c:'q-good'}, some:{n:'보통',c:'q-mid'}, low
 var TRIP_TAG = { trip:'나들이', event:'행사', travel:'여행' };
 
 /* ---------------- state ---------------- */
-var ALL = ['schedule','ledger','loans','fridge','meds','pantry','filters','cards','planned','travel.events','travel.checks'];
+var ALL = ['schedule','ledger','loans','fridge','meds','pantry','filters','cards','planned','travel.events','travel.checks','scraps'];
 var S = {
   schedule:{}, ledger:{}, loans:{}, fridge:{}, meds:{}, pantry:{}, filters:{}, cards:{}, planned:{},
-  travel:{events:{},checks:{}},
+  travel:{events:{},checks:{}}, scraps:{},
   school:{checks:{}, prepDate:'', memo:'', updatedAt:0},
   budget:{amount:800000,updatedAt:0},
   ledgerCats:{v:1,list:[],updatedAt:0},
+  scrapCats:{v:1,list:[],updatedAt:0},
   meta:{},
   briefing:null
 };
@@ -1630,13 +1714,22 @@ var pulling = false;
 var writeTs = {};   /* 'coll/id' → 방금 내가 쓴 시각 (늦게 도착한 옛 스냅샷을 무시) */
 var ui = {
   room:null, tab:{schedule:'today', ledger:'spend', sched:'list', pantry:'stock'}, month:'', filter:{fridge:'all', ledger:{pay:'all',major:'all',card:'all',method:'all'}},
-  form:{schedule:false,ledger:false,loan:false,fridge:false,meds:false,pantry:false,filter:false,travel:false,travelcheck:false,planned:false},
-  edit:{meds:null,pantry:null,filter:null,fridge:null,ledger:null,loan:null,planned:null}, budgetEdit:false, showDone:false, catsEdit:false, cardsEdit:false, plannedView:false,
+  form:{schedule:false,ledger:false,loan:false,fridge:false,meds:false,pantry:false,filter:false,travel:false,travelcheck:false,planned:false,scrap:false,scrapcat:false},
+  edit:{meds:null,pantry:null,filter:null,fridge:null,ledger:null,loan:null,planned:null,scrap:null}, budgetEdit:false, showDone:false, catsEdit:false, cardsEdit:false, plannedView:false,
+  scrapQ:'', scrapCat:'all',
   pfill:null, hideNote:{}, formOpen:false, busy:false, loanLink:{}, schoolClosed:{}
 };
 
 function blankState(){
-  return {schedule:{},ledger:{},loans:{},fridge:{},meds:{},pantry:{},filters:{},cards:{},planned:{},travel:{events:{},checks:{}},school:{checks:{},prepDate:'',memo:'',updatedAt:0},budget:{amount:800000,updatedAt:0},ledgerCats:{v:1,list:[],updatedAt:0},meta:{},briefing:null};
+  return {schedule:{},ledger:{},loans:{},fridge:{},meds:{},pantry:{},filters:{},cards:{},planned:{},travel:{events:{},checks:{}},scraps:{},school:{checks:{},prepDate:'',memo:'',updatedAt:0},budget:{amount:800000,updatedAt:0},ledgerCats:{v:1,list:[],updatedAt:0},scrapCats:{v:1,list:[],updatedAt:0},meta:{},briefing:null};
+}
+/* 🔖 스크랩함 — 주제 목록(기본 6가지 + 직접 추가한 주제) */
+function normScrapCats(v){
+  v = obj(v);
+  var l = Array.isArray(v.list) ? v.list.filter(function(c){ return c && c.key && c.name; }).map(function(c){
+    return {key:String(c.key), name:String(c.name), em:String(c.em || '')};
+  }) : [];
+  return {v:1, list:l, updatedAt:+v.updatedAt||0};
 }
 /* 🎒 은우 입학 — 체크 상태 · 예비소집일 · 준비물 메모를 한 덩어리로 */
 function normSchool(v){
@@ -1658,6 +1751,8 @@ function normalize(raw){
   o.fridge = clean(raw.fridge); o.meds = clean(raw.meds); o.pantry = clean(raw.pantry);
   o.filters = clean(raw.filters);
   o.cards = clean(raw.cards); o.planned = clean(raw.planned);
+  o.scraps = clean(raw.scraps);
+  o.scrapCats = normScrapCats(raw.scrapCats);
   var tr = obj(raw.travel);
   o.travel.events = clean(tr.events); o.travel.checks = clean(tr.checks);
   o.school = normSchool(raw.school);
@@ -1839,6 +1934,10 @@ function mergeRemote(raw, t0){
   if(ps && ps.body) S.school = ps.body;
   else if(fresh('school/s')){ /* 내가 방금 바꿨다 */ }
   else if(r.school && (+r.school.updatedAt||0) >= (+S.school.updatedAt||0)) S.school = r.school;
+  var psc = pendingFor('scrapCats','');
+  if(psc && psc.body) S.scrapCats = psc.body;
+  else if(fresh('scrapCats/')){ /* 내가 방금 바꿨다 */ }
+  else if(r.scrapCats && (+r.scrapCats.updatedAt||0) >= (+S.scrapCats.updatedAt||0)) S.scrapCats = normScrapCats(r.scrapCats);
   if(r.meta && Object.keys(r.meta).length) S.meta = r.meta;
   S.briefing = (r.briefing === undefined ? null : r.briefing);
 }
@@ -1881,9 +1980,10 @@ function stripIds(st){
   function c(m){ var o={}; Object.keys(m).forEach(function(k){ var v=Object.assign({},m[k]); delete v.id; o[k]=v; }); return o; }
   return {
     schedule:c(st.schedule), ledger:c(st.ledger), loans:c(st.loans), fridge:c(st.fridge), meds:c(st.meds), pantry:c(st.pantry), filters:c(st.filters), cards:c(st.cards), planned:c(st.planned),
+    scraps:c(st.scraps),
     travel:{events:c(st.travel.events), checks:c(st.travel.checks)},
     school:st.school,
-    budget:st.budget, ledgerCats:st.ledgerCats, meta:st.meta
+    budget:st.budget, ledgerCats:st.ledgerCats, scrapCats:st.scrapCats, meta:st.meta
   };
 }
 
@@ -2425,7 +2525,8 @@ var ROOMS = {
   fridge:{title:'냉장고', cls:'mnt', svg:'<svg viewBox="0 0 24 24"><rect x="6" y="2.5" width="12" height="19" rx="3"/><path d="M6 10h12"/><path d="M9.2 5.6v2.2M9.2 12.8v2.6"/></svg>'},
   meds:{title:'구급상자', cls:'ros', svg:'<svg viewBox="0 0 24 24"><rect x="3.2" y="7" width="17.6" height="12.5" rx="2.8"/><path d="M9 7V5.6A1.6 1.6 0 0 1 10.6 4h2.8A1.6 1.6 0 0 1 15 5.6V7"/><path d="M12 10.8v4.4M9.8 13h4.4"/></svg>'},
   pantry:{title:'창고 · 생활용품', cls:'sky', svg:'<svg viewBox="0 0 24 24"><path d="M3.5 8.2 12 4l8.5 4.2v9.6a1.2 1.2 0 0 1-1.2 1.2H4.7a1.2 1.2 0 0 1-1.2-1.2z"/><path d="M3.5 8.2 12 12.4l8.5-4.2M12 12.4V19"/></svg>'},
-  travel:{title:'여행 · 나들이', cls:'sky', svg:'<svg viewBox="0 0 24 24"><rect x="4.5" y="7.5" width="15" height="12" rx="2.6"/><path d="M9 7.5V5.4A1.4 1.4 0 0 1 10.4 4h3.2A1.4 1.4 0 0 1 15 5.4v2.1"/><path d="M9.5 11v4M14.5 11v4"/></svg>'}
+  travel:{title:'여행 · 나들이', cls:'sky', svg:'<svg viewBox="0 0 24 24"><rect x="4.5" y="7.5" width="15" height="12" rx="2.6"/><path d="M9 7.5V5.4A1.4 1.4 0 0 1 10.4 4h3.2A1.4 1.4 0 0 1 15 5.4v2.1"/><path d="M9.5 11v4M14.5 11v4"/></svg>'},
+  scraps:{title:'스크랩함', cls:'mnt', svg:'<svg viewBox="0 0 24 24"><path d="M7 3.8h10a1.4 1.4 0 0 1 1.4 1.4v15L12 16.6l-6.4 3.6v-15A1.4 1.4 0 0 1 7 3.8Z"/></svg>'}
 };
 
 function subFor(room){
@@ -2481,6 +2582,15 @@ function subFor(room){
   if(room === 'travel'){
     var ck = list('travel.checks');
     return '예정 행사 ' + upcomingEvents().length + '개 · 체크리스트 ' + checksDone() + '/' + ck.length;
+  }
+  if(room === 'scraps'){
+    var sall = list('scraps').length;
+    if(!sall) return '링크를 주제별로 모아 두는 곳 · 아직 비어 있어요';
+    var scnt = scrapCounts();
+    var used = Object.keys(scnt).length;
+    var found = scrapFiltered().length;
+    return '링크 ' + sall + '개 · 주제 ' + used + '가지' +
+      ((String(ui.scrapQ || '').trim() || (ui.scrapCat && ui.scrapCat !== 'all')) ? ' · 보이는 ' + found + '개' : '');
   }
   return '';
 }
@@ -4054,6 +4164,259 @@ function travelBody(){
   return h;
 }
 
+/* ---------------- 🔖 스크랩함 (링크 모음) ---------------- */
+var SCRAP_CATS_DEF = [
+  {key:'play_edu', name:'아이 놀이·교육', em:'🧩', bg:'#EEF1FF', fg:'#5A6BD8'},
+  {key:'kid_trip', name:'아이 여행',      em:'🚗', bg:'#E9F3FF', fg:'#3B7BD3'},
+  {key:'kid_food', name:'아이 음식',      em:'🍽️', bg:'#FFF1DF', fg:'#C4741E'},
+  {key:'daiso',    name:'다이소 꿀템',    em:'🛍️', bg:'#FDEBF6', fg:'#B0528F'},
+  {key:'coding',   name:'코딩',           em:'💻', bg:'#F0EAFF', fg:'#6A4FD4'},
+  {key:'etc',      name:'기타',           em:'📌', bg:'#F1EFF5', fg:'#8B7C99'}
+];
+var SCRAP_PALETTE = [['#E7F7F0','#1B7F63'],['#FFF3E4','#B9711F'],['#FBEDEA','#C0553F'],['#EAF7F2','#148A69'],['#EEF7E4','#5C8A1F'],['#EDF3FF','#4A6FC4']];
+var SCRAP_RULES = [
+  {cat:'coding',   k:['github','깃허브','claude','클로드','chatgpt','gpt','python','파이썬','코딩','개발','앱','홈서버','서버','apk','api','자바스크립트','javascript','firebase','파이어베이스','도커','docker','리눅스','프로그래밍','코드','자동화']},
+  {cat:'daiso',    k:['다이소','daiso','꿀템','조합','수납','정리','살림']},
+  {cat:'kid_food', k:['레시피','요리','반찬','유아식','이유식','간식','도시락','급식','밥상','메뉴']},
+  {cat:'kid_trip', k:['여행','숙소','캠핑','키즈카페','박물관','체험','나들이','축제','놀이공원','수목원','액티비티']},
+  {cat:'play_edu', k:['놀이','그림책','한글','수학','공부','유치원','초등','교육','학습','미술','영어','문제집','독서']}
+];
+function scrapCats(){
+  var l = (S.scrapCats && Array.isArray(S.scrapCats.list) ? S.scrapCats.list : []).filter(function(c){ return c && c.key && c.name; });
+  if(!l.length) l = SCRAP_CATS_DEF.map(function(c){ return {key:c.key, name:c.name, em:c.em}; });
+  else l = l.map(function(c){ return {key:String(c.key), name:String(c.name), em:String(c.em || '')}; });
+  if(!l.some(function(c){ return c.key === 'etc'; })) l = l.concat([{key:'etc', name:'기타', em:'📌'}]);
+  return l;
+}
+function scrapCatMeta(key){
+  var hit = null, idx = -1;
+  scrapCats().forEach(function(c, i){ if(c.key === (key || 'etc')){ hit = c; idx = i; } });
+  if(!hit) hit = {key:'etc', name:'기타', em:'📌'};
+  var d = null;
+  SCRAP_CATS_DEF.forEach(function(c){ if(c.key === hit.key) d = c; });
+  var pal = d ? [d.bg, d.fg] : SCRAP_PALETTE[Math.max(0, idx) % SCRAP_PALETTE.length];
+  return {key:hit.key, name:hit.name, em:hit.em || '', bg:pal[0], fg:pal[1]};
+}
+function scrapLabel(c){ return (c.em ? c.em + ' ' : '') + c.name; }
+function saveScrapCats(l){
+  var o = {v:1, list:l.map(function(c){ return {key:String(c.key), name:String(c.name), em:String(c.em || '')}; }), updatedAt:Date.now()};
+  writeTs['scrapCats/'] = o.updatedAt;
+  S.scrapCats = o; saveLocal();
+  send({coll:'scrapCats', id:'', method:'PUT', body:o, ts:Date.now()});
+}
+function scrapUrl(raw){
+  var s = String(raw || '').trim();
+  if(!s) return '';
+  if(/^[a-z][a-z0-9+.\-]*:/i.test(s)){
+    if(!/^https?:\/\//i.test(s)) return '';
+  }else{
+    s = 'https://' + s.replace(/^\/+/, '');
+  }
+  try{
+    var u = new URL(s);
+    if(!u.hostname || u.hostname.indexOf('.') < 0) return '';
+    return u.href;
+  }catch(e){ return ''; }
+}
+function scrapDomain(u){
+  try{ return new URL(String(u || '')).hostname.replace(/^www\./, ''); }
+  catch(e){ return String(u || '').replace(/^https?:\/\//, '').split('/')[0]; }
+}
+function scrapTitleFromUrl(u){
+  var host = scrapDomain(u), tail = '';
+  try{
+    var p = new URL(u).pathname.replace(/\/+$/, '');
+    var parts = p.split('/').filter(Boolean);
+    if(parts.length) tail = decodeURIComponent(parts[parts.length - 1]).replace(/[_\-]+/g, ' ').trim();
+  }catch(e){}
+  if(tail.length > 40) tail = tail.slice(0, 40) + '…';
+  return tail ? host + ' · ' + tail : host;
+}
+function scrapDate(x){
+  var t = +x.createdAt || +x.updatedAt || 0;
+  if(!t) return '';
+  var d = new Date(t);
+  return (d.getMonth() + 1) + '/' + d.getDate();
+}
+/* 주소·제목·메모에 있는 말로 주제를 골라 본다 (직접 고르면 그쪽이 우선) */
+function scrapSuggest(text){
+  var t = String(text || '').toLowerCase();
+  if(!t.trim()) return null;
+  var best = null;
+  SCRAP_RULES.forEach(function(r){
+    var hits = r.k.filter(function(k){ return t.indexOf(String(k).toLowerCase()) >= 0; });
+    if(!hits.length) return;
+    hits.sort(function(a, b){ return b.length - a.length; });
+    var score = hits.length * 10 + hits[0].length;
+    if(!best || score > best.score) best = {cat:r.cat, word:hits[0], score:score};
+  });
+  return best;
+}
+function scrapsAll(){
+  return list('scraps').sort(function(a, b){
+    return ((+b.createdAt || +b.updatedAt || 0) - (+a.createdAt || +a.updatedAt || 0)) || String(a.title || '').localeCompare(String(b.title || ''));
+  });
+}
+function scrapCounts(){
+  var c = {};
+  list('scraps').forEach(function(x){ var k = x.cat || 'etc'; c[k] = (c[k] || 0) + 1; });
+  return c;
+}
+function scrapFiltered(){
+  var q = String(ui.scrapQ || '').trim().toLowerCase();
+  var cat = ui.scrapCat || 'all';
+  var words = q.split(/\s+/).filter(Boolean);
+  return scrapsAll().filter(function(x){
+    if(cat !== 'all' && (x.cat || 'etc') !== cat) return false;
+    if(!words.length) return true;
+    var m = scrapCatMeta(x.cat);
+    var hay = [x.title, x.memo, x.url, m.name, m.em, scrapDomain(x.url)].join(' ').toLowerCase();
+    return words.every(function(w){ return hay.indexOf(w) >= 0; });
+  });
+}
+function scrapCatOpts(sel){
+  return scrapCats().map(function(c){
+    var m = scrapCatMeta(c.key);
+    return '<option value="' + esc(c.key) + '"' + (c.key === sel ? ' selected' : '') + '>' + esc(scrapLabel(m)) + '</option>';
+  }).join('');
+}
+function scrapChipsHTML(){
+  var counts = scrapCounts(), total = list('scraps').length;
+  var h = '<div class="scchips" id="scChips">';
+  h += '<button type="button" class="fchip' + (ui.scrapCat === 'all' ? ' on' : '') + '" data-act="scfilter" data-cat="all">전체<b>' + total + '</b></button>';
+  scrapCats().forEach(function(c){
+    var n = counts[c.key] || 0;
+    if(!n && ui.scrapCat !== c.key) return;   /* 빈 주제는 숨겨 칩 줄을 짧게 */
+    h += '<button type="button" class="fchip' + (ui.scrapCat === c.key ? ' on' : '') + '" data-act="scfilter" data-cat="' + esc(c.key) + '">' +
+      esc(scrapLabel(scrapCatMeta(c.key))) + '<b>' + n + '</b></button>';
+  });
+  h += '<button type="button" class="scadd" data-act="scrapcatopen">+ 주제 추가</button>';
+  h += '</div>';
+  return h;
+}
+function scrapCardHTML(x){
+  var m = scrapCatMeta(x.cat), dom = scrapDomain(x.url), dt = scrapDate(x);
+  return '<div class="scard" data-id="' + esc(x.id) + '">' +
+    '<div class="sc-top"><span class="scbadge" style="background:' + m.bg + ';color:' + m.fg + '">' + esc(scrapLabel(m)) + '</span>' +
+      (dom ? '<span class="sc-dom">' + esc(dom) + '</span>' : '') + '</div>' +
+    '<div class="sc-t">' + esc(x.title || dom || '(제목 없음)') + '</div>' +
+    (x.memo ? '<div class="sc-m">' + esc(x.memo) + '</div>' : '') +
+    '<div class="sc-foot">' +
+      '<span class="sc-date">' + (dt ? dt + ' 저장' : '') + '</span>' +
+      '<a class="sclink" href="' + esc(x.url) + '" target="_blank" rel="noopener noreferrer">🔗 열기</a>' +
+      '<button type="button" class="scib" data-act="scrapedit" data-id="' + esc(x.id) + '" aria-label="수정">✎</button>' +
+      '<button type="button" class="scib del" data-act="del" data-coll="scraps" data-id="' + esc(x.id) + '" aria-label="삭제">🗑</button>' +
+    '</div></div>';
+}
+function scrapListHTML(){
+  var rows_ = scrapFiltered();
+  if(!rows_.length){
+    if(!list('scraps').length){
+      return '<div class="sc-empty"><span class="sce">🔖</span>아직 담아 둔 링크가 없어요.<br>스레드·인스타에서 본 링크를 복사해 <b>+ 링크 추가</b>로 붙여 넣으면<br>주제별로 모아 둘게요. 순이에게 링크만 보내도 넣어 둬요.</div>';
+    }
+    return '<div class="sc-empty"><span class="sce">🔍</span>' +
+      (ui.scrapQ ? '‘' + esc(ui.scrapQ) + '’에 맞는 스크랩이 없어요.' : '이 주제에는 아직 스크랩이 없어요.') + '</div>';
+  }
+  return rows_.map(scrapCardHTML).join('');
+}
+function scrapForm(){
+  var ed = ui.edit.scrap && items('scraps')[ui.edit.scrap] ? items('scraps')[ui.edit.scrap] : null;
+  var h = '<form class="form" data-form="scrap"' + (ed ? ' data-id="' + esc(ui.edit.scrap) + '"' : '') + ' data-manual="' + (ed ? '1' : '0') + '">' +
+    '<label><span class="flbl">링크 주소</span><input name="url" inputmode="url" autocapitalize="off" autocomplete="off" placeholder="https://... 붙여넣기" value="' + esc(ed ? ed.url : '') + '" required></label>' +
+    '<label><span class="flbl sc-flbl">제목 <i>비우면 주소로 채워요</i></span><input name="title" maxlength="140" placeholder="예) 안 쓰는 안드로이드 폰으로 홈서버 만들기" value="' + esc(ed ? ed.title : '') + '"></label>' +
+    '<label><span class="flbl">주제</span><select name="cat">' + scrapCatOpts(ed ? ed.cat : 'etc') + '</select></label>' +
+    '<div class="sc-sug" hidden></div>' +
+    '<label><span class="flbl">한줄 메모</span><input name="memo" maxlength="120" placeholder="나중에 볼 때 기억할 한 줄" value="' + esc(ed ? ed.memo : '') + '"></label>' +
+    '<div class="fbtns"><button type="button" class="btn b2" data-act="formcancel">취소</button><button type="submit" class="btn b1">저장</button></div>' +
+    '</form>';
+  return h;
+}
+function scrapCatForm(){
+  return '<form class="addline" data-form="scrapcat"><input name="name" maxlength="16" placeholder="새 주제 (예) 🏠 살림·인테리어" aria-label="새 주제 이름"><button type="submit" class="mini">추가</button></form>';
+}
+function scrapBody(){
+  var h = '';
+  if(ui.form.scrap) h += scrapForm();
+  h += '<div class="scsearch"><span class="scsi" aria-hidden="true">🔍</span>' +
+    '<input id="scSearch" data-inp="scrapsearch" value="' + esc(ui.scrapQ) + '" placeholder="제목·메모·주소·주제로 찾기" autocomplete="off" aria-label="스크랩 검색">' +
+    '<button type="button" class="scx" data-act="scrapqclear" aria-label="검색 지우기"' + (ui.scrapQ ? '' : ' hidden') + '>✕</button>' +
+    '</div>';
+  h += scrapChipsHTML();
+  if(ui.form.scrapcat) h += scrapCatForm();
+  h += '<div id="scList">' + scrapListHTML() + '</div>';
+  h += '<div class="sc-note">링크만 순이에게 톡으로 보내도 제가 글을 읽고 제목·한줄 메모·주제까지 정리해서 여기에 넣어 둬요.</div>';
+  return h;
+}
+function scrapMiniText(){
+  var all = scrapsAll();
+  if(!all.length) return '아직 비어 있어요 · 링크를 붙여넣어 모아 두세요';
+  var counts = scrapCounts();
+  var top = scrapCats().filter(function(c){ return counts[c.key]; })
+    .sort(function(a, b){ return counts[b.key] - counts[a.key]; })[0];
+  var recent = scrapCatMeta(all[0].cat);
+  var s = '링크 ' + all.length + '개 · 최근 ' + scrapLabel(recent);
+  if(top && top.key !== recent.key) s += ' · ' + scrapLabel(scrapCatMeta(top.key)) + ' ' + counts[top.key];
+  return s;
+}
+function renderScrapBar(){
+  var el = document.getElementById('scrapMini');
+  if(!el) return;
+  var t = scrapMiniText();
+  if(el.textContent !== t) el.textContent = t;
+}
+
+/* 검색어 · 주제 추천 (입력 중 포커스를 잃지 않게 목록만 다시 그린다) */
+document.addEventListener('input', function(e){
+  var t = e.target;
+  if(!t || !t.getAttribute) return;
+  if(t.getAttribute('data-inp') === 'scrapsearch'){
+    ui.scrapQ = String(t.value || '');
+    var list_ = document.getElementById('scList');
+    if(list_) list_.innerHTML = scrapListHTML();
+    var sub = document.getElementById('shSub');
+    if(sub) sub.textContent = subFor('scraps');
+    var x = document.querySelector('#shBody .scsearch .scx');
+    if(x) x.hidden = !ui.scrapQ;
+    return;
+  }
+  var form = t.closest ? t.closest('form[data-form="scrap"]') : null;
+  if(!form || form.dataset.manual === '1') return;
+  if(String(t.tagName || '').toUpperCase() === 'SELECT') return;   /* 주제를 직접 고르는 중 */
+  var q = ['url', 'title', 'memo'].map(function(k){
+    var f = form.querySelector('[name="' + k + '"]'); return f ? f.value : '';
+  }).join(' ');
+  var sug = scrapSuggest(q);
+  var sel = form.querySelector('select[name="cat"]');
+  var hint = form.querySelector('.sc-sug');
+  if(sug && sel) sel.value = sug.cat;
+  if(hint){
+    if(sug){
+      hint.hidden = false;
+      hint.innerHTML = '💡 <b>' + esc(sug.word) + '</b> 때문에 <b>' + esc(scrapLabel(scrapCatMeta(sug.cat))) + '</b>을(를) 골랐어요 · 바꿔도 돼요';
+    }else{
+      hint.hidden = true;
+    }
+  }
+});
+
+/* 검증용(읽기 전용) — 지금 스크랩함이 보여 주는 것 */
+window.__scraps = function(){
+  var form = document.querySelector('#shBody form[data-form="scrap"]');
+  var sug = form ? form.querySelector('.sc-sug') : null;
+  return JSON.parse(JSON.stringify({
+    total: list('scraps').length,
+    q: ui.scrapQ, cat: ui.scrapCat,
+    mini: (document.getElementById('scrapMini') || {}).textContent || '',
+    sub: (document.getElementById('shSub') || {}).textContent || '',
+    cats: scrapCats(),
+    chips: Array.prototype.map.call(document.querySelectorAll('#scChips .fchip'), function(b){ return b.innerText.replace(/\s+/g, ' ').trim(); }),
+    shown: scrapFiltered().map(function(x){ return {id:x.id, title:x.title, cat:x.cat, label:scrapLabel(scrapCatMeta(x.cat))}; }),
+    formCat: (form && form.querySelector('select[name="cat"]')) ? form.querySelector('select[name="cat"]').value : null,
+    manual: form ? form.dataset.manual : null,
+    sug: (sug && !sug.hidden) ? sug.textContent.replace(/\s+/g, ' ').trim() : ''
+  }));
+};
+
 /* ---------------- sheet ---------------- */
 function bodyFor(room){
   if(room === 'alerts') return alertsBody();
@@ -4063,6 +4426,7 @@ function bodyFor(room){
   if(room === 'meds') return medsBody();
   if(room === 'pantry') return pantryBody();
   if(room === 'travel') return travelBody();
+  if(room === 'scraps') return scrapBody();
   return '';
 }
 function footFor(room){
@@ -4083,6 +4447,7 @@ function footFor(room){
     return '<button type="button" class="btn b1" data-act="form" data-form="pantry">+ 품목 추가</button>';
   }
   if(room === 'travel') return '<button type="button" class="btn b1" data-act="form" data-form="travel">+ 행사 추가</button>';
+  if(room === 'scraps') return ui.form.scrap ? '' : '<button type="button" class="btn b1" data-act="form" data-form="scrap">+ 링크 추가</button>';
   return '';
 }
 function renderSheet(){
@@ -4109,6 +4474,7 @@ function hasFocusedInput(){
 function renderAll(){
   renderSummary();
   renderPins();
+  renderScrapBar();
   renderSooni();
   renderUsageBar();
   if(ui.formOpen || hasFocusedInput()) return;   /* 입력 중에는 시트를 건드리지 않는다 */
@@ -4119,6 +4485,7 @@ function openRoom(room, opts){
   if(room === 'ledger'){ monthKey(); ui.catsEdit = false; ui.cardsEdit = false; ui.plannedView = false; ui.tab.ledger = (opts && opts.tab === 'loan') ? 'loan' : 'spend'; }
   if(room === 'schedule'){ ui.tab.sched = (opts && opts.sched === 'school') ? 'school' : 'list'; }
   if(room === 'pantry'){ ui.tab.pantry = (opts && opts.tab === 'filter') ? 'filter' : 'stock'; }
+  if(room === 'scraps'){ ui.scrapQ = ''; ui.scrapCat = 'all'; ui.form.scrap = false; ui.form.scrapcat = false; ui.edit.scrap = null; }
   document.body.classList.add('open');
   var body = document.getElementById('shBody');
   body.innerHTML = '';
@@ -4128,7 +4495,8 @@ function openRoom(room, opts){
 function closeRoom(){
   ui.room = null;
   ui.formOpen = false;
-  ui.edit.meds = null; ui.edit.pantry = null; ui.edit.filter = null; ui.edit.fridge = null; ui.edit.ledger = null; ui.edit.loan = null; ui.edit.planned = null; ui.budgetEdit = false; ui.catsEdit = false; ui.cardsEdit = false; ui.plannedView = false;
+  ui.edit.meds = null; ui.edit.pantry = null; ui.edit.filter = null; ui.edit.fridge = null; ui.edit.ledger = null; ui.edit.loan = null; ui.edit.planned = null; ui.edit.scrap = null; ui.budgetEdit = false; ui.catsEdit = false; ui.cardsEdit = false; ui.plannedView = false;
+  ui.scrapQ = ''; ui.scrapCat = 'all';
   ui.pfill = null;
   Object.keys(ui.form).forEach(function(k){ ui.form[k] = false; });
   document.body.classList.remove('open');
@@ -4168,6 +4536,28 @@ document.addEventListener('click', function(e){
   }
   if(act === 'mode'){ e.preventDefault(); cycleSooniMode(); return; }
   if(act === 'close'){ e.preventDefault(); closeRoom(); return; }
+
+  /* 🔖 스크랩함 */
+  if(act === 'scfilter'){ ui.scrapCat = el.getAttribute('data-cat') || 'all'; renderSheet(); return; }
+  if(act === 'scrapqclear'){ ui.scrapQ = ''; renderSheet(); return; }
+  if(act === 'scrapcatopen'){
+    Object.keys(ui.form).forEach(function(k){ ui.form[k] = false; });
+    ui.form.scrapcat = true; ui.formOpen = true;
+    renderSheet();
+    var sci = document.querySelector('#shBody form[data-form="scrapcat"] input');
+    if(sci) setTimeout(function(){ try{ sci.focus({preventScroll:true}); }catch(err){} }, 60);
+    return;
+  }
+  if(act === 'scrapedit'){
+    var sid = el.getAttribute('data-id');
+    if(!items('scraps')[sid]) return;
+    Object.keys(ui.form).forEach(function(k){ ui.form[k] = false; });
+    ui.edit.scrap = sid; ui.form.scrap = true; ui.formOpen = true;
+    renderSheet();
+    var sui = document.querySelector('#shBody form[data-form="scrap"] input[name="url"]');
+    if(sui) setTimeout(function(){ try{ sui.focus({preventScroll:true}); }catch(err){} }, 60);
+    return;
+  }
   if(act === 'kidopen'){ e.preventDefault(); openKid(el.getAttribute('data-kid')); return; }
   if(act === 'kidclose'){ e.preventDefault(); closeKid(); return; }
 
@@ -4470,6 +4860,7 @@ document.addEventListener('click', function(e){
     if(f !== 'loan') ui.edit.loan = null;
     if(f !== 'fridge') ui.edit.fridge = null;
     if(f !== 'planned'){ ui.edit.planned = null; }
+    if(f !== 'scrap'){ ui.edit.scrap = null; }
     if(f === 'filter'){ ui.edit.filter = null; ui.pfill = null; }
     if(f === 'ledger' || f === 'loan'){ ui.catsEdit = false; ui.plannedView = false; }
     renderSheet();
@@ -4479,7 +4870,7 @@ document.addEventListener('click', function(e){
   }
   if(act === 'formcancel'){
     Object.keys(ui.form).forEach(function(k){ ui.form[k] = false; });
-    ui.formOpen = false; ui.edit.meds = null; ui.edit.pantry = null; ui.edit.filter = null; ui.edit.fridge = null; ui.edit.ledger = null; ui.edit.loan = null; ui.edit.planned = null; ui.budgetEdit = false;
+    ui.formOpen = false; ui.edit.meds = null; ui.edit.pantry = null; ui.edit.filter = null; ui.edit.fridge = null; ui.edit.ledger = null; ui.edit.loan = null; ui.edit.planned = null; ui.edit.scrap = null; ui.budgetEdit = false;
     ui.pfill = null;
     renderSheet(); return;
   }
@@ -4814,6 +5205,40 @@ document.addEventListener('submit', function(e){
     if(ni) setTimeout(function(){ try{ ni.focus({preventScroll:true}); }catch(err){} }, 30);
     return;
   }
+  if(kind === 'scrap'){
+    var surl = scrapUrl(g('url'));
+    if(!surl){ toast('링크 주소를 붙여넣어 주세요 · https:// 부터'); return; }
+    var seid = f.getAttribute('data-id');
+    var sbase = seid && items('scraps')[seid] ? items('scraps')[seid] : {};
+    var scat = g('cat');
+    if(!scrapCats().some(function(c){ return c.key === scat; })) scat = 'etc';
+    var stitle = g('title') || scrapTitleFromUrl(surl);
+    put('scraps', seid || newId(), Object.assign({}, sbase, {
+      url:surl, title:stitle, cat:scat, memo:g('memo'),
+      createdAt: (+sbase.createdAt || Date.now())
+    }));
+    ui.form.scrap = false; ui.formOpen = false; ui.edit.scrap = null;
+    renderSheet();
+    toast((seid ? '스크랩을 고쳤어요' : '스크랩함에 담았어요') + ' · ' + scrapLabel(scrapCatMeta(scat)));
+    return;
+  }
+  if(kind === 'scrapcat'){
+    var sname = g('name');
+    if(!sname) return;
+    var sl = scrapCats();
+    if(sl.some(function(c){ return c.name === sname; })){ toast('이미 있는 주제예요'); return; }
+    var sem = '📌', snm = sname;
+    var ssp = sname.indexOf(' ');
+    if(ssp > 0 && sname.charCodeAt(0) > 0x2100){ sem = sname.slice(0, ssp); snm = sname.slice(ssp + 1).trim(); }
+    if(!snm){ toast('주제 이름을 적어 주세요'); return; }
+    sl.push({key:'x' + Date.now().toString(36), name:snm, em:sem});
+    saveScrapCats(sl);
+    ui.form.scrapcat = false; ui.formOpen = false;
+    ui.scrapCat = sl[sl.length - 1].key;
+    renderSheet();
+    toast('주제 “' + scrapLabel({em:sem, name:snm}) + '”를 넣었어요');
+    return;
+  }
 });
 
 /* 지출 내역을 적는 동안 대분류·소분류를 자동으로 맞춰 준다 */
@@ -4864,6 +5289,17 @@ document.addEventListener('blur', function(e){
 document.addEventListener('change', function(e){
   var t = e.target;
   if(!t || !t.getAttribute) return;
+
+  /* 🔖 스크랩함 — 주제를 직접 고르면 자동 추천이 덮어쓰지 않는다 */
+  if(t.getAttribute('name') === 'cat'){
+    var scf = t.closest ? t.closest('form[data-form="scrap"]') : null;
+    if(scf){
+      scf.dataset.manual = '1';
+      var sch = scf.querySelector('.sc-sug');
+      if(sch){ sch.hidden = false; sch.innerHTML = '✍️ 직접 고른 주제(<b>' + esc(scrapLabel(scrapCatMeta(t.value))) + '</b>)로 저장해요'; }
+      return;
+    }
+  }
 
   /* 대출 카드의 '가계부 지출에도 같이 적기' 체크 상태 기억 */
   var lbk = t.getAttribute('data-link');
