@@ -4398,7 +4398,8 @@ function rtCountOf(d){
   return Math.min(RT_MAX, n);
 }
 function rtActive(){
-  return ['eunwoo','seungwoo'].filter(function(k){ return rtCountOf(RT.data[k]) > 0; });
+  /* 대상 칩(둘 다·은우만·승우만)을 따른다 — 고른 아이만 구출한다 */
+  return rtTargets().filter(function(k){ return rtCountOf(RT.data[k]) > 0; });
 }
 function rtBadgeText(k){
   var n = rtCountOf(RT.data[k]);
@@ -4500,7 +4501,7 @@ function rtRescueOne(){
   Promise.all(jobs).then(function(){
     RT.busy = false; rtRender();
     toast('🔓 ' + kids.map(function(k){ return RT_NAME[k]; }).join('·') +
-          '의 포켓몬을 1마리씩 구출했어요' +
+          '의 포켓몬을 ' + (kids.length > 1 ? '1마리씩' : '1마리') + ' 구출했어요' +
           (kids.some(function(k){ return rtCountOf(RT.data[k]) > 0; }) ? ' · 남은 철창은 한 마리씩 더 풀 수 있어요' : ''));
     rtPull();
   }, function(){
