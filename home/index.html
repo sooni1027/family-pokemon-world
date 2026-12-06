@@ -4392,7 +4392,7 @@ document.addEventListener('input', function(e){
   if(hint){
     if(sug){
       hint.hidden = false;
-      hint.innerHTML = '💡 <b>' + esc(sug.word) + '</b> 때문에 <b>' + esc(scrapLabel(scrapCatMeta(sug.cat))) + '</b>을(를) 골랐어요 · 바꿔도 돼요';
+      hint.innerHTML = '💡 <b>' + esc(sug.word) + '</b> 키워드 → <b>' + esc(scrapLabel(scrapCatMeta(sug.cat))) + '</b> · 바꿔도 돼요';
     }else{
       hint.hidden = true;
     }
@@ -5296,7 +5296,7 @@ document.addEventListener('change', function(e){
     if(scf){
       scf.dataset.manual = '1';
       var sch = scf.querySelector('.sc-sug');
-      if(sch){ sch.hidden = false; sch.innerHTML = '✍️ 직접 고른 주제(<b>' + esc(scrapLabel(scrapCatMeta(t.value))) + '</b>)로 저장해요'; }
+      if(sch){ sch.hidden = false; sch.innerHTML = '✍️ 직접 고른 주제 <b>' + esc(scrapLabel(scrapCatMeta(t.value))) + '</b> · 이대로 저장해요'; }
       return;
     }
   }
