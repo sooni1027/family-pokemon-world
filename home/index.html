@@ -209,14 +209,14 @@ body.open .scrapbar{filter:blur(1.5px);opacity:.5;}
 .scsearch input:focus{box-shadow:none;border-color:transparent;}
 .scsearch .scsi{font-size:13px;flex:0 0 auto;opacity:.55;}
 .scsearch .scx{flex:0 0 auto;font-size:11.5px;color:#B5A4C9;padding:4px 2px;}
-.scsec{margin:13px 0 0;}
-.scsec-hd{display:flex;align-items:center;gap:7px;margin:0 2px 8px;min-height:23px;}
-.scsec-t{font-size:12.6px;font-weight:820;color:#4B3A5E;letter-spacing:-0.03em;}
-.scsec-n{font-size:10.6px;font-weight:700;color:#A99BB5;font-variant-numeric:tabular-nums;}
-.scsec-more{margin-left:auto;font-size:11px;font-weight:800;color:#5B6FD6;background:#EEF2FF;border-radius:999px;padding:5px 10px;white-space:nowrap;letter-spacing:-0.02em;flex:0 0 auto;}
-.scsec-more:active{background:#E3EAFF;}
-.scsec-more.add{color:#7B5CE6;background:#fff;border:1px dashed #D9C9F6;padding:4px 9px;}
-.scsec-more.add:active{background:#F7F1FF;}
+.scblock{margin:13px 0 0;}
+.scblock-hd{display:flex;align-items:center;gap:7px;margin:0 2px 8px;min-height:23px;}
+.scblock-t{font-size:12.6px;font-weight:820;color:#4B3A5E;letter-spacing:-0.03em;}
+.scblock-n{font-size:10.6px;font-weight:700;color:#A99BB5;font-variant-numeric:tabular-nums;}
+.scblock-more{margin-left:auto;font-size:11px;font-weight:800;color:#5B6FD6;background:#EEF2FF;border-radius:999px;padding:5px 10px;white-space:nowrap;letter-spacing:-0.02em;flex:0 0 auto;}
+.scblock-more:active{background:#E3EAFF;}
+.scblock-more.add{color:#7B5CE6;background:#fff;border:1px dashed #D9C9F6;padding:4px 9px;}
+.scblock-more.add:active{background:#F7F1FF;}
 /* 최근 추가된 — 가로 스크롤 컴팩트 카드 */
 .scrail{display:flex;gap:10px;overflow-x:auto;overflow-y:hidden;padding:1px 2px 7px;scroll-snap-type:x proximity;-webkit-overflow-scrolling:touch;scrollbar-width:none;}
 .scrail::-webkit-scrollbar{display:none;}
@@ -963,7 +963,7 @@ body.open #toast{bottom:104px;}
   .sc-ico{width:31px;height:31px;font-size:14px;border-radius:9px;}
   .sc-t{font-size:12.2px;}
   .scc{width:144px;}
-  .scsec-more{font-size:10.6px;padding:4px 9px;}
+  .scblock-more{font-size:10.6px;padding:4px 9px;}
 
   .hint{
     position:static;left:0;top:0;margin:18px 0 26px;padding:0 20px;
@@ -4379,18 +4379,18 @@ function scrapRowsHTML(rows, q){
 function scrapSearchHTML(){
   var q = String(ui.scrapQ || '').trim();
   var rows = scrapFiltered();
-  return '<div class="scsec" style="margin-top:10px"><div class="scsec-hd"><span class="scsec-t">검색 결과</span><span class="scsec-n">' + rows.length + '개</span></div>' +
+  return '<div class="scblock" style="margin-top:10px"><div class="scblock-hd"><span class="scblock-t">검색 결과</span><span class="scblock-n">' + rows.length + '개</span></div>' +
     scrapRowsHTML(rows, q) + '</div>';
 }
 function scrapHomeHTML(){
   var all = scrapsAll(), counts = scrapCounts(), cats = scrapCats();
-  var h = '<div class="scsec"><div class="scsec-hd"><span class="scsec-t">최근 추가된</span>' +
-    (all.length ? '<button type="button" class="scsec-more" data-act="scall">전체 ›</button>' : '') + '</div>';
+  var h = '<div class="scblock"><div class="scblock-hd"><span class="scblock-t">최근 추가된</span>' +
+    (all.length ? '<button type="button" class="scblock-more" data-act="scall">전체 ›</button>' : '') + '</div>';
   if(all.length) h += '<div class="scrail" id="scRail">' + all.slice(0, 8).map(scrapMiniCard).join('') + '</div>';
   else h += scrapEmptyHTML();
   h += '</div>';
-  h += '<div class="scsec"><div class="scsec-hd"><span class="scsec-t">폴더</span>' +
-    '<button type="button" class="scsec-more add" data-act="scrapcatopen">+ 폴더 추가</button></div>';
+  h += '<div class="scblock"><div class="scblock-hd"><span class="scblock-t">폴더</span>' +
+    '<button type="button" class="scblock-more add" data-act="scrapcatopen">+ 폴더 추가</button></div>';
   if(ui.form.scrapcat) h += scrapCatForm();
   h += '<div class="scfolders" id="scFolders">' + cats.map(function(c){
     return '<button type="button" class="scfolder" data-act="scfolder" data-cat="' + esc(c.key) + '">' +
