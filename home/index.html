@@ -933,7 +933,7 @@ body.open #toast{bottom:104px;}
 .us-track{height:9px;border-radius:99px;background:#F1ECF8;overflow:hidden;}
 .us-track i{display:block;height:100%;border-radius:99px;min-width:4px;transition:width .3s ease;}
 .us-empty{padding:15px 14px;border-radius:14px;background:#F8F5FD;text-align:center;
-  font-size:11.4px;font-weight:740;color:#8B7C99;line-height:1.55;}
+  font-size:11.4px;font-weight:740;color:#8B7C99;line-height:1.6;word-break:keep-all;}
 .us-days{margin-top:12px;padding-top:10px;border-top:1px dashed #EADFF6;}
 .us-days .us-dh{font-size:10.4px;font-weight:820;color:#A291AE;margin-bottom:5px;}
 .us-day{display:flex;align-items:center;gap:7px;padding:2px 0;}
@@ -5771,7 +5771,7 @@ function renderUsageSheet(){
   var daysWrap = document.getElementById('usDaysWrap');
   var msg = '';
   if(!USG.loaded) msg = '불러오는 중…';
-  else if(usgNoRecords()) msg = '오늘부터 새 기록이 쌓여요 (태블릿을 새로고침하면 바로 측정을 시작해요)';
+  else if(usgNoRecords()) msg = '오늘부터 새 기록이 쌓여요<br>(태블릿을 새로고침하면 바로 측정을 시작해요)';
   else if(!s.totalSec) msg = USG.range === 'week' ? '최근 7일에 쓴 기록이 없어요'
     : USG.range === 'yesterday' ? '어제는 쓴 기록이 없어요' : '오늘은 아직 쓴 기록이 없어요';
   if(list){
@@ -5791,7 +5791,7 @@ function renderUsageSheet(){
       }).join('');
     }
   }
-  if(empty){ empty.hidden = !msg; if(msg) empty.textContent = msg; }
+  if(empty){ empty.hidden = !msg; if(msg) empty.innerHTML = msg; }
   /* 최근 7일은 날마다 막대도 */
   if(daysWrap){
     var week = USG.range === 'week' && s.totalSec > 0;
