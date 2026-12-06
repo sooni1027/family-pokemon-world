@@ -583,6 +583,46 @@ body.open .pin,body.open .hint,body.open .summary,body.open .sooniro{filter:blur
 .segbtn.on{background:#6E56D8;border-color:#6E56D8;color:#fff;box-shadow:0 10px 18px -15px rgba(90,60,190,.95);}
 .segbtn.on.opn{background:#C4801C;border-color:#C4801C;box-shadow:0 10px 18px -15px rgba(160,100,20,.95);}
 
+/* 🫧 필터 관리 */
+.dday.dok{background:#E4F7EF;color:#148A69;}
+.fstat{display:flex;gap:6px;margin:2px 0 9px;}
+.fst{flex:1 1 0;min-width:0;background:#F8F4FE;border:1px solid #EFE7FA;border-radius:14px;padding:8px 6px 7px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:1px;}
+.fst .k{font-size:10px;font-weight:780;color:#9C8DA8;letter-spacing:-0.03em;white-space:nowrap;}
+.fst b{font-size:16px;font-weight:860;color:#4A3A5C;line-height:1.1;font-variant-numeric:tabular-nums;}
+.fst .u{font-size:9.6px;font-weight:720;color:#B0A3BD;}
+.fst.hot{background:#FFF3F5;border-color:#FFDCE3;}
+.fst.hot b{color:#D2274A;}
+.fst.warm{background:#FFF9EF;border-color:#FBE6C8;}
+.fst.warm b{color:#C1650E;}
+.fsum{display:flex;gap:5px;flex-wrap:wrap;margin:0 0 8px;}
+.fsum span{font-size:10.6px;font-weight:740;color:#7E6E92;background:#F5F0FA;border-radius:999px;padding:4px 9px;white-space:nowrap;}
+.fsum b{color:#5B3FD0;font-weight:850;}
+.fquick{display:flex;gap:5px;flex-wrap:wrap;margin:0 0 11px;align-items:center;}
+.fquick .fqlab{font-size:10.6px;font-weight:780;color:#A291AE;margin-right:1px;}
+.fquick button{padding:6px 10px;border-radius:999px;background:#F1EAFB;color:#6A4FD4;font-size:10.9px;font-weight:780;white-space:nowrap;letter-spacing:-0.03em;}
+.fquick button:active{background:#E5D9F8;}
+.fquick.sm{margin-bottom:10px;}
+.fquick.sm button{background:#F7F3FD;color:#8A76A8;}
+.fcyc{display:flex;gap:5px;flex-wrap:wrap;}
+.fcyc .fchip{flex:1 1 auto;min-width:44px;padding:8px 4px;border-radius:11px;background:#fff;border:1px solid #E9DFF8;color:#8C7BA0;font-size:11.2px;font-weight:800;}
+.fcyc .fchip.on{background:#6E56D8;border-color:#6E56D8;color:#fff;box-shadow:0 10px 18px -15px rgba(90,60,190,.95);}
+.fcycin{display:flex;align-items:center;gap:6px;margin-top:6px;}
+.fcycin input{width:74px;text-align:center;font-weight:840;font-variant-numeric:tabular-nums;}
+.fcycin span{font-size:11.2px;font-weight:740;color:#9C8DA8;}
+.fcard{background:#fff;border:1px solid #E7DBFB;border-radius:16px;padding:11px 12px;display:flex;flex-direction:column;gap:6px;}
+.fcard.soon{background:#FFFCF6;border-color:#FBE4C4;}
+.fcard.over{background:#FFF9FA;border-color:#FFD3DB;}
+.fcard-h{display:flex;align-items:center;gap:6px;flex-wrap:wrap;}
+.fcard-h .fnext{margin-left:auto;font-size:10.8px;font-weight:780;color:#9C8DA8;white-space:nowrap;font-variant-numeric:tabular-nums;}
+.fcard-h .facts{display:flex;gap:4px;flex:0 0 auto;}
+.fcard-h .facts .ib{width:29px;height:29px;font-size:12.5px;}
+.fcard .r-t{font-size:14px;}
+.frow{display:flex;align-items:center;gap:6px;flex-wrap:wrap;}
+.fcyc-t{font-size:10.8px;font-weight:740;color:#8A76A8;}
+.fstock{font-size:10.8px;font-weight:780;color:#9C8DA8;}
+.fgo{flex:1 1 96px;min-width:90px;padding:8px 6px;border-radius:11px;background:#EAF8F1;color:#177E63;font-size:11.6px;font-weight:840;letter-spacing:-0.03em;white-space:nowrap;}
+.fgo:active{background:#D9F1E5;}
+
 /* travel */
 .sect{display:flex;align-items:center;justify-content:space-between;gap:8px 9px;flex-wrap:wrap;row-gap:6px;margin:6px 0 9px;}
 .sect h4{margin:0;font-size:12.5px;font-weight:830;color:#5C4B6C;letter-spacing:-0.02em;}
@@ -1385,6 +1425,7 @@ body.kidopen{overflow:hidden;}
      /home/fridge/<id>        {name,place,exp,qty,opened,done,updatedAt}   ※ qty 없으면 1개, opened 없으면 미개봉
      /home/meds/<id>          {name,use,exp,amount,updatedAt}
      /home/pantry/<id>        {name,qty,unit,min,updatedAt}
+     /home/filters/<id>       {name,cat,lastDate,cycleMonths,stock,memo,updatedAt}   ※ 🫧 필터 관리 (방마다·기기마다 따로 등록)
      /home/travel/events/<id> {title,date,place,note,tag,updatedAt}
      /home/travel/checks/<id> {text,done,updatedAt}
      /home/school             {checks:{<항목id>:true}, prepDate, memo, updatedAt}   ※ 🎒 은우 입학 (가계부처럼 한 덩어리로 저장)
@@ -1478,9 +1519,9 @@ var MED_AMT = { enough:{n:'충분',c:'q-good'}, some:{n:'보통',c:'q-mid'}, low
 var TRIP_TAG = { trip:'나들이', event:'행사', travel:'여행' };
 
 /* ---------------- state ---------------- */
-var ALL = ['schedule','ledger','loans','fridge','meds','pantry','cards','planned','travel.events','travel.checks'];
+var ALL = ['schedule','ledger','loans','fridge','meds','pantry','filters','cards','planned','travel.events','travel.checks'];
 var S = {
-  schedule:{}, ledger:{}, loans:{}, fridge:{}, meds:{}, pantry:{}, cards:{}, planned:{},
+  schedule:{}, ledger:{}, loans:{}, fridge:{}, meds:{}, pantry:{}, filters:{}, cards:{}, planned:{},
   travel:{events:{},checks:{}},
   school:{checks:{}, prepDate:'', memo:'', updatedAt:0},
   budget:{amount:800000,updatedAt:0},
@@ -1493,14 +1534,14 @@ var lastSync = '';
 var pulling = false;
 var writeTs = {};   /* 'coll/id' → 방금 내가 쓴 시각 (늦게 도착한 옛 스냅샷을 무시) */
 var ui = {
-  room:null, tab:{schedule:'today', ledger:'spend', sched:'list'}, month:'', filter:{fridge:'all', ledger:{pay:'all',major:'all',card:'all',method:'all'}},
-  form:{schedule:false,ledger:false,loan:false,fridge:false,meds:false,pantry:false,travel:false,travelcheck:false,planned:false},
-  edit:{meds:null,pantry:null,fridge:null,ledger:null,loan:null,planned:null}, budgetEdit:false, showDone:false, catsEdit:false, cardsEdit:false, plannedView:false,
-  hideNote:{}, formOpen:false, busy:false, loanLink:{}, schoolClosed:{}
+  room:null, tab:{schedule:'today', ledger:'spend', sched:'list', pantry:'stock'}, month:'', filter:{fridge:'all', ledger:{pay:'all',major:'all',card:'all',method:'all'}},
+  form:{schedule:false,ledger:false,loan:false,fridge:false,meds:false,pantry:false,filter:false,travel:false,travelcheck:false,planned:false},
+  edit:{meds:null,pantry:null,filter:null,fridge:null,ledger:null,loan:null,planned:null}, budgetEdit:false, showDone:false, catsEdit:false, cardsEdit:false, plannedView:false,
+  pfill:null, hideNote:{}, formOpen:false, busy:false, loanLink:{}, schoolClosed:{}
 };
 
 function blankState(){
-  return {schedule:{},ledger:{},loans:{},fridge:{},meds:{},pantry:{},cards:{},planned:{},travel:{events:{},checks:{}},school:{checks:{},prepDate:'',memo:'',updatedAt:0},budget:{amount:800000,updatedAt:0},ledgerCats:{v:1,list:[],updatedAt:0},meta:{},briefing:null};
+  return {schedule:{},ledger:{},loans:{},fridge:{},meds:{},pantry:{},filters:{},cards:{},planned:{},travel:{events:{},checks:{}},school:{checks:{},prepDate:'',memo:'',updatedAt:0},budget:{amount:800000,updatedAt:0},ledgerCats:{v:1,list:[],updatedAt:0},meta:{},briefing:null};
 }
 /* 🎒 은우 입학 — 체크 상태 · 예비소집일 · 준비물 메모를 한 덩어리로 */
 function normSchool(v){
@@ -1520,6 +1561,7 @@ function normalize(raw){
   if(!raw || typeof raw !== 'object') return o;
   o.schedule = clean(raw.schedule); o.ledger = clean(raw.ledger); o.loans = clean(raw.loans);
   o.fridge = clean(raw.fridge); o.meds = clean(raw.meds); o.pantry = clean(raw.pantry);
+  o.filters = clean(raw.filters);
   o.cards = clean(raw.cards); o.planned = clean(raw.planned);
   var tr = obj(raw.travel);
   o.travel.events = clean(tr.events); o.travel.checks = clean(tr.checks);
@@ -1743,7 +1785,7 @@ function pushAll(){
 function stripIds(st){
   function c(m){ var o={}; Object.keys(m).forEach(function(k){ var v=Object.assign({},m[k]); delete v.id; o[k]=v; }); return o; }
   return {
-    schedule:c(st.schedule), ledger:c(st.ledger), loans:c(st.loans), fridge:c(st.fridge), meds:c(st.meds), pantry:c(st.pantry), cards:c(st.cards), planned:c(st.planned),
+    schedule:c(st.schedule), ledger:c(st.ledger), loans:c(st.loans), fridge:c(st.fridge), meds:c(st.meds), pantry:c(st.pantry), filters:c(st.filters), cards:c(st.cards), planned:c(st.planned),
     travel:{events:c(st.travel.events), checks:c(st.travel.checks)},
     school:st.school,
     budget:st.budget, ledgerCats:st.ledgerCats, meta:st.meta
@@ -1880,6 +1922,48 @@ function fsum(arr){ return arr.reduce(function(s,x){ return s + fqty(x); }, 0); 
 function medsLow(){ return list('meds').filter(function(x){ return x.amount === 'low'; }); }
 function medsSoon(){ return list('meds').filter(function(x){ return x.exp && daysTo(x.exp) <= 30; }); }
 function pantryLow(){ return list('pantry').filter(function(x){ return (+x.qty||0) <= (+x.min||0); }); }
+/* 🫧 필터 관리 — 방마다·기기마다 따로 등록한다 (같은 분류도 여러 개) */
+var FILTER_CAT = { air:{n:'공기청정기', e:'🌀'}, water:{n:'정수기', e:'💧'}, etc:{n:'기타', e:'🫧'} };
+var FILTER_CYCLE = [1,3,4,6,12];
+var FILTER_SOON = 14;   /* D-14 이하 또는 지난 것 = 교체 임박 */
+function filterCat(f){ return FILTER_CAT[f && f.cat] || FILTER_CAT.etc; }
+function addMonths(s, m){
+  var a = String(s||'').slice(0,10).split('-');
+  if(a.length !== 3 || !(+a[0])) return '';
+  var y = +a[0], mo = (+a[1]) - 1 + Math.round(m), day = +a[2] || 1;
+  y += Math.floor(mo / 12); mo = ((mo % 12) + 12) % 12;
+  var last = new Date(y, mo + 1, 0).getDate();   /* 1/31 + 1개월 → 2월 마지막 날 */
+  return y + '-' + p2(mo + 1) + '-' + p2(Math.min(day, last));
+}
+function filterNext(f){
+  if(!f || !f.lastDate) return '';
+  var m = Math.round(+f.cycleMonths || 0);
+  if(m < 1) return '';
+  return addMonths(dk(f.lastDate), m);
+}
+function filterDday(f){ var nx = filterNext(f); return nx ? daysTo(nx) : 9999; }
+function filterSorted(){
+  return list('filters').sort(function(a,b){
+    return filterDday(a) - filterDday(b) || String(a.name||'').localeCompare(String(b.name||''));
+  });
+}
+function filterUrgent(){ return list('filters').filter(function(f){ return filterDday(f) <= FILTER_SOON; }); }
+function filterNoStock(){ return list('filters').filter(function(f){ return (+f.stock||0) <= 0; }); }
+function filterDayText(f){
+  var nx = filterNext(f);
+  if(!nx) return '주기 없음';
+  var d = daysTo(nx);
+  return d < 0 ? (-d) + '일 지남' : d === 0 ? '오늘' : 'D-' + d;
+}
+function filterBadge(f){
+  var nx = filterNext(f);
+  if(!nx) return '<span class="dday dN">주기 없음</span>';
+  var d = daysTo(nx);
+  if(d < 0) return '<span class="dday d0">' + (-d) + '일 지남</span>';
+  if(d === 0) return '<span class="dday d0">오늘 교체</span>';
+  if(d <= FILTER_SOON) return '<span class="dday d1">D-' + d + '</span>';
+  return '<span class="dday dok">D-' + d + '</span>';
+}
 function budgetAmount(){ return (+S.budget.amount) || 800000; }
 function monthKey(){ if(!ui.month) ui.month = today().slice(0,7); return ui.month; }
 function monthRows(){
@@ -1921,6 +2005,11 @@ function summaryParts(){
     var first = list('pantry')[0];
     if(first) parts.push(esc(first.name) + ' <b>' + (+first.qty||0) + esc(first.unit||'') + '</b> 남음');
     else parts.push('창고 <b>비어 있어요</b>');
+  }
+  var fu = filterUrgent().sort(function(a,b){ return filterDday(a) - filterDday(b); });
+  if(fu.length){
+    var f0 = fu[0];
+    parts.push('🫧 필터 <b class="' + (filterDday(f0) <= 0 ? 'hot' : 'warm') + '">' + filterDayText(f0) + '</b>');
   }
   return parts;
 }
@@ -1968,17 +2057,19 @@ function renderPins(){
   ms.forEach(function(x){ issue[x.id] = 1; });
   var ic = Object.keys(issue).length;
   setPin('meds', '약 ' + list('meds').length + '종 · 임박 <b class="' + (ms.length ? 'hot' : '') + '">' + ms.length + '</b>' + (ml.length ? ' · 부족 ' + ml.length : ''), ic);
-  /* pantry */
+  /* pantry — 생활용품 + 🫧 필터 */
   var pl = pantryLow();
+  var fu = filterUrgent().sort(function(a,b){ return filterDday(a) - filterDday(b); });
+  var fpin = fu.length ? ' · 🫧 <b class="' + (filterDday(fu[0]) <= 0 ? 'hot' : 'warm') + '">' + filterDayText(fu[0]) + '</b>' : '';
   if(list('pantry').length){
     var sorted = list('pantry').sort(function(a,b){ return ((+a.qty||0)-(+a.min||0)) - ((+b.qty||0)-(+b.min||0)); });
     var a1 = sorted[0];
     var extra = sorted[1];
     var txt = esc(a1.name) + (pl.indexOf(a1) >= 0 || (+a1.qty||0) <= (+a1.min||0) ? ' <b class="hot">' + (+a1.qty||0) + esc(a1.unit||'') + '</b>' : ' <b>' + (+a1.qty||0) + esc(a1.unit||'') + '</b>');
     if(extra) txt += ' · ' + esc(extra.name) + ((+extra.qty||0) <= (+extra.min||0) ? ' <b class="hot">부족</b>' : ' ' + (+extra.qty||0) + esc(extra.unit||''));
-    setPin('pantry', txt, pl.length);
+    setPin('pantry', txt + fpin, pl.length + fu.length);
   }else{
-    setPin('pantry', '생활용품 <b>비어 있어요</b>', 0);
+    setPin('pantry', (list('filters').length ? '필터 <b>' + list('filters').length + '개</b> 관리 중' : '생활용품 <b>비어 있어요</b>') + fpin, fu.length);
   }
   /* travel */
   var ev = upcomingEvents(), ck = list('travel.checks');
@@ -2100,6 +2191,15 @@ function sooniAlertRows(){
     out.push({e:'📦', cls:'sky', room:'pantry', t:'창고 ' + low.length + '종이 부족해요',
       s: low.slice(0,3).map(function(x){ return esc(x.name) + ' ' + (+x.qty||0) + esc(x.unit||''); }).join(' · ')});
   }
+  /* 🫧 필터 — 기한이 D-14 이하이거나 지난 것 */
+  var fu = filterUrgent().sort(function(a,b){ return filterDday(a) - filterDday(b); });
+  if(fu.length){
+    var fOver = fu.filter(function(f){ return filterDday(f) < 0; }).length;
+    out.push({e:'🫧', cls:'sky', room:'pantry', tab:'filter',
+      t: fOver ? '필터 ' + fOver + '개 교체 기한이 지났어요' : '필터 ' + fu.length + '개 교체 때가 됐어요',
+      s: fu.slice(0,3).map(function(f){ return esc(f.name || '필터') + ' ' + filterDayText(f); }).join(' · ') +
+        ' — 갈고 나면 <b>교체 완료</b>를 눌러 주세요'});
+  }
   var fs = fridgeSoon().sort(function(a,b){ return daysTo(a.exp) - daysTo(b.exp); });
   if(fs.length){
     out.push({e:'🧊', cls:'mnt', room:'fridge', t:'냉장고 임박 ' + fsum(fs) + '개',
@@ -2118,7 +2218,7 @@ function sooniAlertRows(){
   return out;
 }
 function sooniAlertCount(){
-  return loanDueList().length + pantryLow().length + fridgeSoon().length;
+  return loanDueList().length + pantryLow().length + filterUrgent().length + fridgeSoon().length;
 }
 function alertsBody(){
   var n = sooniAlertCount();
@@ -2276,7 +2376,12 @@ function subFor(room){
     return list('meds').length + '종 · 임박 ' + medsSoon().length + ' · 부족 ' + medsLow().length;
   }
   if(room === 'pantry'){
-    return list('pantry').length + '종 · 부족 ' + pantryLow().length;
+    if(ui.tab.pantry === 'filter'){
+      var fl = list('filters');
+      return '필터 ' + fl.length + '개 · 교체 임박 ' + filterUrgent().length + ' · 여분 없음 ' + filterNoStock().length;
+    }
+    var pfu = filterUrgent().length;
+    return list('pantry').length + '종 · 부족 ' + pantryLow().length + (pfu ? ' · 🫧 필터 임박 ' + pfu : '');
   }
   if(room === 'travel'){
     var ck = list('travel.checks');
@@ -3637,8 +3742,19 @@ function medForm(x, id){
   '</form>';
 }
 
-/* ---------------- pantry ---------------- */
+/* ---------------- pantry · 🫧 필터 관리 ---------------- */
+function pantryTabs(){
+  var st = ui.tab.pantry === 'filter' ? 'filter' : 'stock';
+  var fu = filterUrgent().length;
+  return '<div class="ltabs">' +
+    '<button type="button" class="ltab' + (st !== 'filter' ? ' on' : '') + '" data-act="ptab" data-v="stock">📦 재고</button>' +
+    '<button type="button" class="ltab' + (st === 'filter' ? ' on' : '') + '" data-act="ptab" data-v="filter">🫧 필터 관리' + (fu ? '<span class="n">' + fu + '</span>' : '') + '</button>' +
+  '</div>';
+}
 function pantryBody(){
+  return pantryTabs() + (ui.tab.pantry === 'filter' ? filterBody() : pantryStockBody());
+}
+function pantryStockBody(){
   var rs = list('pantry').sort(function(a,b){
     var la = (+a.qty||0) <= (+a.min||0) ? 0 : 1, lb = (+b.qty||0) <= (+b.min||0) ? 0 : 1;
     return la - lb || String(a.name||'').localeCompare(String(b.name||''));
@@ -3678,6 +3794,111 @@ function pantryBody(){
     h += '</div>';
     h += '<div class="fnote" style="margin-top:9px">−／+ 를 누르면 바로 저장돼요.</div>';
   }
+  return h;
+}
+
+/* 🫧 필터 관리 — 같은 분류라도 기기마다 따로 (거실·안방·아이방…)
+   빠른 추가 칩은 이름·분류·주기를 미리 넣어 폼을 열어 준다. 저장은 진순님이 확인하고 누른다. */
+var FILTER_QUICK = [
+  {name:'거실 공기청정기 헤파필터', cat:'air', cycle:6},
+  {name:'안방 공기청정기 헤파필터', cat:'air', cycle:6},
+  {name:'아이방 공기청정기 헤파필터', cat:'air', cycle:6},
+  {name:'주방 정수기 필터', cat:'water', cycle:4}
+];
+function filterQuickChips(compact){
+  var h = '<div class="fquick' + (compact ? ' sm' : '') + '">';
+  if(!compact) h += '<span class="fqlab">빠른 추가</span>';
+  FILTER_QUICK.forEach(function(q,i){
+    h += '<button type="button" data-act="fquick" data-i="' + i + '">' + FILTER_CAT[q.cat].e + ' ' +
+      esc(q.name.replace(/ (헤파)?필터$/, '')) + ' · ' + q.cycle + '개월</button>';
+  });
+  h += '</div>';
+  return h;
+}
+function filterCatCounts(){
+  var fl = list('filters'), out = [];
+  ['air','water','etc'].forEach(function(k){
+    var n = fl.filter(function(f){ return (f.cat || 'etc') === k; }).length;
+    if(n) out.push('<span>' + FILTER_CAT[k].e + ' ' + FILTER_CAT[k].n + ' <b>' + n + '</b></span>');
+  });
+  return out.length ? '<div class="fsum">' + out.join('') + '</div>' : '';
+}
+function filterForm(x){
+  x = x || {};
+  var editing = !!(x && x.id && items('filters')[x.id]);
+  var cyc = Math.round(+x.cycleMonths || 0);
+  if(cyc < 1) cyc = 6;
+  var h = '<form class="form" data-form="filter"' + (editing ? ' data-id="' + x.id + '"' : '') + '>' +
+    (editing ? '<div class="fnote">✎ ' + esc(x.name || '') + ' 고치는 중</div>' : '') +
+    '<label><span class="flbl">필터 이름 · 기기마다 따로</span>' +
+      '<input name="name" maxlength="40" placeholder="예) 거실 공기청정기 헤파필터" value="' + esc(x.name || '') + '" required></label>' +
+    '<div class="fl"><label><span class="flbl">분류</span><select name="cat">' + opts(FILTER_CAT, x.cat || 'air') + '</select></label>' +
+    '<label><span class="flbl">마지막 교체일</span><input type="date" name="lastDate" value="' + esc(x.lastDate || today()) + '" required></label></div>' +
+    '<div><span class="flbl">교체 주기</span><div class="fcyc">' +
+      FILTER_CYCLE.map(function(m){
+        return '<button type="button" class="fchip' + (m === cyc ? ' on' : '') + '" data-act="fcycle" data-v="' + m + '">' + m + '개월</button>';
+      }).join('') +
+    '</div><div class="fcycin"><input name="cycleMonths" inputmode="numeric" value="' + cyc + '" required><span>개월마다</span></div></div>' +
+    '<div class="fl"><label><span class="flbl">여분 필터</span><input name="stock" inputmode="numeric" placeholder="0" value="' + (editing ? (+x.stock||0) : '') + '"></label>' +
+    '<label><span class="flbl">메모 (모델명 등)</span><input name="memo" maxlength="60" placeholder="예) 삼성 AX60 · 헤파 2개입" value="' + esc(x.memo || '') + '"></label></div>' +
+    '<div class="fbtns"><button type="button" class="btn b2" data-act="formcancel">취소</button><button type="submit" class="btn b1">저장</button></div>' +
+  '</form>';
+  return h;
+}
+function filterCard(f){
+  var d = filterDday(f), nx = filterNext(f);
+  var cls = d < 0 ? ' over' : d <= FILTER_SOON ? ' soon' : '';
+  var cat = filterCat(f);
+  var stock = Math.max(0, Math.round(+f.stock || 0));
+  return '<div class="fcard' + cls + '">' +
+    '<div class="fcard-h"><span class="chip sky">' + cat.e + ' ' + cat.n + '</span>' +
+      (nx ? '<span class="fnext">다음 ' + shortDate(nx) + '</span>' : '<span class="fnext">주기를 정해 주세요</span>') +
+      '<span class="facts">' +
+        '<button type="button" class="ib" data-act="fedit" data-id="' + f.id + '" aria-label="수정">✎</button>' +
+        '<button type="button" class="ib del" data-act="del" data-coll="filters" data-id="' + f.id + '" aria-label="삭제">🗑</button>' +
+      '</span></div>' +
+    '<div class="r-t">' + esc(f.name || '(이름 없음)') + '</div>' +
+    '<div class="frow">' + filterBadge(f) +
+      '<span class="fcyc-t">' + (Math.round(+f.cycleMonths || 0) || '–') + '개월마다</span>' +
+      (stock ? '' : '<span class="chip rosa">여분 없음</span>') +
+    '</div>' +
+    '<div class="frow">' +
+      '<span class="fstock">여분</span>' +
+      '<div class="stp sm"><button type="button" data-act="fstep" data-id="' + f.id + '" data-d="-1" aria-label="여분 하나 줄이기">−</button>' +
+        '<span class="qv">' + stock + '</span>' +
+        '<button type="button" data-act="fstep" data-id="' + f.id + '" data-d="1" aria-label="여분 하나 늘리기">＋</button></div>' +
+      '<button type="button" class="btn fgo" data-act="freplace" data-id="' + f.id + '">✅ 교체 완료</button>' +
+    '</div>' +
+    (f.memo ? '<div class="r-s">' + esc(f.memo) + '</div>' : '') +
+  '</div>';
+}
+function filterBody(){
+  var fs = filterSorted();
+  var ed = ui.edit.filter ? Object.assign({id:ui.edit.filter}, items('filters')[ui.edit.filter] || {}) : null;
+  var h = '';
+  if(ui.form.filter){
+    var seed = ed || (ui.pfill ? {name:ui.pfill.name, cat:ui.pfill.cat, cycleMonths:ui.pfill.cycle, lastDate:today(), stock:0} : null);
+    h += filterForm(seed);
+  }
+  if(!fs.length){
+    h += emptyBox('🫧', '아직 등록한 필터가 없어요',
+      '공기청정기·정수기 필터는 <b>기기마다 따로</b> 등록해 두면 언제 갈지 잊지 않아요. 거실·안방·아이방처럼 방이 다르면 하나씩 더 넣으면 돼요.');
+    h += filterQuickChips(false);
+    h += '<div class="fnote" style="text-align:center">아래 <b>+ 필터 추가</b>로 직접 넣어도 돼요. 같은 기기 필터를 여러 개 둘 때는 기기 이름을 다르게 적어 주세요.</div>';
+    return h;
+  }
+  var urgent = filterUrgent(), noStock = filterNoStock();
+  h += '<div class="fstat">' +
+    '<div class="fst"><span class="k">등록</span><b>' + fs.length + '</b><span class="u">개</span></div>' +
+    '<div class="fst' + (urgent.length ? ' hot' : '') + '"><span class="k">교체 임박·지남</span><b>' + urgent.length + '</b><span class="u">개</span></div>' +
+    '<div class="fst' + (noStock.length ? ' warm' : '') + '"><span class="k">여분 없음</span><b>' + noStock.length + '</b><span class="u">개</span></div>' +
+  '</div>';
+  h += filterCatCounts();
+  h += filterQuickChips(true);
+  h += '<div class="list">';
+  fs.forEach(function(f){ h += filterCard(f); });
+  h += '</div>';
+  h += '<div class="fnote" style="margin-top:9px">✅ 교체 완료를 누르면 마지막 교체일이 오늘로 바뀌고, 여분 필터가 1개 줄어요.</div>';
   return h;
 }
 
@@ -3762,7 +3983,10 @@ function footFor(room){
   if(room === 'schedule') return ui.tab.sched === 'school' ? '' : '<button type="button" class="btn b1" data-act="form" data-form="schedule">+ 일정 추가</button>';
   if(room === 'fridge') return '<button type="button" class="btn b1" data-act="form" data-form="fridge">+ 품목 추가</button>';
   if(room === 'meds') return '<button type="button" class="btn b1" data-act="form" data-form="meds">+ 약 추가</button>';
-  if(room === 'pantry') return '<button type="button" class="btn b1" data-act="form" data-form="pantry">+ 품목 추가</button>';
+  if(room === 'pantry'){
+    if(ui.tab.pantry === 'filter') return ui.form.filter ? '' : '<button type="button" class="btn b1" data-act="form" data-form="filter">+ 필터 추가</button>';
+    return '<button type="button" class="btn b1" data-act="form" data-form="pantry">+ 품목 추가</button>';
+  }
   if(room === 'travel') return '<button type="button" class="btn b1" data-act="form" data-form="travel">+ 행사 추가</button>';
   return '';
 }
@@ -3798,6 +4022,7 @@ function openRoom(room, opts){
   ui.room = room;
   if(room === 'ledger'){ monthKey(); ui.catsEdit = false; ui.cardsEdit = false; ui.plannedView = false; ui.tab.ledger = (opts && opts.tab === 'loan') ? 'loan' : 'spend'; }
   if(room === 'schedule'){ ui.tab.sched = (opts && opts.sched === 'school') ? 'school' : 'list'; }
+  if(room === 'pantry'){ ui.tab.pantry = (opts && opts.tab === 'filter') ? 'filter' : 'stock'; }
   document.body.classList.add('open');
   var body = document.getElementById('shBody');
   body.innerHTML = '';
@@ -3807,7 +4032,8 @@ function openRoom(room, opts){
 function closeRoom(){
   ui.room = null;
   ui.formOpen = false;
-  ui.edit.meds = null; ui.edit.pantry = null; ui.edit.fridge = null; ui.edit.ledger = null; ui.edit.loan = null; ui.edit.planned = null; ui.budgetEdit = false; ui.catsEdit = false; ui.cardsEdit = false; ui.plannedView = false;
+  ui.edit.meds = null; ui.edit.pantry = null; ui.edit.filter = null; ui.edit.fridge = null; ui.edit.ledger = null; ui.edit.loan = null; ui.edit.planned = null; ui.budgetEdit = false; ui.catsEdit = false; ui.cardsEdit = false; ui.plannedView = false;
+  ui.pfill = null;
   Object.keys(ui.form).forEach(function(k){ ui.form[k] = false; });
   document.body.classList.remove('open');
 }
@@ -3861,6 +4087,75 @@ document.addEventListener('click', function(e){
     ui.formOpen = false; ui.edit.meds = null; ui.edit.fridge = null;
     renderSheet();
     var sb = document.getElementById('shBody'); if(sb) sb.scrollTop = 0;
+    return;
+  }
+  /* 🫧 창고 안 필터 관리 탭 */
+  if(act === 'ptab'){
+    var ptv = el.getAttribute('data-v') || 'stock';
+    if(ptv === (ui.tab.pantry || 'stock')) return;
+    ui.tab.pantry = ptv;
+    Object.keys(ui.form).forEach(function(k){ ui.form[k] = false; });
+    ui.formOpen = false; ui.edit.filter = null; ui.pfill = null;
+    renderSheet();
+    var pb = document.getElementById('shBody'); if(pb) pb.scrollTop = 0;
+    return;
+  }
+  if(act === 'fquick'){
+    var fqi = FILTER_QUICK[+el.getAttribute('data-i')];
+    if(!fqi) return;
+    Object.keys(ui.form).forEach(function(k){ ui.form[k] = false; });
+    ui.edit.filter = null;
+    ui.pfill = {name:fqi.name, cat:fqi.cat, cycle:fqi.cycle};
+    ui.form.filter = true; ui.formOpen = true;
+    renderSheet();
+    var fqin = document.querySelector('#shBody form[data-form="filter"] input[name="name"]');
+    if(fqin) setTimeout(function(){ try{ fqin.focus({preventScroll:true}); fqin.select(); }catch(err){} }, 60);
+    return;
+  }
+  if(act === 'fcycle'){
+    var fcv = el.getAttribute('data-v');
+    var fcf = el.closest('form');
+    if(!fcf) return;
+    var fci = fcf.querySelector('input[name="cycleMonths"]');
+    if(fci) fci.value = fcv;
+    Array.prototype.forEach.call(fcf.querySelectorAll('.fcyc .fchip'), function(b){
+      b.classList.toggle('on', b.getAttribute('data-v') === fcv);
+    });
+    return;
+  }
+  if(act === 'fedit'){
+    var ffe = el.getAttribute('data-id');
+    if(!items('filters')[ffe]) return;
+    Object.keys(ui.form).forEach(function(k){ ui.form[k] = false; });
+    ui.edit.filter = ffe; ui.pfill = null; ui.form.filter = true; ui.formOpen = true;
+    renderSheet();
+    var ffn = document.querySelector('#shBody form[data-form="filter"] input[name="name"]');
+    if(ffn) setTimeout(function(){ try{ ffn.focus({preventScroll:true}); }catch(err){} }, 60);
+    return;
+  }
+  if(act === 'fstep'){
+    var fsi = el.getAttribute('data-id'), fd = +el.getAttribute('data-d');
+    var fsit = items('filters')[fsi];
+    if(!fsit) return;
+    var fsn = Math.max(0, Math.min(99, Math.round(+fsit.stock || 0) + fd));
+    put('filters', fsi, Object.assign({}, fsit, {stock:fsn}));
+    return;
+  }
+  if(act === 'freplace'){
+    var fri = el.getAttribute('data-id');
+    var frit = items('filters')[fri];
+    if(!frit) return;
+    var fbefore = Object.assign({}, frit);
+    var fstock = Math.max(0, Math.round(+frit.stock || 0));
+    var fnextStock = fstock > 0 ? fstock - 1 : 0;
+    var frec = Object.assign({}, frit, {lastDate:today(), stock:fnextStock});
+    put('filters', fri, frec);
+    var fnx = filterNext(frec);
+    toast('오늘 교체 완료 · 다음은 ' + (fnx ? shortDate(fnx) : '주기를 정해 주세요') +
+      (fstock > 0 ? ' · 여분 ' + fnextStock + '개 남았어요' : ' · 여분 없어요'), '되돌리기', function(){
+      put('filters', fri, fbefore);
+      toast('되돌렸어요');
+    });
     return;
   }
   /* 🎒 은우 입학 */
@@ -4079,6 +4374,7 @@ document.addEventListener('click', function(e){
     if(f !== 'loan') ui.edit.loan = null;
     if(f !== 'fridge') ui.edit.fridge = null;
     if(f !== 'planned'){ ui.edit.planned = null; }
+    if(f === 'filter'){ ui.edit.filter = null; ui.pfill = null; }
     if(f === 'ledger' || f === 'loan'){ ui.catsEdit = false; ui.plannedView = false; }
     renderSheet();
     var first = document.querySelector('#shBody form[data-form="' + f + '"] input');
@@ -4087,7 +4383,8 @@ document.addEventListener('click', function(e){
   }
   if(act === 'formcancel'){
     Object.keys(ui.form).forEach(function(k){ ui.form[k] = false; });
-    ui.formOpen = false; ui.edit.meds = null; ui.edit.pantry = null; ui.edit.fridge = null; ui.edit.ledger = null; ui.edit.loan = null; ui.edit.planned = null; ui.budgetEdit = false;
+    ui.formOpen = false; ui.edit.meds = null; ui.edit.pantry = null; ui.edit.filter = null; ui.edit.fridge = null; ui.edit.ledger = null; ui.edit.loan = null; ui.edit.planned = null; ui.budgetEdit = false;
+    ui.pfill = null;
     renderSheet(); return;
   }
   if(act === 'edit'){
@@ -4385,6 +4682,25 @@ document.addEventListener('submit', function(e){
     }));
     ui.form.pantry = false; ui.formOpen = false; ui.edit.pantry = null;
     renderSheet(); toast(pid ? '고쳤어요' : '창고에 넣어 뒀어요');
+    return;
+  }
+  if(kind === 'filter'){
+    var fnm = g('name');
+    if(!fnm){ toast('필터 이름을 적어 주세요'); return; }
+    var fcat = g('cat'); if(!FILTER_CAT[fcat]) fcat = 'etc';
+    var fld = g('lastDate');
+    if(!/^\d{4}-\d{2}-\d{2}$/.test(fld)){ toast('마지막 교체일을 골라 주세요'); return; }
+    var fcm = Math.round(parseInt(String(g('cycleMonths')).replace(/[^0-9]/g,''), 10) || 0);
+    if(fcm < 1 || fcm > 60){ toast('교체 주기를 1~60개월 사이로 적어 주세요'); return; }
+    var fst = Math.max(0, Math.min(99, parseInt(String(g('stock')).replace(/[^0-9]/g,''), 10) || 0));
+    var feid = f.getAttribute('data-id');
+    var fbase = feid && items('filters')[feid] ? items('filters')[feid] : {};
+    var fnew = Object.assign({}, fbase, {name:fnm, cat:fcat, lastDate:fld, cycleMonths:fcm, stock:fst, memo:g('memo')});
+    put('filters', feid || newId(), fnew);
+    ui.form.filter = false; ui.formOpen = false; ui.edit.filter = null; ui.pfill = null;
+    renderSheet();
+    var fnx2 = filterNext(fnew);
+    toast((feid ? '고쳤어요' : '필터를 등록했어요') + ' · 다음 교체 ' + (fnx2 ? shortDate(fnx2) : '-'));
     return;
   }
   if(kind === 'travel'){
