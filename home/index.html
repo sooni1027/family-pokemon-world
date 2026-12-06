@@ -203,37 +203,76 @@ h1{margin:4px 0 0;font-size:25px;font-weight:840;letter-spacing:-0.045em;line-he
 .scrapbar .sb-more{font-size:10.8px;font-weight:800;color:#6A4FD4;background:#F1EAFB;border-radius:999px;padding:5px 10px;white-space:nowrap;flex:0 0 auto;}
 body.open .scrapbar{filter:blur(1.5px);opacity:.5;}
 
-/* 🔖 스크랩함 시트 */
-.scsearch{display:flex;align-items:center;gap:8px;background:#fff;border:1px solid #E6DBF7;border-radius:14px;padding:0 10px;margin:0 0 9px;}
-.scsearch input{border:0;background:transparent;padding:10px 0;font-size:13.5px;font-weight:650;}
+/* 🔖 스크랩함 시트 — 문서함 스타일 (작은 아이콘 · 가로 카드 · 2열 폴더) */
+.scsearch{display:flex;align-items:center;gap:7px;background:#fff;border:1px solid #E8E1F2;border-radius:12px;padding:0 10px;margin:0 0 2px;}
+.scsearch input{border:0;background:transparent;padding:9px 0;font-size:13px;font-weight:640;}
 .scsearch input:focus{box-shadow:none;border-color:transparent;}
-.scsearch .scsi{font-size:13.5px;flex:0 0 auto;opacity:.65;}
-.scsearch .scx{flex:0 0 auto;font-size:12px;color:#B5A4C9;padding:4px 2px;}
-.scchips{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 12px;align-items:center;}
-.scchips .fchip{font-size:11.1px;padding:6px 10px;letter-spacing:-0.02em;}
-.scchips .fchip b{font-weight:860;margin-left:3px;opacity:.8;font-variant-numeric:tabular-nums;}
-.scchips .scadd{padding:6px 10px;border-radius:999px;background:#fff;border:1px dashed #D9C9F6;color:#7B5CE6;font-size:10.9px;font-weight:800;white-space:nowrap;}
-.scard{background:#fff;border:1px solid #EEE4FB;border-radius:16px;padding:11px 12px;display:flex;flex-direction:column;gap:5px;margin-bottom:8px;}
-.scard .sc-top{display:flex;align-items:center;gap:6px;flex-wrap:wrap;}
-.scbadge{font-size:10.4px;font-weight:820;padding:3px 8px;border-radius:999px;white-space:nowrap;letter-spacing:-0.02em;}
-.scard .sc-dom{font-size:10.3px;font-weight:700;color:#A291AE;margin-left:auto;max-width:46%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
-.sc-t{font-size:13.8px;font-weight:780;color:#392C47;line-height:1.35;letter-spacing:-0.02em;word-break:break-word;}
-.sc-m{font-size:11.6px;font-weight:600;color:#8B7C99;line-height:1.45;word-break:break-word;}
-.sc-foot{display:flex;align-items:center;gap:6px;margin-top:2px;}
-.sc-date{font-size:10.5px;font-weight:700;color:#B0A3BD;margin-right:auto;font-variant-numeric:tabular-nums;}
-.sclink{font-size:10.8px;font-weight:830;color:#1B7F63;background:#E7F7F0;border-radius:999px;padding:5px 10px;text-decoration:none;white-space:nowrap;}
+.scsearch .scsi{font-size:13px;flex:0 0 auto;opacity:.55;}
+.scsearch .scx{flex:0 0 auto;font-size:11.5px;color:#B5A4C9;padding:4px 2px;}
+.scsec{margin:13px 0 0;}
+.scsec-hd{display:flex;align-items:center;gap:7px;margin:0 2px 8px;min-height:23px;}
+.scsec-t{font-size:12.6px;font-weight:820;color:#4B3A5E;letter-spacing:-0.03em;}
+.scsec-n{font-size:10.6px;font-weight:700;color:#A99BB5;font-variant-numeric:tabular-nums;}
+.scsec-more{margin-left:auto;font-size:11px;font-weight:800;color:#5B6FD6;background:#EEF2FF;border-radius:999px;padding:5px 10px;white-space:nowrap;letter-spacing:-0.02em;flex:0 0 auto;}
+.scsec-more:active{background:#E3EAFF;}
+.scsec-more.add{color:#7B5CE6;background:#fff;border:1px dashed #D9C9F6;padding:4px 9px;}
+.scsec-more.add:active{background:#F7F1FF;}
+/* 최근 추가된 — 가로 스크롤 컴팩트 카드 */
+.scrail{display:flex;gap:10px;overflow-x:auto;overflow-y:hidden;padding:1px 2px 7px;scroll-snap-type:x proximity;-webkit-overflow-scrolling:touch;scrollbar-width:none;}
+.scrail::-webkit-scrollbar{display:none;}
+.scc{flex:0 0 auto;width:148px;background:#fff;border:1px solid #EDE7F4;border-radius:14px;padding:8px 9px 7px;display:flex;flex-direction:column;scroll-snap-align:start;text-align:left;}
+.scc-top{display:flex;align-items:center;gap:4px;min-height:21px;}
+.scc .scbadge{font-size:9.2px;padding:2px 6px;max-width:104px;overflow:hidden;text-overflow:ellipsis;letter-spacing:-0.02em;}
+.scdots{margin-left:auto;width:21px;height:21px;border-radius:50%;background:#F4F1F8;color:#8B7C99;font-size:10px;font-weight:900;display:grid;place-items:center;line-height:1;flex:0 0 auto;letter-spacing:0;}
+.scdots:active{background:#EAE3F3;}
+.scc.on{border-color:#D6C6F4;box-shadow:0 8px 18px -16px rgba(90,60,170,.8);}
+.scc-body{display:flex;flex-direction:column;gap:2px;text-decoration:none;color:inherit;margin-top:6px;min-width:0;}
+.scc-t{font-size:11.8px;font-weight:780;color:#392C47;line-height:1.32;letter-spacing:-0.02em;height:2.64em;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;word-break:break-word;}
+.scc-dom{font-size:9.9px;font-weight:700;color:#A291AE;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;letter-spacing:-0.01em;}
+.scc-date{font-size:9.7px;font-weight:700;color:#B4A6C0;margin-top:4px;font-variant-numeric:tabular-nums;}
+.scmenu{display:flex;gap:5px;margin:6px -1px 0;background:#FBF8FF;border:1px solid #EFE7FB;border-radius:9px;padding:3px;}
+.scmenu button{flex:1;font-size:10px;font-weight:800;color:#6A4FD4;background:#fff;border-radius:7px;padding:5px 2px;white-space:nowrap;}
+.scmenu button.del{color:#C0607F;}
+/* 폴더 — 2열 그리드 · 30px 아이콘 */
+.scfolders{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;padding:0 1px;}
+.scfolder{display:flex;align-items:center;gap:9px;background:#fff;border:1px solid #EDE7F4;border-radius:12px;padding:9px 10px;text-align:left;min-width:0;color:inherit;}
+.scfolder:active{background:#FBF9FF;}
+.scfic{width:30px;height:30px;border-radius:9px;display:grid;place-items:center;font-size:14px;flex:0 0 auto;line-height:1;}
+.scf-tx{min-width:0;display:flex;flex-direction:column;gap:1px;}
+.scf-nm{font-size:12px;font-weight:790;color:#3F3150;letter-spacing:-0.025em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.scf-n{font-size:10px;font-weight:670;color:#A99BB5;font-variant-numeric:tabular-nums;}
+/* 목록 보기(전체·폴더·검색) */
+.scback{display:inline-flex;align-items:center;gap:4px;font-size:11.5px;font-weight:800;color:#6A4FD4;background:#F4EEFF;border-radius:999px;padding:6px 11px;margin:2px 0 10px;letter-spacing:-0.02em;}
+.scback:active{background:#EBE1FB;}
+.scviewhd{display:flex;align-items:center;gap:8px;margin:0 2px 9px;}
+.scviewhd .scfic{width:28px;height:28px;font-size:13px;border-radius:8px;}
+.scvh-t{font-size:13.8px;font-weight:820;color:#392C47;letter-spacing:-0.03em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.scvh-n{font-size:10.6px;font-weight:700;color:#A99BB5;margin-left:auto;white-space:nowrap;font-variant-numeric:tabular-nums;}
+.scard{display:flex;align-items:flex-start;gap:9px;background:#fff;border:1px solid #EDE7F4;border-radius:14px;padding:10px;margin-bottom:7px;}
+.sc-ico{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;font-size:15px;flex:0 0 auto;line-height:1;}
+.sc-main{min-width:0;flex:1 1 auto;display:flex;flex-direction:column;gap:2px;}
+.scbadge{font-size:9.6px;font-weight:820;padding:2px 7px;border-radius:999px;white-space:nowrap;letter-spacing:-0.02em;}
+.sc-t{font-size:12.6px;font-weight:780;color:#392C47;line-height:1.35;letter-spacing:-0.02em;word-break:break-word;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;}
+.sc-m{font-size:11px;font-weight:600;color:#8B7C99;line-height:1.42;word-break:break-word;display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical;overflow:hidden;}
+.sc-meta{display:flex;align-items:center;gap:6px;margin-top:3px;min-width:0;}
+.sc-dom{font-size:9.9px;font-weight:700;color:#A291AE;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0;}
+.sc-date{font-size:9.8px;font-weight:700;color:#B4A6C0;white-space:nowrap;font-variant-numeric:tabular-nums;margin-left:auto;}
+.sc-acts{display:flex;flex-direction:column;align-items:flex-end;gap:5px;flex:0 0 auto;}
+.sc-arow{display:flex;gap:4px;}
+.sclink{font-size:10px;font-weight:830;color:#1B7F63;background:#E7F7F0;border-radius:999px;padding:4px 9px;text-decoration:none;white-space:nowrap;}
 .sclink:active{background:#D8F0E6;}
-.scib{width:27px;height:27px;border-radius:50%;background:#F2EAFB;color:#A28FBD;display:grid;place-items:center;font-size:11.5px;font-weight:800;flex:0 0 auto;}
+.scib{width:24px;height:24px;border-radius:50%;background:#F2EAFB;color:#A28FBD;display:grid;place-items:center;font-size:10.5px;font-weight:800;flex:0 0 auto;}
 .scib:active{background:#E8DCF8;}
 .scib.del{color:#C9A9C1;}
 .sc-sug{display:flex;align-items:center;gap:5px;background:#F3FBFF;border:1px dashed #C9E6F4;color:#3B7BA6;font-size:11.1px;font-weight:640;padding:8px 10px;border-radius:11px;line-height:1.45;word-break:keep-all;}
 .sc-sug[hidden]{display:none;}
 .sc-sug b{font-weight:840;color:#256B96;}
 .sc-flbl i{font-style:normal;font-weight:700;color:#B4A6C0;}
-.sc-empty{background:#FBF7FF;border:1px dashed #E2D5F7;border-radius:16px;padding:16px 14px;text-align:center;color:#8B7C99;font-size:11.8px;font-weight:640;line-height:1.6;}
-.sc-empty .sce{font-size:26px;display:block;margin-bottom:6px;}
+.sc-empty{background:#FBF9FE;border:1px dashed #E5DBF4;border-radius:14px;padding:15px 14px;text-align:center;color:#8B7C99;font-size:11.6px;font-weight:640;line-height:1.6;}
+.sc-empty .sce{font-size:24px;display:block;margin-bottom:5px;}
 .sc-empty b{color:#6A4FD4;font-weight:830;}
-.sc-note{font-size:10.6px;font-weight:620;color:#A291AE;line-height:1.5;padding:2px 4px 10px;}
+.sc-empty.slim{padding:12px 12px;font-size:11.2px;}
+.sc-note{font-size:10.4px;font-weight:620;color:#A99BB5;line-height:1.5;padding:14px 4px 10px;}
 
 /* ================= sheet ================= */
 body.open{overflow:hidden;}
@@ -920,9 +959,11 @@ body.open #toast{bottom:104px;}
   .scrapbar .sb-nm{font-size:12.4px;}
   .scrapbar .sb-mini{font-size:10.4px;}
   .scrapbar .sb-more{font-size:9.8px;padding:4px 8px;}
-  .scard{padding:10px;}
-  .sc-t{font-size:13.2px;}
-  .scchips .fchip{font-size:10.6px;padding:6px 9px;}
+  .scard{padding:9px;gap:8px;}
+  .sc-ico{width:31px;height:31px;font-size:14px;border-radius:9px;}
+  .sc-t{font-size:12.2px;}
+  .scc{width:144px;}
+  .scsec-more{font-size:10.6px;padding:4px 9px;}
 
   .hint{
     position:static;left:0;top:0;margin:18px 0 26px;padding:0 20px;
@@ -1716,7 +1757,7 @@ var ui = {
   room:null, tab:{schedule:'today', ledger:'spend', sched:'list', pantry:'stock'}, month:'', filter:{fridge:'all', ledger:{pay:'all',major:'all',card:'all',method:'all'}},
   form:{schedule:false,ledger:false,loan:false,fridge:false,meds:false,pantry:false,filter:false,travel:false,travelcheck:false,planned:false,scrap:false,scrapcat:false},
   edit:{meds:null,pantry:null,filter:null,fridge:null,ledger:null,loan:null,planned:null,scrap:null}, budgetEdit:false, showDone:false, catsEdit:false, cardsEdit:false, plannedView:false,
-  scrapQ:'', scrapCat:'all',
+  scrapQ:'', scrapCat:'all', scrapAll:false, scrapMenu:null, scrapAddCat:'',
   pfill:null, hideNote:{}, formOpen:false, busy:false, loanLink:{}, schoolClosed:{}
 };
 
@@ -2585,12 +2626,15 @@ function subFor(room){
   }
   if(room === 'scraps'){
     var sall = list('scraps').length;
-    if(!sall) return '링크를 주제별로 모아 두는 곳 · 아직 비어 있어요';
-    var scnt = scrapCounts();
-    var used = Object.keys(scnt).length;
-    var found = scrapFiltered().length;
-    return '링크 ' + sall + '개 · 주제 ' + used + '가지' +
-      ((String(ui.scrapQ || '').trim() || (ui.scrapCat && ui.scrapCat !== 'all')) ? ' · 보이는 ' + found + '개' : '');
+    if(!sall) return '링크를 폴더별로 모아 두는 곳 · 아직 비어 있어요';
+    var q = String(ui.scrapQ || '').trim();
+    if(q) return '‘' + q + '’ 검색 · ' + scrapFiltered().length + '개';
+    if(ui.scrapAll) return '전체 링크 ' + sall + '개';
+    if(ui.scrapCat && ui.scrapCat !== 'all'){
+      var fm = scrapCatMeta(ui.scrapCat);
+      return scrapLabel(fm) + ' 폴더 · ' + (scrapCounts()[ui.scrapCat] || 0) + '개';
+    }
+    return '링크 ' + sall + '개 · 폴더 ' + scrapCats().length + '개';
   }
   return '';
 }
@@ -4264,7 +4308,7 @@ function scrapCounts(){
 }
 function scrapFiltered(){
   var q = String(ui.scrapQ || '').trim().toLowerCase();
-  var cat = ui.scrapCat || 'all';
+  var cat = q ? 'all' : (ui.scrapCat || 'all');   /* 검색은 폴더 상관없이 전체에서 */
   var words = q.split(/\s+/).filter(Boolean);
   return scrapsAll().filter(function(x){
     if(cat !== 'all' && (x.cat || 'etc') !== cat) return false;
@@ -4280,71 +4324,127 @@ function scrapCatOpts(sel){
     return '<option value="' + esc(c.key) + '"' + (c.key === sel ? ' selected' : '') + '>' + esc(scrapLabel(m)) + '</option>';
   }).join('');
 }
-function scrapChipsHTML(){
-  var counts = scrapCounts(), total = list('scraps').length;
-  var h = '<div class="scchips" id="scChips">';
-  h += '<button type="button" class="fchip' + (ui.scrapCat === 'all' ? ' on' : '') + '" data-act="scfilter" data-cat="all">전체<b>' + total + '</b></button>';
-  scrapCats().forEach(function(c){
-    var n = counts[c.key] || 0;
-    if(!n && ui.scrapCat !== c.key) return;   /* 빈 주제는 숨겨 칩 줄을 짧게 */
-    h += '<button type="button" class="fchip' + (ui.scrapCat === c.key ? ' on' : '') + '" data-act="scfilter" data-cat="' + esc(c.key) + '">' +
-      esc(scrapLabel(scrapCatMeta(c.key))) + '<b>' + n + '</b></button>';
-  });
-  h += '<button type="button" class="scadd" data-act="scrapcatopen">+ 주제 추가</button>';
-  h += '</div>';
-  return h;
+function scrapCatIcon(c){
+  var m = scrapCatMeta(c.key);
+  return '<span class="scfic" style="background:' + m.bg + ';color:' + m.fg + '">' + esc(m.em || '📁') + '</span>';
 }
+/* 최근 추가된 — 작은 가로 카드 */
+function scrapMiniCard(x){
+  var m = scrapCatMeta(x.cat), dom = scrapDomain(x.url), dt = scrapDate(x);
+  var on = ui.scrapMenu === x.id;
+  return '<div class="scc' + (on ? ' on' : '') + '" data-id="' + esc(x.id) + '">' +
+    '<div class="scc-top"><span class="scbadge" style="background:' + m.bg + ';color:' + m.fg + '">' + esc(scrapLabel(m)) + '</span>' +
+      '<button type="button" class="scdots" data-act="scrapmenu" data-id="' + esc(x.id) + '" aria-label="더보기">···</button></div>' +
+    (on ? '<div class="scmenu">' +
+      '<button type="button" data-act="scrapedit" data-id="' + esc(x.id) + '">✎ 수정</button>' +
+      '<button type="button" class="del" data-act="del" data-coll="scraps" data-id="' + esc(x.id) + '">🗑 삭제</button>' +
+    '</div>' : '') +
+    '<a class="scc-body" href="' + esc(x.url) + '" target="_blank" rel="noopener noreferrer" aria-label="' + esc(x.title || dom || '링크') + ' 새 창으로 열기">' +
+      '<span class="scc-t">' + esc(x.title || dom || '(제목 없음)') + '</span>' +
+      (dom ? '<span class="scc-dom">' + esc(dom) + '</span>' : '') +
+      '<span class="scc-date">' + (dt ? dt + ' 저장' : '') + '</span>' +
+    '</a></div>';
+}
+/* 목록 행 (전체 · 폴더 · 검색) */
 function scrapCardHTML(x){
   var m = scrapCatMeta(x.cat), dom = scrapDomain(x.url), dt = scrapDate(x);
   return '<div class="scard" data-id="' + esc(x.id) + '">' +
-    '<div class="sc-top"><span class="scbadge" style="background:' + m.bg + ';color:' + m.fg + '">' + esc(scrapLabel(m)) + '</span>' +
-      (dom ? '<span class="sc-dom">' + esc(dom) + '</span>' : '') + '</div>' +
-    '<div class="sc-t">' + esc(x.title || dom || '(제목 없음)') + '</div>' +
-    (x.memo ? '<div class="sc-m">' + esc(x.memo) + '</div>' : '') +
-    '<div class="sc-foot">' +
-      '<span class="sc-date">' + (dt ? dt + ' 저장' : '') + '</span>' +
-      '<a class="sclink" href="' + esc(x.url) + '" target="_blank" rel="noopener noreferrer">🔗 열기</a>' +
+    '<span class="sc-ico" style="background:' + m.bg + ';color:' + m.fg + '">' + esc(m.em || '📁') + '</span>' +
+    '<div class="sc-main">' +
+      '<div class="sc-t">' + esc(x.title || dom || '(제목 없음)') + '</div>' +
+      (x.memo ? '<div class="sc-m">' + esc(x.memo) + '</div>' : '') +
+      '<div class="sc-meta"><span class="scbadge" style="background:' + m.bg + ';color:' + m.fg + '">' + esc(scrapLabel(m)) + '</span>' +
+        (dom ? '<span class="sc-dom">' + esc(dom) + '</span>' : '') +
+        (dt ? '<span class="sc-date">' + dt + ' 저장</span>' : '') + '</div>' +
+    '</div>' +
+    '<div class="sc-acts"><div class="sc-arow">' +
       '<button type="button" class="scib" data-act="scrapedit" data-id="' + esc(x.id) + '" aria-label="수정">✎</button>' +
       '<button type="button" class="scib del" data-act="del" data-coll="scraps" data-id="' + esc(x.id) + '" aria-label="삭제">🗑</button>' +
-    '</div></div>';
+    '</div>' +
+    '<a class="sclink" href="' + esc(x.url) + '" target="_blank" rel="noopener noreferrer">열기</a></div>' +
+  '</div>';
 }
-function scrapListHTML(){
-  var rows_ = scrapFiltered();
-  if(!rows_.length){
-    if(!list('scraps').length){
-      return '<div class="sc-empty"><span class="sce">🔖</span>아직 담아 둔 링크가 없어요.<br>스레드·인스타에서 본 링크를 복사해 <b>+ 링크 추가</b>로 붙여 넣으면<br>주제별로 모아 둘게요. 순이에게 링크만 보내도 넣어 둬요.</div>';
-    }
-    return '<div class="sc-empty"><span class="sce">🔍</span>' +
-      (ui.scrapQ ? '‘' + esc(ui.scrapQ) + '’에 맞는 스크랩이 없어요.' : '이 주제에는 아직 스크랩이 없어요.') + '</div>';
+function scrapEmptyHTML(){
+  return '<div class="sc-empty"><span class="sce">🔖</span>아직 담아 둔 링크가 없어요.<br>스레드·인스타에서 본 링크를 복사해 <b>+ 링크 추가</b>로 붙여 넣으면<br>폴더별로 모아 둘게요. 순이에게 링크만 보내도 넣어 둬요.</div>';
+}
+function scrapRowsHTML(rows, q){
+  var h = '';
+  if(!rows.length){
+    if(!list('scraps').length) h = scrapEmptyHTML();
+    else h = '<div class="sc-empty slim">' + (q ? '‘' + esc(q) + '’에 맞는 링크가 없어요.' : '이 폴더에는 아직 링크가 없어요.') + '</div>';
+    return '<div id="scList">' + h + '</div>';
   }
-  return rows_.map(scrapCardHTML).join('');
+  return '<div id="scList">' + rows.map(scrapCardHTML).join('') + '</div>';
+}
+function scrapSearchHTML(){
+  var q = String(ui.scrapQ || '').trim();
+  var rows = scrapFiltered();
+  return '<div class="scsec" style="margin-top:10px"><div class="scsec-hd"><span class="scsec-t">검색 결과</span><span class="scsec-n">' + rows.length + '개</span></div>' +
+    scrapRowsHTML(rows, q) + '</div>';
+}
+function scrapHomeHTML(){
+  var all = scrapsAll(), counts = scrapCounts(), cats = scrapCats();
+  var h = '<div class="scsec"><div class="scsec-hd"><span class="scsec-t">최근 추가된</span>' +
+    (all.length ? '<button type="button" class="scsec-more" data-act="scall">전체 ›</button>' : '') + '</div>';
+  if(all.length) h += '<div class="scrail" id="scRail">' + all.slice(0, 8).map(scrapMiniCard).join('') + '</div>';
+  else h += scrapEmptyHTML();
+  h += '</div>';
+  h += '<div class="scsec"><div class="scsec-hd"><span class="scsec-t">폴더</span>' +
+    '<button type="button" class="scsec-more add" data-act="scrapcatopen">+ 폴더 추가</button></div>';
+  if(ui.form.scrapcat) h += scrapCatForm();
+  h += '<div class="scfolders" id="scFolders">' + cats.map(function(c){
+    return '<button type="button" class="scfolder" data-act="scfolder" data-cat="' + esc(c.key) + '">' +
+      scrapCatIcon(c) +
+      '<span class="scf-tx"><span class="scf-nm">' + esc(c.name) + '</span><span class="scf-n">' + (counts[c.key] || 0) + '개</span></span>' +
+    '</button>';
+  }).join('') + '</div></div>';
+  return h;
+}
+function scrapAllView(){
+  var rows = scrapsAll();
+  return '<button type="button" class="scback" data-act="scback">← 뒤로</button>' +
+    '<div class="scviewhd"><span class="scvh-t">전체 링크</span><span class="scvh-n">' + rows.length + '개</span></div>' +
+    scrapRowsHTML(rows, '');
+}
+function scrapFolderView(key){
+  var m = scrapCatMeta(key);
+  var rows = scrapsAll().filter(function(x){ return (x.cat || 'etc') === key; });
+  return '<button type="button" class="scback" data-act="scback">← 스크랩함</button>' +
+    '<div class="scviewhd">' + scrapCatIcon(m) + '<span class="scvh-t">' + esc(m.name) + '</span><span class="scvh-n">' + rows.length + '개</span></div>' +
+    scrapRowsHTML(rows, '');
+}
+function scrapViewHTML(){
+  if(String(ui.scrapQ || '').trim()) return scrapSearchHTML();
+  if(ui.scrapAll) return scrapAllView();
+  if(ui.scrapCat && ui.scrapCat !== 'all') return scrapFolderView(ui.scrapCat);
+  return scrapHomeHTML();
 }
 function scrapForm(){
   var ed = ui.edit.scrap && items('scraps')[ui.edit.scrap] ? items('scraps')[ui.edit.scrap] : null;
-  var h = '<form class="form" data-form="scrap"' + (ed ? ' data-id="' + esc(ui.edit.scrap) + '"' : '') + ' data-manual="' + (ed ? '1' : '0') + '">' +
+  var def = ed ? ed.cat : (ui.scrapAddCat || 'etc');
+  var pre = !ed && !!ui.scrapAddCat;
+  var h = '<form class="form" data-form="scrap"' + (ed ? ' data-id="' + esc(ui.edit.scrap) + '"' : '') + ' data-manual="' + ((ed || pre) ? '1' : '0') + '">' +
     '<label><span class="flbl">링크 주소</span><input name="url" inputmode="url" autocapitalize="off" autocomplete="off" placeholder="https://... 붙여넣기" value="' + esc(ed ? ed.url : '') + '" required></label>' +
     '<label><span class="flbl sc-flbl">제목 <i>비우면 주소로 채워요</i></span><input name="title" maxlength="140" placeholder="예) 안 쓰는 안드로이드 폰으로 홈서버 만들기" value="' + esc(ed ? ed.title : '') + '"></label>' +
-    '<label><span class="flbl">주제</span><select name="cat">' + scrapCatOpts(ed ? ed.cat : 'etc') + '</select></label>' +
-    '<div class="sc-sug" hidden></div>' +
+    '<label><span class="flbl">폴더</span><select name="cat">' + scrapCatOpts(def) + '</select></label>' +
+    '<div class="sc-sug"' + (pre ? '' : ' hidden') + '>' + (pre ? '✍️ <b>' + esc(scrapLabel(scrapCatMeta(def))) + '</b> 폴더에 담아요 · 바꿔도 돼요' : '') + '</div>' +
     '<label><span class="flbl">한줄 메모</span><input name="memo" maxlength="120" placeholder="나중에 볼 때 기억할 한 줄" value="' + esc(ed ? ed.memo : '') + '"></label>' +
     '<div class="fbtns"><button type="button" class="btn b2" data-act="formcancel">취소</button><button type="submit" class="btn b1">저장</button></div>' +
     '</form>';
   return h;
 }
 function scrapCatForm(){
-  return '<form class="addline" data-form="scrapcat"><input name="name" maxlength="16" placeholder="새 주제 (예) 🏠 살림·인테리어" aria-label="새 주제 이름"><button type="submit" class="mini">추가</button></form>';
+  return '<form class="addline" data-form="scrapcat"><input name="name" maxlength="16" placeholder="새 폴더 (예) 🏠 살림·인테리어" aria-label="새 폴더 이름"><button type="submit" class="mini">추가</button></form>';
 }
 function scrapBody(){
   var h = '';
   if(ui.form.scrap) h += scrapForm();
   h += '<div class="scsearch"><span class="scsi" aria-hidden="true">🔍</span>' +
-    '<input id="scSearch" data-inp="scrapsearch" value="' + esc(ui.scrapQ) + '" placeholder="제목·메모·주소·주제로 찾기" autocomplete="off" aria-label="스크랩 검색">' +
+    '<input id="scSearch" data-inp="scrapsearch" value="' + esc(ui.scrapQ) + '" placeholder="제목·메모·주소·폴더로 찾기" autocomplete="off" aria-label="스크랩 검색">' +
     '<button type="button" class="scx" data-act="scrapqclear" aria-label="검색 지우기"' + (ui.scrapQ ? '' : ' hidden') + '>✕</button>' +
     '</div>';
-  h += scrapChipsHTML();
-  if(ui.form.scrapcat) h += scrapCatForm();
-  h += '<div id="scList">' + scrapListHTML() + '</div>';
-  h += '<div class="sc-note">링크만 순이에게 톡으로 보내도 제가 글을 읽고 제목·한줄 메모·주제까지 정리해서 여기에 넣어 둬요.</div>';
+  h += '<div id="scView">' + scrapViewHTML() + '</div>';
+  h += '<div class="sc-note">링크만 순이에게 톡으로 보내도 제가 글을 읽고 제목·한줄 메모·폴더까지 정리해서 여기에 넣어 둬요.</div>';
   return h;
 }
 function scrapMiniText(){
@@ -4371,8 +4471,8 @@ document.addEventListener('input', function(e){
   if(!t || !t.getAttribute) return;
   if(t.getAttribute('data-inp') === 'scrapsearch'){
     ui.scrapQ = String(t.value || '');
-    var list_ = document.getElementById('scList');
-    if(list_) list_.innerHTML = scrapListHTML();
+    var view_ = document.getElementById('scView');
+    if(view_) view_.innerHTML = scrapViewHTML();
     var sub = document.getElementById('shSub');
     if(sub) sub.textContent = subFor('scraps');
     var x = document.querySelector('#shBody .scsearch .scx');
@@ -4392,7 +4492,7 @@ document.addEventListener('input', function(e){
   if(hint){
     if(sug){
       hint.hidden = false;
-      hint.innerHTML = '💡 <b>' + esc(sug.word) + '</b> 키워드 → <b>' + esc(scrapLabel(scrapCatMeta(sug.cat))) + '</b> · 바꿔도 돼요';
+      hint.innerHTML = '💡 <b>' + esc(sug.word) + '</b> 키워드 → <b>' + esc(scrapLabel(scrapCatMeta(sug.cat))) + '</b> 폴더 · 바꿔도 돼요';
     }else{
       hint.hidden = true;
     }
@@ -4403,13 +4503,22 @@ document.addEventListener('input', function(e){
 window.__scraps = function(){
   var form = document.querySelector('#shBody form[data-form="scrap"]');
   var sug = form ? form.querySelector('.sc-sug') : null;
+  var txt = function(el, sel){ var e = el.querySelector(sel); return e ? e.innerText.replace(/\s+/g, ' ').trim() : ''; };
   return JSON.parse(JSON.stringify({
     total: list('scraps').length,
-    q: ui.scrapQ, cat: ui.scrapCat,
+    q: ui.scrapQ, cat: ui.scrapCat, all: !!ui.scrapAll, menu: ui.scrapMenu || null,
     mini: (document.getElementById('scrapMini') || {}).textContent || '',
     sub: (document.getElementById('shSub') || {}).textContent || '',
     cats: scrapCats(),
-    chips: Array.prototype.map.call(document.querySelectorAll('#scChips .fchip'), function(b){ return b.innerText.replace(/\s+/g, ' ').trim(); }),
+    counts: scrapCounts(),
+    rail: Array.prototype.map.call(document.querySelectorAll('#scRail .scc'), function(c){ return c.getAttribute('data-id'); }),
+    folders: Array.prototype.map.call(document.querySelectorAll('#scFolders .scfolder'), function(b){
+      return {cat:b.getAttribute('data-cat'), name:txt(b, '.scf-nm'), n:txt(b, '.scf-n')};
+    }),
+    gridCols: (function(){ var g = document.getElementById('scFolders'); return g ? getComputedStyle(g).gridTemplateColumns : ''; })(),
+    rows: Array.prototype.map.call(document.querySelectorAll('#scList .scard'), function(c){
+      return {id:c.getAttribute('data-id'), title:txt(c, '.sc-t'), memo:txt(c, '.sc-m'), dom:txt(c, '.sc-dom'), date:txt(c, '.sc-date'), badge:txt(c, '.scbadge')};
+    }),
     shown: scrapFiltered().map(function(x){ return {id:x.id, title:x.title, cat:x.cat, label:scrapLabel(scrapCatMeta(x.cat))}; }),
     formCat: (form && form.querySelector('select[name="cat"]')) ? form.querySelector('select[name="cat"]').value : null,
     manual: form ? form.dataset.manual : null,
@@ -4447,7 +4556,13 @@ function footFor(room){
     return '<button type="button" class="btn b1" data-act="form" data-form="pantry">+ 품목 추가</button>';
   }
   if(room === 'travel') return '<button type="button" class="btn b1" data-act="form" data-form="travel">+ 행사 추가</button>';
-  if(room === 'scraps') return ui.form.scrap ? '' : '<button type="button" class="btn b1" data-act="form" data-form="scrap">+ 링크 추가</button>';
+  if(room === 'scraps'){
+    if(ui.form.scrap) return '';
+    if(ui.scrapCat && ui.scrapCat !== 'all' && !String(ui.scrapQ || '').trim()){
+      return '<button type="button" class="btn b1" data-act="scfolderadd">+ 이 폴더에 링크 추가</button>';
+    }
+    return '<button type="button" class="btn b1" data-act="form" data-form="scrap">+ 링크 추가</button>';
+  }
   return '';
 }
 function renderSheet(){
@@ -4485,7 +4600,7 @@ function openRoom(room, opts){
   if(room === 'ledger'){ monthKey(); ui.catsEdit = false; ui.cardsEdit = false; ui.plannedView = false; ui.tab.ledger = (opts && opts.tab === 'loan') ? 'loan' : 'spend'; }
   if(room === 'schedule'){ ui.tab.sched = (opts && opts.sched === 'school') ? 'school' : 'list'; }
   if(room === 'pantry'){ ui.tab.pantry = (opts && opts.tab === 'filter') ? 'filter' : 'stock'; }
-  if(room === 'scraps'){ ui.scrapQ = ''; ui.scrapCat = 'all'; ui.form.scrap = false; ui.form.scrapcat = false; ui.edit.scrap = null; }
+  if(room === 'scraps'){ ui.scrapQ = ''; ui.scrapCat = 'all'; ui.scrapAll = false; ui.scrapMenu = null; ui.scrapAddCat = ''; ui.form.scrap = false; ui.form.scrapcat = false; ui.edit.scrap = null; }
   document.body.classList.add('open');
   var body = document.getElementById('shBody');
   body.innerHTML = '';
@@ -4496,7 +4611,7 @@ function closeRoom(){
   ui.room = null;
   ui.formOpen = false;
   ui.edit.meds = null; ui.edit.pantry = null; ui.edit.filter = null; ui.edit.fridge = null; ui.edit.ledger = null; ui.edit.loan = null; ui.edit.planned = null; ui.edit.scrap = null; ui.budgetEdit = false; ui.catsEdit = false; ui.cardsEdit = false; ui.plannedView = false;
-  ui.scrapQ = ''; ui.scrapCat = 'all';
+  ui.scrapQ = ''; ui.scrapCat = 'all'; ui.scrapAll = false; ui.scrapMenu = null; ui.scrapAddCat = '';
   ui.pfill = null;
   Object.keys(ui.form).forEach(function(k){ ui.form[k] = false; });
   document.body.classList.remove('open');
@@ -4525,7 +4640,10 @@ function toast(msg, actLabel, fn){
 /* ---------------- actions ---------------- */
 document.addEventListener('click', function(e){
   var el = e.target.closest ? e.target.closest('[data-act]') : null;
-  if(!el) return;
+  if(!el){
+    if(ui.room === 'scraps' && ui.scrapMenu){ ui.scrapMenu = null; renderSheet(); }
+    return;
+  }
   var act = el.getAttribute('data-act');
 
   if(act === 'open'){
@@ -4539,20 +4657,56 @@ document.addEventListener('click', function(e){
 
   /* 🔖 스크랩함 */
   if(act === 'scfilter'){ ui.scrapCat = el.getAttribute('data-cat') || 'all'; renderSheet(); return; }
+  if(act === 'scfolder'){
+    ui.scrapCat = el.getAttribute('data-cat') || 'all';
+    ui.scrapAll = false; ui.scrapMenu = null; ui.scrapQ = '';
+    Object.keys(ui.form).forEach(function(k){ ui.form[k] = false; }); ui.formOpen = false;
+    renderSheet();
+    var sfb = document.getElementById('shBody'); if(sfb) sfb.scrollTop = 0;
+    return;
+  }
+  if(act === 'scall'){
+    ui.scrapAll = true; ui.scrapCat = 'all'; ui.scrapMenu = null;
+    Object.keys(ui.form).forEach(function(k){ ui.form[k] = false; }); ui.formOpen = false;
+    renderSheet();
+    var sab = document.getElementById('shBody'); if(sab) sab.scrollTop = 0;
+    return;
+  }
+  if(act === 'scback'){
+    ui.scrapAll = false; ui.scrapCat = 'all'; ui.scrapMenu = null;
+    Object.keys(ui.form).forEach(function(k){ ui.form[k] = false; }); ui.formOpen = false;
+    renderSheet();
+    var sbb = document.getElementById('shBody'); if(sbb) sbb.scrollTop = 0;
+    return;
+  }
+  if(act === 'scrapmenu'){
+    var smid = el.getAttribute('data-id');
+    ui.scrapMenu = (ui.scrapMenu === smid) ? null : smid;
+    renderSheet();
+    return;
+  }
   if(act === 'scrapqclear'){ ui.scrapQ = ''; renderSheet(); return; }
   if(act === 'scrapcatopen'){
     Object.keys(ui.form).forEach(function(k){ ui.form[k] = false; });
-    ui.form.scrapcat = true; ui.formOpen = true;
+    ui.form.scrapcat = true; ui.formOpen = true; ui.scrapMenu = null;
     renderSheet();
     var sci = document.querySelector('#shBody form[data-form="scrapcat"] input');
     if(sci) setTimeout(function(){ try{ sci.focus({preventScroll:true}); }catch(err){} }, 60);
+    return;
+  }
+  if(act === 'scfolderadd'){
+    Object.keys(ui.form).forEach(function(k){ ui.form[k] = false; });
+    ui.edit.scrap = null; ui.scrapAddCat = ui.scrapCat; ui.form.scrap = true; ui.formOpen = true; ui.scrapMenu = null;
+    renderSheet();
+    var sfu = document.querySelector('#shBody form[data-form="scrap"] input[name="url"]');
+    if(sfu) setTimeout(function(){ try{ sfu.focus({preventScroll:true}); }catch(err){} }, 60);
     return;
   }
   if(act === 'scrapedit'){
     var sid = el.getAttribute('data-id');
     if(!items('scraps')[sid]) return;
     Object.keys(ui.form).forEach(function(k){ ui.form[k] = false; });
-    ui.edit.scrap = sid; ui.form.scrap = true; ui.formOpen = true;
+    ui.edit.scrap = sid; ui.form.scrap = true; ui.formOpen = true; ui.scrapMenu = null;
     renderSheet();
     var sui = document.querySelector('#shBody form[data-form="scrap"] input[name="url"]');
     if(sui) setTimeout(function(){ try{ sui.focus({preventScroll:true}); }catch(err){} }, 60);
@@ -4861,6 +5015,7 @@ document.addEventListener('click', function(e){
     if(f !== 'fridge') ui.edit.fridge = null;
     if(f !== 'planned'){ ui.edit.planned = null; }
     if(f !== 'scrap'){ ui.edit.scrap = null; }
+    else { ui.scrapAddCat = ''; }
     if(f === 'filter'){ ui.edit.filter = null; ui.pfill = null; }
     if(f === 'ledger' || f === 'loan'){ ui.catsEdit = false; ui.plannedView = false; }
     renderSheet();
@@ -4872,6 +5027,7 @@ document.addEventListener('click', function(e){
     Object.keys(ui.form).forEach(function(k){ ui.form[k] = false; });
     ui.formOpen = false; ui.edit.meds = null; ui.edit.pantry = null; ui.edit.filter = null; ui.edit.fridge = null; ui.edit.ledger = null; ui.edit.loan = null; ui.edit.planned = null; ui.edit.scrap = null; ui.budgetEdit = false;
     ui.pfill = null;
+    ui.scrapAddCat = ''; ui.scrapMenu = null;
     renderSheet(); return;
   }
   if(act === 'edit'){
@@ -5217,7 +5373,7 @@ document.addEventListener('submit', function(e){
       url:surl, title:stitle, cat:scat, memo:g('memo'),
       createdAt: (+sbase.createdAt || Date.now())
     }));
-    ui.form.scrap = false; ui.formOpen = false; ui.edit.scrap = null;
+    ui.form.scrap = false; ui.formOpen = false; ui.edit.scrap = null; ui.scrapAddCat = '';
     renderSheet();
     toast((seid ? '스크랩을 고쳤어요' : '스크랩함에 담았어요') + ' · ' + scrapLabel(scrapCatMeta(scat)));
     return;
@@ -5226,17 +5382,17 @@ document.addEventListener('submit', function(e){
     var sname = g('name');
     if(!sname) return;
     var sl = scrapCats();
-    if(sl.some(function(c){ return c.name === sname; })){ toast('이미 있는 주제예요'); return; }
+    if(sl.some(function(c){ return c.name === sname; })){ toast('이미 있는 폴더예요'); return; }
     var sem = '📌', snm = sname;
     var ssp = sname.indexOf(' ');
     if(ssp > 0 && sname.charCodeAt(0) > 0x2100){ sem = sname.slice(0, ssp); snm = sname.slice(ssp + 1).trim(); }
-    if(!snm){ toast('주제 이름을 적어 주세요'); return; }
+    if(!snm){ toast('폴더 이름을 적어 주세요'); return; }
     sl.push({key:'x' + Date.now().toString(36), name:snm, em:sem});
     saveScrapCats(sl);
     ui.form.scrapcat = false; ui.formOpen = false;
-    ui.scrapCat = sl[sl.length - 1].key;
+    ui.scrapAll = false; ui.scrapCat = 'all';
     renderSheet();
-    toast('주제 “' + scrapLabel({em:sem, name:snm}) + '”를 넣었어요');
+    toast('새 폴더 “' + scrapLabel({em:sem, name:snm}) + '”를 만들었어요');
     return;
   }
 });
@@ -5296,7 +5452,7 @@ document.addEventListener('change', function(e){
     if(scf){
       scf.dataset.manual = '1';
       var sch = scf.querySelector('.sc-sug');
-      if(sch){ sch.hidden = false; sch.innerHTML = '✍️ 직접 고른 주제 <b>' + esc(scrapLabel(scrapCatMeta(t.value))) + '</b> · 이대로 저장해요'; }
+      if(sch){ sch.hidden = false; sch.innerHTML = '✍️ 직접 고른 폴더 <b>' + esc(scrapLabel(scrapCatMeta(t.value))) + '</b> · 이대로 저장해요'; }
       return;
     }
   }
