@@ -444,7 +444,6 @@
     <button type="button" class="pill" id="btnMode">24시간</button>
     <button type="button" class="pill hide" id="btnColor">색상: 호박</button>
     <button type="button" class="pill" id="btnDim">야간 밝기</button>
-    <button type="button" class="pill hide" id="btnGuide">✂️ 가이드선</button>
   </div>
 
 <script>
@@ -543,13 +542,12 @@
   ledRow.appendChild(dM1.svg); ledRow.appendChild(gap("digit-gap")); ledRow.appendChild(dM2.svg);
   ledRow.appendChild(secWrap);
 
-  var isDigital = false, isLight = false, is12h = false, isDim = false, isGuide = false, ledThemeIdx = 0;
+  var isDigital = false, isLight = false, is12h = false, isDim = false, ledThemeIdx = 0;
   try {
     isDigital = localStorage.getItem("fpw_clk_style") === "digital";
     isLight = localStorage.getItem("fpw_clk_light") === "1";
     is12h = localStorage.getItem("fpw_clock_12h") === "1";
     isDim = localStorage.getItem("fpw_clock_dim") === "1";
-    isGuide = localStorage.getItem("fpw_c2_guide") === "1";
     ledThemeIdx = parseInt(localStorage.getItem("fpw_c2_theme") || "0", 10) || 0;
   } catch (e) {}
   if (ledThemeIdx < 0 || ledThemeIdx >= LED_THEMES.length) ledThemeIdx = 0;
@@ -570,7 +568,6 @@
   var btnMode = document.getElementById("btnMode");
   var btnColor = document.getElementById("btnColor");
   var btnDim = document.getElementById("btnDim");
-  var btnGuide = document.getElementById("btnGuide");
   var hideTimer = null;
 
   function toggleMenu(show) {
@@ -607,17 +604,15 @@
       digitalView.style.display = "flex";
       btnStyle.textContent = "플립 시계";
       btnColor.className = "pill";
-      btnGuide.className = isGuide ? "pill on" : "pill";
     } else {
       flipView.style.display = "-webkit-flex";
       flipView.style.display = "flex";
       digitalView.style.display = "none";
       btnStyle.textContent = "디지털 시계";
       btnColor.className = "pill hide";
-      btnGuide.className = "pill hide";
     }
 
-    win.className = "window " + LED_THEMES[ledThemeIdx].cls + (isGuide ? " guide" : "");
+    win.className = "window " + LED_THEMES[ledThemeIdx].cls;
     btnTheme.textContent = isLight ? "🌙 다크" : "☀️ 라이트";
     btnMode.textContent = is12h ? "12시간" : "24시간";
     btnMode.className = is12h ? "pill on" : "pill";
@@ -682,11 +677,6 @@
   btnDim.onclick = function () {
     isDim = !isDim;
     try { localStorage.setItem("fpw_clock_dim", isDim ? "1" : "0"); } catch (e) {}
-    applyPrefs();
-  };
-  btnGuide.onclick = function () {
-    isGuide = !isGuide;
-    try { localStorage.setItem("fpw_c2_guide", isGuide ? "1" : "0"); } catch (e) {}
     applyPrefs();
   };
 
