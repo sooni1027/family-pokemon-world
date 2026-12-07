@@ -188,9 +188,9 @@
   }
   .window {
     position: relative;
-    width: 760px;
-    height: 270px;
-    padding: 24px 34px;
+    width: 920px;
+    height: 360px;
+    padding: 20px 24px;
     border-radius: 18px;
     border: 2px dashed transparent;
     display: -webkit-box;
@@ -268,8 +268,8 @@
   .seg { fill: currentColor; opacity: 0.06; }
   .seg.on { opacity: 1; }
   .colon {
-    width: 28px;
-    height: 150px;
+    width: 34px;
+    height: 226px;
     display: -webkit-box;
     display: -webkit-flex;
     display: flex;
@@ -283,14 +283,14 @@
     -webkit-box-pack: center;
     -webkit-justify-content: center;
     justify-content: center;
-    margin: 0 6px;
+    margin: 0 12px;
   }
   .dot {
-    width: 12px;
-    height: 12px;
+    width: 18px;
+    height: 18px;
     border-radius: 50%;
     background: currentColor;
-    margin: 14px 0;
+    margin: 22px 0;
     opacity: 0.9;
   }
   .colon.blink .dot { opacity: 0.25; }
@@ -301,11 +301,11 @@
     -webkit-box-align: center;
     -webkit-align-items: center;
     align-items: center;
-    margin-left: 16px;
-    margin-bottom: 4px;
+    margin-left: 26px;
+    margin-bottom: 6px;
   }
-  .digit-gap { width: 14px; }
-  .sec-gap { width: 8px; }
+  .digit-gap { width: 24px; }
+  .sec-gap { width: 12px; }
 
   .theme-amber { color: #f59e0b; }
   .theme-mono { color: #e4e4e7; }
@@ -494,13 +494,13 @@
     "9":[1,1,1,1,0,1,1]
   };
   var SEGS = [
-    "M 14 4 L 76 4 L 68 16 L 22 16 Z",
-    "M 80 8 L 88 16 L 88 68 L 76 62 L 76 20 Z",
-    "M 88 82 L 88 134 L 80 142 L 76 130 L 76 88 Z",
-    "M 22 134 L 68 134 L 76 146 L 14 146 Z",
-    "M 10 142 L 2 134 L 2 82 L 14 88 L 14 130 Z",
-    "M 2 68 L 2 16 L 10 8 L 14 20 L 14 62 Z",
-    "M 14 75 L 22 68 L 68 68 L 76 75 L 68 82 L 22 82 Z"
+    "M 14 2 L 76 2 L 66 20 L 24 20 Z",
+    "M 80 6 L 88 14 L 88 68 L 70 60 L 70 24 Z",
+    "M 88 82 L 88 136 L 80 144 L 70 126 L 70 90 Z",
+    "M 24 130 L 66 130 L 76 148 L 14 148 Z",
+    "M 10 144 L 2 136 L 2 82 L 20 90 L 20 126 Z",
+    "M 2 68 L 2 14 L 10 6 L 20 24 L 20 60 Z",
+    "M 14 75 L 24 66 L 66 66 L 76 75 L 66 84 L 24 84 Z"
   ];
 
   function makeDigitSVG(w, h) {
@@ -527,9 +527,9 @@
   function gap(cls) { var g = document.createElement("div"); g.className = cls; return g; }
 
   var ledRow = document.getElementById("ledRow");
-  var dH1 = makeDigitSVG(92, 154), dH2 = makeDigitSVG(92, 154);
-  var dM1 = makeDigitSVG(92, 154), dM2 = makeDigitSVG(92, 154);
-  var dS1 = makeDigitSVG(48, 80),  dS2 = makeDigitSVG(48, 80);
+  var dH1 = makeDigitSVG(136, 226), dH2 = makeDigitSVG(136, 226);
+  var dM1 = makeDigitSVG(136, 226), dM2 = makeDigitSVG(136, 226);
+  var dS1 = makeDigitSVG(70, 116),  dS2 = makeDigitSVG(70, 116);
   var colon = document.createElement("div");
   colon.className = "colon";
   colon.innerHTML = '<div class="dot"></div><div class="dot"></div>';
