@@ -6397,28 +6397,34 @@ function kcRenderGifts(){
   KC_KIDS.forEach(function(k){
     var b = document.querySelector('[data-bgbadge="' + k + '"]');
     if(b){
-      var pb = kcBallPending(k), have = (KC.ctl[k] && parseInt(KC.ctl[k].balls, 10)) || 0;
+      var pb = kcBallPending(k), known = !!KC.ctl[k];
+      var have = known ? (parseInt(KC.ctl[k].balls, 10) || 0) : 0;
       b.className = 'bg-badge' + (pb > 0 ? ' on' : (KC.loaded ? '' : ' wait'));
       b.textContent = KC.name[k] + ' · ' + (!KC.loaded ? '확인 중'
-        : (pb > 0 ? '🔴 ' + pb + '개 받을 예정 · 지금 볼 ' + have + '개' : '지금 볼 ' + have + '개'));
+        : (pb > 0 ? '🔴 ' + pb + '개 받을 예정' + (known ? ' · 지금 볼 ' + have + '개' : '')
+          : (known ? '지금 볼 ' + have + '개' : '아직 확인 전')));
     }
     var c = document.querySelector('[data-cnbadge="' + k + '"]');
     if(c){
-      var pc = kcCoinPending(k), have2 = (KC.ctl[k] && parseInt(KC.ctl[k].coins, 10)) || 0;
+      var pc = kcCoinPending(k), known2 = !!KC.ctl[k];
+      var have2 = known2 ? (parseInt(KC.ctl[k].coins, 10) || 0) : 0;
       c.className = 'cn-badge' + (pc > 0 ? ' on' : (KC.loaded ? '' : ' wait'));
       c.textContent = KC.name[k] + ' · ' + (!KC.loaded ? '확인 중'
-        : (pc > 0 ? '🪙 ' + pc + '개 받을 예정 · 지금 코인 ' + have2 + '개' : '지금 코인 ' + have2 + '개'));
+        : (pc > 0 ? '🪙 ' + pc + '개 받을 예정' + (known2 ? ' · 지금 코인 ' + have2 + '개' : '')
+          : (known2 ? '지금 코인 ' + have2 + '개' : '아직 확인 전')));
     }
   });
   var bm = document.getElementById('bgMini');
   if(bm) bm.textContent = KC_KIDS.map(function(k){
     var pb = kcBallPending(k);
-    return KC.name[k] + ' ' + (!KC.loaded ? '확인 중' : (pb > 0 ? '🔴' + pb + ' 대기' : '볼 ' + ((KC.ctl[k] && KC.ctl[k].balls) || 0)));
+    return KC.name[k] + ' ' + (!KC.loaded ? '확인 중'
+      : (pb > 0 ? '🔴' + pb + ' 대기' : (KC.ctl[k] ? '볼 ' + (KC.ctl[k].balls || 0) : '확인 전')));
   }).join(' · ') + (KC.err ? ' · 연결 확인 중' : '');
   var cm = document.getElementById('cnMini');
   if(cm) cm.textContent = KC_KIDS.map(function(k){
     var pc = kcCoinPending(k);
-    return KC.name[k] + ' ' + (!KC.loaded ? '확인 중' : (pc > 0 ? '🪙' + pc + ' 대기' : '코인 ' + ((KC.ctl[k] && KC.ctl[k].coins) || 0)));
+    return KC.name[k] + ' ' + (!KC.loaded ? '확인 중'
+      : (pc > 0 ? '🪙' + pc + ' 대기' : (KC.ctl[k] ? '코인 ' + (KC.ctl[k].coins || 0) : '확인 전')));
   }).join(' · ') + (KC.err ? ' · 연결 확인 중' : '');
 }
 
@@ -6426,16 +6432,18 @@ function kcRenderGifts(){
 function kcRenderBar(){
   var pb = kcBallPending('eunwoo') + kcBallPending('seungwoo');
   var pc = kcCoinPending('eunwoo') + kcCoinPending('seungwoo');
-  var balls = ((KC.ctl.eunwoo && parseInt(KC.ctl.eunwoo.balls, 10)) || 0)
-            + ((KC.ctl.seungwoo && parseInt(KC.ctl.seungwoo.balls, 10)) || 0);
-  var coins = ((KC.ctl.eunwoo && parseInt(KC.ctl.eunwoo.coins, 10)) || 0)
-            + ((KC.ctl.seungwoo && parseInt(KC.ctl.seungwoo.coins, 10)) || 0);
-  kbSet('kb-ball', !KC.loaded ? '확인 중' : (pb > 0 ? pb + '개 대기' : '볼 ' + balls + '개'), pb > 0 ? 'warm' : '');
-  kbSet('kb-coin', !KC.loaded ? '확인 중' : (pc > 0 ? pc + '개 대기' : '코인 ' + coins), pc > 0 ? 'warm' : '');
+  var haveBall = KC_KIDS.filter(function(k){ return !!KC.ctl[k]; });
+  var balls = haveBall.reduce(function(a, k){ return a + (parseInt(KC.ctl[k].balls, 10) || 0); }, 0);
+  var coins = haveBall.reduce(function(a, k){ return a + (parseInt(KC.ctl[k].coins, 10) || 0); }, 0);
+  kbSet('kb-ball', !KC.loaded ? '확인 중'
+    : (pb > 0 ? pb + '개 대기' : (haveBall.length ? '볼 ' + balls + '개' : '확인 전')), pb > 0 ? 'warm' : '');
+  kbSet('kb-coin', !KC.loaded ? '확인 중'
+    : (pc > 0 ? pc + '개 대기' : (haveBall.length ? '코인 ' + coins : '확인 전')), pc > 0 ? 'warm' : '');
 
   var on = KC_KIDS.filter(function(k){ return KC.ctl[k] && KC.ctl[k].pinGuard; });
+  var knownPin = KC_KIDS.filter(function(k){ return !!KC.ctl[k]; }).length;
   kbSet('kb-pin', !KC.loaded ? '확인 중'
-    : (on.length === 2 ? '둘 다 ON' : (on.length === 1 ? KC.name[on[0]] + '만 ON' : '꺼짐')),
+    : (on.length === 2 ? '둘 다 ON' : (on.length === 1 ? KC.name[on[0]] + '만 ON' : (knownPin ? '꺼짐' : '확인 전'))),
     on.length ? 'cool' : 'good');
 
   var locks = KC_KIDS.map(kcLockOf);
@@ -6444,7 +6452,7 @@ function kcRenderBar(){
   kbSet('kb-catchlock', !KC.loaded ? '확인 중'
     : (today.length === 2 ? '둘 다 잠금'
       : (today.length === 1 ? KC.name[KC_KIDS[locks.indexOf('today')]] + ' 잠금'
-        : (tmr ? '내일 잠금' : '열림'))),
+        : (tmr ? '내일 잠금' : (knownPin ? '열림' : '확인 전')))),
     today.length ? 'hot' : (tmr ? 'warm' : 'good'));
 
   renderKidsBar();
@@ -6482,32 +6490,21 @@ function kcPatch(kid, body){
   return kcReq(PCB + '/' + kid, {method:'PATCH', headers:{'Content-Type':'application/json'},
     body: JSON.stringify(body)});
 }
-/* 방금 누른 요청이 아직 오가는 중이면 잊지 않고 이어서 처리한다 */
-var KC_WAIT = null;
-function kcBusyDone(){ var q = KC_WAIT; KC_WAIT = null; if(q) setTimeout(q, 0); }
+/* 엄마가 방금 누른 것이 마지막 값 — 두 번 눌러도 그대로 보낸다 (마지막이 이긴다) */
 function kcSetPin(kid, on){
-  if(KC.busy){ KC_WAIT = function(){ kcSetPin(kid, on); }; return; }
-  KC.busy = 'pin';
   kcPatch(kid, {pinGuard:!!on, pinAt:Date.now()}).then(function(){
-    KC.busy = '';
     if(!KC.ctl[kid]) KC.ctl[kid] = {};
     KC.ctl[kid].pinGuard = !!on;
     kcRender();
     toast((on ? '🛡️ ' : '🔓 ') + KC.name[kid] + ' 포획 전 엄마 PIN 확인을 ' + (on ? '켰어요' : '껐어요') + ' · 4초 안에 아이 화면에 반영돼요');
     kcPull();
-    kcBusyDone();
   }, function(){
-    KC.busy = '';
     toast('저장하지 못했어요 · 인터넷을 확인해 주세요');
-    kcBusyDone();
   });
 }
 function kcSetLock(kid, mode){
-  if(KC.busy){ KC_WAIT = function(){ kcSetLock(kid, mode); }; return; }
   var d = mode === 'today' ? kcDay(0) : (mode === 'tomorrow' ? kcDay(1) : '');
-  KC.busy = 'lock';
   kcPatch(kid, {catchLock:d, lockAt:Date.now()}).then(function(){
-    KC.busy = '';
     if(!KC.ctl[kid]) KC.ctl[kid] = {};
     KC.ctl[kid].catchLock = d;
     kcRender();
@@ -6516,11 +6513,8 @@ function kcSetLock(kid, mode){
         ? '⛔ ' + KC.name[kid] + ' 오늘 포획을 잠갔어요 · 퀘스트와 볼은 그대로예요'
         : '⏳ ' + KC.name[kid] + ' 내일 포획을 잠갔어요'));
     kcPull();
-    kcBusyDone();
   }, function(){
-    KC.busy = '';
     toast('잠금을 바꾸지 못했어요 · 인터넷을 확인해 주세요');
-    kcBusyDone();
   });
 }
 
