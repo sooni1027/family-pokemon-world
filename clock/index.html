@@ -683,6 +683,26 @@
   applyPrefs();
   update();
   setInterval(update, 250);
+
+  // 10분마다 새 버전 체크 후 변경 시 자동 새로고침 (사용량/배터리 부담 없음)
+  var baseSig = null;
+  function checkUpdate(init) {
+    try {
+      var xhr = new XMLHttpRequest();
+      var baseUrl = window.location.href.split("#")[0].split("?")[0];
+      xhr.open("HEAD", baseUrl + "?_v=" + Date.now(), true);
+      xhr.onreadystatechange = function () {
+        if (xhr.readyState !== 4 || xhr.status < 200 || xhr.status >= 400) return;
+        var sig = (xhr.getResponseHeader("ETag") || "") + "|" + (xhr.getResponseHeader("Last-Modified") || "") + "|" + (xhr.getResponseHeader("Content-Length") || "");
+        if (!sig || sig === "||") return;
+        if (init || baseSig === null) { baseSig = sig; return; }
+        if (sig !== baseSig) { window.location.reload(true); }
+      };
+      xhr.send();
+    } catch (e) {}
+  }
+  setTimeout(function () { checkUpdate(true); }, 3000);
+  setInterval(function () { checkUpdate(false); }, 600000);
 })();
 </script>
 </body>
