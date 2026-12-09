@@ -1245,6 +1245,8 @@ window.__info=()=>({calls:R.info.render.calls,tris:R.info.render.triangles,rails
    자동차 화면도 따라간다.  /padLock/{아이} 를 4초마다 확인.
    · ?who=eunwoo|seungwoo (또는 ?kid=, 없으면 저장된 기록)로 아이를 찾는다
    · 🌙 sleep 은 아침 7시(unlockAt)에 스스로 풀린다
+   · ⏱️ tempOpenUntil(엄마의 5분·10분만 열기)이 남아 있으면 잠금 화면을 띄우지 않고,
+     그 시간이 지나면 같은 잠금으로 다시 덮는다
    · 🌿 rest 는 시간 제한 없이 엄마가 풀 때까지
    · 🔐 엄마 PIN(⚙️ 선물함과 같은 PIN, localStorage fpw:pin)으로 바로 푼다
    ========================================================== */
@@ -1393,10 +1395,20 @@ window.__info=()=>({calls:R.info.render.calls,tris:R.info.render.triangles,rails
     if(lk){
       var ua=parseInt(lk.unlockAt,10)||0;
       if(ua&&Date.now()>=ua){ release(lk); return }
+      lock=lk;
+      /* ⏱️ 엄마가 잠깐 열어 준 시간 — 잠금은 그대로 두고 화면만 열어 둔다 (tick 이 다시 덮는다) */
+      var tu=parseInt(lk.tempOpenUntil,10)||0;
+      if(tu&&Date.now()<tu){
+        cleared=false;
+        if(layer) hide();
+        return;
+      }
       cleared=false;
+    }else{
+      lock=null;
+      if(layer) hide();
+      return;
     }
-    lock=lk;
-    if(!lk){ if(layer) hide(); return }
     show(lk.mode);
   }
 
@@ -1415,7 +1427,12 @@ window.__info=()=>({calls:R.info.render.calls,tris:R.info.render.triangles,rails
   function tick(){
     if(!lock) return;
     var ua=parseInt(lock.unlockAt,10)||0;
-    if(ua&&Date.now()>=ua) release();
+    if(ua&&Date.now()>=ua){ release(); return }
+    var tu=parseInt(lock.tempOpenUntil,10)||0;
+    if(tu&&Date.now()>=tu){
+      /* ⏱️ 잠깐 열어 준 시간이 끝났다 — 같은 잠금으로 다시 덮는다 */
+      show(lock.mode);
+    }
   }
 
   function pinTry(){
