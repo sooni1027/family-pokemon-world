@@ -1075,6 +1075,7 @@ body.open #toast{bottom:104px;}
 .kidsheet .kidbody .pl-mode{padding:11px 12px;}
 .kidsheet .kidbody .pl-mode .tx{font-size:13px;}
 .kidsheet .kidbody .pl-unlock,.kidsheet .kidbody .rt-go{padding:13px 0;font-size:13.6px;}
+.kidsheet .kidbody .pl-temp,.kidsheet .kidbody .pl-relock{padding:12px 0;font-size:13.2px;}
 .kidsheet .kidbody .rt-rescue,.kidsheet .kidbody .al-pay{padding:11px 0;font-size:12.6px;}
 .kidsheet .kidbody .cg-cookie{padding:9px 10px;}
 .kidsheet .kidbody .pl-note,.kidsheet .kidbody .rt-note,.kidsheet .kidbody .cg-note,.kidsheet .kidbody .al-note{font-size:10.6px;}
@@ -1138,6 +1139,19 @@ body.kidopen{overflow:hidden;}
   letter-spacing:-.02em;box-shadow:0 14px 26px -16px rgba(107,75,224,.95);}
 .padlock .pl-unlock:active{transform:scale(.99);}
 .padlock .pl-unlock[disabled]{background:#EFEAF8;color:#B3A7C6;box-shadow:none;}
+/* ⏱️ 5분·10분만 열기 — 잠금은 그대로 두고 그 시간만 화면을 열어 준다 */
+.padlock .pl-temps{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:9px;}
+.padlock .pl-temp{padding:10px 0;border-radius:14px;background:linear-gradient(150deg,#EFF9FF,#DDF1FF);
+  border:1px solid #CFE8FA;color:#2A6EA8;font-size:12.2px;font-weight:850;letter-spacing:-.02em;
+  transition:transform .1s ease;}
+.padlock .pl-temp:active{transform:scale(.985);}
+.padlock .pl-temp[disabled]{background:#F3F0F8;border-color:#EBE4F4;color:#B9AEC8;}
+.padlock .pl-relock{width:100%;margin-top:6px;padding:10px 0;border-radius:14px;
+  background:linear-gradient(150deg,#FFF1F4,#FFE2EA);border:1px solid #FFD2DC;color:#C7405E;
+  font-size:12.2px;font-weight:860;letter-spacing:-.02em;}
+.padlock .pl-relock:active{transform:scale(.99);}
+.padlock .pl-relock[hidden]{display:none;}
+.padlock .pl-badge.temp{background:#EAF6FF;color:#2A6EA8;}
 .padlock .pl-note{margin-top:7px;font-size:10px;font-weight:660;color:#A291AE;text-align:center;line-height:1.4;}
 
 /* ================= 🚨 로켓단 포켓몬 가두기 ================= */
@@ -1525,6 +1539,11 @@ body.kidopen{overflow:hidden;}
           <span class="em">🌿</span><span class="tx">잠깐 쉬는 시간<i>엄마가 풀 때까지</i></span>
         </button>
       </div>
+      <div class="pl-temps">
+        <button type="button" class="pl-temp" data-ptemp="5" disabled>⏱️ 5분만 열기</button>
+        <button type="button" class="pl-temp" data-ptemp="10" disabled>⏱️ 10분만 열기</button>
+      </div>
+      <button type="button" class="pl-relock" id="plRelock" hidden>🔒 바로 다시 잠그기</button>
       <button type="button" class="pl-unlock" id="plUnlock" disabled>🔓 잠금 풀기</button>
       <div class="pl-note">아이 태블릿 화면이 잠기고, 엄마 PIN으로도 풀 수 있어요</div>
     </div>
@@ -5854,9 +5873,10 @@ document.addEventListener('keydown', function(e){
 })();
 
 /* ================= 🔒 아이들 패드 잠금 =================
-   /padLock/{eunwoo|seungwoo} = {mode, lockedAt, unlockAt}
+   /padLock/{eunwoo|seungwoo} = {mode, lockedAt, unlockAt, tempOpenUntil?}
    · 아이 태블릿(은우·승우 화면)이 4초마다 이 값을 보고 화면을 덮는다
-   · 🌙 잠 잘 시간만 아침 7시에 스스로 풀린다 (unlockAt) */
+   · 🌙 잠 잘 시간만 아침 7시에 스스로 풀린다 (unlockAt)
+   · ⏱️ tempOpenUntil 까지는 잠금 화면을 열어 두고, 지나면 다시 잠근다 (5분·10분만 열기) */
 var PLB = 'https://family-pokemon-default-rtdb.firebaseio.com/padLock';
 var PL_NAME = {eunwoo:'은우', seungwoo:'승우'};
 var PL_MODE = {
@@ -5898,7 +5918,18 @@ function plNext7(){
   if(t <= d.getTime()) t += 86400000;
   return t;
 }
-function plRender(){
+/* ⏱️ 임시 열기가 남은 시간 (ms). tempOpenUntil 이 없거나 지났으면 0 */
+function plTempLeft(d){
+  var t = d ? parseInt(d.tempOpenUntil, 10) : 0;
+  if(!t) return 0;
+  return Math.max(0, t - Date.now());
+}
+function plTempLeftText(ms){
+  if(ms >= 60000) return Math.ceil(ms / 60000) + '분';
+  return Math.max(1, Math.ceil(ms / 1000)) + '초';
+}
+/* 배지·요약줄·5분/10분 버튼만 다시 그린다 (1초마다 남은 시간을 새로 고칠 때 쓴다) */
+function plBadges(){
   ['eunwoo','seungwoo'].forEach(function(k){
     var b = document.querySelector('[data-plbadge="' + k + '"]');
     if(!b) return;
@@ -5908,10 +5939,41 @@ function plRender(){
       b.textContent = PL_NAME[k] + ' · ' + (PL.loaded ? '열림' : '확인 중');
       return;
     }
+    var left = plTempLeft(d);
+    if(left){
+      b.className = 'pl-badge temp';
+      b.textContent = PL_NAME[k] + ' · ⏱️ ' + plTempLeftText(left) + ' 뒤 다시 잠김';
+      return;
+    }
     var m = PL_MODE[d.mode] || PL_MODE.meal;
     b.className = 'pl-badge locked' + (d.mode === 'sleep' ? ' sleep' : (d.mode === 'rest' ? ' rest' : ''));
     b.textContent = PL_NAME[k] + ' · ' + m.n;
   });
+  var mini = document.getElementById('plMini');
+  if(mini){
+    mini.textContent = ['eunwoo','seungwoo'].map(function(k){
+      var d = PL.data[k];
+      if(!d) return PL_NAME[k] + ' ' + (PL.loaded ? '열림' : '확인 중');
+      var left = plTempLeft(d);
+      if(left) return PL_NAME[k] + ' ⏱' + plTempLeftText(left);
+      return PL_NAME[k] + ' ' + (PL_MODE[d.mode] || PL_MODE.meal).short;
+    }).join(' · ') + (PL.err ? ' · 연결 확인 중' : '');
+  }
+  /* 5분·10분만 열기 — 잠긴 아이가 있을 때만, 열려 있는 임시 열기는 '바로 다시 잠그기'로 */
+  var lockable = plTargets().filter(function(k){ return !!PL.data[k]; });
+  document.querySelectorAll('[data-ptemp]').forEach(function(b){
+    b.disabled = !lockable.length || PL.busy;
+  });
+  var rl = document.getElementById('plRelock');
+  if(rl){
+    var temps = plTargets().filter(function(k){ return plTempLeft(PL.data[k]) > 0; });
+    rl.hidden = !temps.length;
+    rl.disabled = PL.busy;
+    rl.textContent = '🔒 ' + temps.map(function(k){ return PL_NAME[k]; }).join('·') + ' 바로 다시 잠그기';
+  }
+}
+function plRender(){
+  plBadges();
   var locked = ['eunwoo','seungwoo'].filter(function(k){ return !!PL.data[k]; });
   var un = document.getElementById('plUnlock');
   if(un){
@@ -5919,13 +5981,6 @@ function plRender(){
     un.textContent = locked.length
       ? '🔓 잠금 풀기 (' + locked.map(function(k){ return PL_NAME[k]; }).join('·') + ')'
       : '🔓 잠금 풀기';
-  }
-  var mini = document.getElementById('plMini');
-  if(mini){
-    mini.textContent = ['eunwoo','seungwoo'].map(function(k){
-      var d = PL.data[k];
-      return PL_NAME[k] + ' ' + (d ? (PL_MODE[d.mode] || PL_MODE.meal).short : '열림');
-    }).join(' · ') + (PL.err ? ' · 연결 확인 중' : '');
   }
   document.querySelectorAll('[data-pmode]').forEach(function(b){
     var k = plTargets();
@@ -5975,6 +6030,50 @@ function plLock(mode){
     plBusyDone();
   });
 }
+/* ⏱️ 5분·10분만 열기 — 잠금(mode·lockedAt·unlockAt)은 그대로 두고 tempOpenUntil 만 얹는다.
+   아이 화면은 그 시간 동안 잠금 그림을 띄우지 않고, 시간이 지나면 스스로 다시 잠근다. */
+function plTempOpen(min){
+  if(PL.busy){ PL_QUEUE = function(){ plTempOpen(min); }; return; }
+  var kids = plTargets().filter(function(k){ return !!PL.data[k]; });
+  if(!kids.length) return;
+  var until = Date.now() + Math.max(1, min) * 60000;
+  PL.busy = true; plRender();
+  Promise.all(kids.map(function(k){
+    return plReq('/' + k, {method:'PATCH', headers:{'Content-Type':'application/json'},
+      body: JSON.stringify({tempOpenUntil: until})});
+  })).then(function(){
+    kids.forEach(function(k){ if(PL.data[k]) PL.data[k].tempOpenUntil = until; });
+    PL.busy = false; plRender();
+    toast('⏱️ ' + kids.map(function(k){ return PL_NAME[k]; }).join('·') + ' ' + min + '분만 열어 줄게요 · ' + min + '분 뒤에 다시 잠겨요');
+    plPull();
+    plBusyDone();
+  }, function(){
+    PL.busy = false; plRender();
+    toast('열어 주지 못했어요 · 인터넷을 확인해 주세요');
+    plBusyDone();
+  });
+}
+/* 🔒 임시 열기를 끝내고 바로 다시 잠근다 */
+function plRelockNow(){
+  if(PL.busy){ PL_QUEUE = function(){ plRelockNow(); }; return; }
+  var kids = plTargets().filter(function(k){ return plTempLeft(PL.data[k]) > 0; });
+  if(!kids.length) return;
+  PL.busy = true; plRender();
+  Promise.all(kids.map(function(k){
+    return plReq('/' + k, {method:'PATCH', headers:{'Content-Type':'application/json'},
+      body: JSON.stringify({tempOpenUntil: null})});
+  })).then(function(){
+    kids.forEach(function(k){ if(PL.data[k]) delete PL.data[k].tempOpenUntil; });
+    PL.busy = false; plRender();
+    toast('🔒 ' + kids.map(function(k){ return PL_NAME[k]; }).join('·') + ' 태블릿을 다시 잠갔어요 · 5초 안에 화면이 잠겨요');
+    plPull();
+    plBusyDone();
+  }, function(){
+    PL.busy = false; plRender();
+    toast('다시 잠그지 못했어요 · 인터넷을 확인해 주세요');
+    plBusyDone();
+  });
+}
 function plUnlockAll(){
   if(PL.busy){ PL_QUEUE = function(){ plUnlockAll(); }; return; }
   var kids = ['eunwoo','seungwoo'].filter(function(k){ return !!PL.data[k]; });
@@ -6002,11 +6101,21 @@ function plUnlockAll(){
     if(chip){ PL.target = chip.getAttribute('data-pt'); plChips(); plRender(); return; }
     var mb = t.closest ? t.closest('[data-pmode]') : null;
     if(mb){ plLock(mb.getAttribute('data-pmode')); return; }
+    var tb = t.closest ? t.closest('[data-ptemp]') : null;
+    if(tb){ plTempOpen(parseInt(tb.getAttribute('data-ptemp'), 10) || 5); return; }
+    if(t.closest && t.closest('#plRelock')){ plRelockNow(); return; }
     if(t.closest && t.closest('#plUnlock')){ plUnlockAll(); }
   });
   plChips();
   plPull();
   setInterval(function(){ if(!document.hidden) plPull(); }, 10000);
+  /* ⏱️ 임시 열기 남은 시간은 1초마다 새로 그린다 (끝나면 저절로 '잠금 중'으로 돌아간다) */
+  var plWasTemp = false;
+  setInterval(function(){
+    if(document.hidden) return;
+    var any = ['eunwoo','seungwoo'].some(function(k){ return plTempLeft(PL.data[k]) > 0; });
+    if(any || plWasTemp){ plBadges(); plWasTemp = any; }
+  }, 1000);
   document.addEventListener('visibilitychange', function(){ if(!document.hidden) plPull(); });
   window.addEventListener('focus', plPull);
 })();
