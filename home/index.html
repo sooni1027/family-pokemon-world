@@ -259,7 +259,7 @@ body.open .scrapbar{filter:blur(1.5px);opacity:.5;}
 .sc-mmore{font-size:10.2px;font-weight:820;color:#6A4FD4;background:#F2ECFF;border:1px solid #E6DAFB;border-radius:999px;padding:3px 9px;letter-spacing:-0.02em;white-space:nowrap;line-height:1.35;}
 .sc-mmore:active{background:#E8DDFB;}
 .sc-mmore[hidden]{display:none;}
-.form[data-form="scrap"] textarea{min-height:96px;resize:vertical;font-size:13px;line-height:1.55;padding:9px 11px;}
+.form[data-form="scrap"] textarea{min-height:96px;resize:vertical;font-size:13px;line-height:1.55;padding:9px 11px;overflow-y:auto;}
 .sc-meta{display:flex;align-items:center;gap:6px;margin-top:3px;min-width:0;}
 .sc-dom{font-size:9.9px;font-weight:700;color:#A291AE;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0;}
 .sc-date{font-size:9.8px;font-weight:700;color:#B4A6C0;white-space:nowrap;font-variant-numeric:tabular-nums;margin-left:auto;}
@@ -4712,6 +4712,16 @@ function scrapSyncMemoBtns(){
     btn.hidden = !(el.scrollHeight - el.clientHeight > 2);
   }
 }
+/* 메모 입력창을 내용에 맞춰 늘린다 (화면 높이의 45%까지) */
+function scrapFitMemo(){
+  var t = document.querySelector('#shBody form[data-form="scrap"] textarea[name="memo"]');
+  if(!t) return;
+  var cap = Math.max(140, Math.round((window.innerHeight || 800) * 0.45));
+  t.style.height = 'auto';
+  var full = t.scrollHeight;
+  t.style.height = Math.min(full, cap) + 'px';
+  t.style.overflowY = (full > cap + 2) ? 'auto' : 'hidden';
+}
 function scrapCardHTML(x){
   var m = scrapCatMeta(x.cat), dom = scrapDomain(x.url), dt = scrapDate(x);
   return '<div class="scard" data-id="' + esc(x.id) + '">' +
@@ -4846,6 +4856,7 @@ document.addEventListener('input', function(e){
     return;
   }
   var form = t.closest ? t.closest('form[data-form="scrap"]') : null;
+  if(form && t.getAttribute && t.getAttribute('name') === 'memo') scrapFitMemo();
   if(!form || form.dataset.manual === '1') return;
   if(String(t.tagName || '').toUpperCase() === 'SELECT') return;   /* 주제를 직접 고르는 중 */
   var q = ['url', 'title', 'memo'].map(function(k){
@@ -4945,7 +4956,7 @@ function renderSheet(){
   body.innerHTML = bodyFor(ui.room);
   document.getElementById('shFoot').innerHTML = footFor(ui.room);
   body.scrollTop = sc;
-  if(ui.room === 'scraps') scrapSyncMemoBtns();
+  if(ui.room === 'scraps'){ scrapSyncMemoBtns(); scrapFitMemo(); }
 }
 function hasFocusedInput(){
   var a = document.activeElement;
