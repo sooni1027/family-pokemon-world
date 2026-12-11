@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>초등 예비 선그리기 유튜브 강의 (21강)</title>
+<style>
+  :root {
+    --bg: #f8f7f4;
+    --card: #ffffff;
+    --text: #222222;
+    --muted: #666666;
+    --accent: #4f6df5;
+    --accent-soft: #eef2ff;
+    --done: #16a34a;
+    --done-soft: #dcfce7;
+    --border: #e6e4dd;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    padding: 20px 16px 48px;
+    background: var(--bg);
+    color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard", "Noto Sans KR", sans-serif;
+    line-height: 1.45;
+  }
+  .wrap { max-width: 680px; margin: 0 auto; }
+  header {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    padding: 20px;
+    margin-bottom: 16px;
+  }
+  h1 { margin: 0 0 6px; font-size: 20px; }
+  .sub { margin: 0; font-size: 14px; color: var(--muted); }
+  .progress {
+    margin-top: 12px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--accent);
+  }
+  .bar {
+    flex: 1;
+    height: 8px;
+    background: #eceae2;
+    border-radius: 999px;
+    overflow: hidden;
+  }
+  .bar-fill {
+    height: 100%;
+    width: 0%;
+    background: var(--done);
+    transition: width 0.25s ease;
+  }
+  .list { display: flex; flex-direction: column; gap: 10px; }
+  .item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 12px 14px;
+    transition: background 0.15s, border-color 0.15s;
+  }
+  .item.is-done {
+    background: #fafcf9;
+    border-color: #bbf7d0;
+  }
+  .chk {
+    width: 24px;
+    height: 24px;
+    border-radius: 7px;
+    border: 2px solid #c9c6bd;
+    background: #fff;
+    display: grid;
+    place-items: center;
+    cursor: pointer;
+    flex-shrink: 0;
+    font-size: 14px;
+    color: transparent;
+    padding: 0;
+  }
+  .item.is-done .chk {
+    background: var(--done);
+    border-color: var(--done);
+    color: #fff;
+  }
+  .num {
+    min-width: 42px;
+    height: 28px;
+    padding: 0 8px;
+    border-radius: 8px;
+    background: var(--accent-soft);
+    color: var(--accent);
+    font-size: 13px;
+    font-weight: 700;
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+  }
+  .item.is-done .num {
+    background: var(--done-soft);
+    color: var(--done);
+  }
+  .title {
+    flex: 1;
+    font-size: 15px;
+    font-weight: 600;
+  }
+  .item.is-done .title {
+    color: var(--muted);
+    text-decoration: line-through;
+  }
+  .btn {
+    padding: 8px 14px;
+    border-radius: 10px;
+    background: var(--accent);
+    color: #fff;
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 600;
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+  .btn:active { opacity: 0.85; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>✏️ 초등 예비 선그리기 유튜브 강의</h1>
+    <p class="sub">준비 · 종합장부터 20번까지 순서대로 보고 체크할 수 있어요.</p>
+    <div class="progress">
+      <div class="bar"><div class="bar-fill" id="barFill"></div></div>
+      <span id="progText">0 / 21 완료</span>
+    </div>
+  </header>
+  <div class="list" id="list"></div>
+</div>
+<script>
+const ITEMS = [
+  ["준비", "종합장", "https://youtu.be/sxWoDlHviH0"],
+  ["1", "곧은선", "https://youtu.be/eMVFapx8cp4"],
+  ["2", "뻗은선", "https://youtu.be/dVCtdu7YZ2A"],
+  ["3", "곧은선과 뻗은선 혼합", "https://youtu.be/3M_JGLePVI8"],
+  ["4", "작은 기역", "https://youtu.be/zNBOEFHFZ9g"],
+  ["5", "큰 기역", "https://youtu.be/pz0QvB-iNpg"],
+  ["6", "작은 네모 모양", "https://youtu.be/D_xr_7RjqfI"],
+  ["7", "큰 네모 모양", "https://youtu.be/nFHu0HQ8KHw"],
+  ["8", "사선", "https://youtu.be/cdQROyTq1J4"],
+  ["9", "마름모 모양", "https://youtu.be/2bUNP9yoJ9E"],
+  ["10", "화살표 모양", "https://youtu.be/FuC7LbSKdYc"],
+  ["11", "산 모양", "https://youtu.be/p4pmWHTQDZM"],
+  ["12", "무지개 모양", "https://youtu.be/ydcjZxiXnJ0"],
+  ["13", "작은 동그라미", "https://youtu.be/VApB0dzev4U"],
+  ["14", "큰 동그라미", "https://youtu.be/I-NjX3KOY9c"],
+  ["15", "볼록볼록", "https://youtu.be/Ol0GNWBryaY"],
+  ["16", "누워있는 스프링 모양", "https://youtu.be/fxjxruG8tqI"],
+  ["17", "서있는 스프링 모양", "https://youtu.be/mqYnzBzE1C0"],
+  ["18", "달팽이", "https://youtu.be/NCS7cIhsKFQ"],
+  ["19", "큰 달팽이", "https://youtu.be/7rkc_EZ23nM"],
+  ["20", "큰동그라미 · 작은동그라미", "https://youtu.be/2Fu3OC7RFtc"]
+];
+const KEY = "line_drawing_done_v1";
+let done = {};
+try { done = JSON.parse(localStorage.getItem(KEY) || "{}"); } catch(e) {}
+const listEl = document.getElementById("list");
+function render() {
+  let cnt = 0;
+  listEl.innerHTML = "";
+  ITEMS.forEach(([num, title, url]) => {
+    const isDone = !!done[num];
+    if (isDone) cnt++;
+    const row = document.createElement("div");
+    row.className = "item" + (isDone ? " is-done" : "");
+    row.innerHTML = `
+      <button type="button" class="chk" aria-label="완료 체크">✓</button>
+      <span class="num">${num}</span>
+      <span class="title">${title}</span>
+      <a class="btn" href="${url}" target="_blank" rel="noopener noreferrer">영상 보기</a>
+    `;
+    row.querySelector(".chk").addEventListener("click", () => {
+      done[num] = !done[num];
+      try { localStorage.setItem(KEY, JSON.stringify(done)); } catch(e) {}
+      render();
+    });
+    listEl.appendChild(row);
+  });
+  document.getElementById("progText").textContent = `${cnt} / ${ITEMS.length} 완료`;
+  document.getElementById("barFill").style.width = `${Math.round((cnt / ITEMS.length) * 100)}%`;
+}
+render();
+</script>
+</body>
+</html>
