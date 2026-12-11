@@ -253,7 +253,13 @@ body.open .scrapbar{filter:blur(1.5px);opacity:.5;}
 .sc-main{min-width:0;flex:1 1 auto;display:flex;flex-direction:column;gap:2px;}
 .scbadge{font-size:9.6px;font-weight:820;padding:2px 7px;border-radius:999px;white-space:nowrap;letter-spacing:-0.02em;}
 .sc-t{font-size:12.6px;font-weight:780;color:#392C47;line-height:1.35;letter-spacing:-0.02em;word-break:break-word;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;}
-.sc-m{font-size:11px;font-weight:600;color:#8B7C99;line-height:1.42;word-break:break-word;display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical;overflow:hidden;}
+.sc-m{font-size:11px;font-weight:600;color:#8B7C99;line-height:1.42;word-break:break-word;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;}
+.sc-m.open{display:block;-webkit-line-clamp:unset;max-height:none;overflow:visible;white-space:pre-wrap;padding-right:2px;}
+.sc-mwrap{display:flex;flex-direction:column;align-items:flex-start;gap:3px;min-width:0;}
+.sc-mmore{font-size:10.2px;font-weight:820;color:#6A4FD4;background:#F2ECFF;border:1px solid #E6DAFB;border-radius:999px;padding:3px 9px;letter-spacing:-0.02em;white-space:nowrap;line-height:1.35;}
+.sc-mmore:active{background:#E8DDFB;}
+.sc-mmore[hidden]{display:none;}
+.form[data-form="scrap"] textarea{min-height:96px;resize:vertical;font-size:13px;line-height:1.55;padding:9px 11px;}
 .sc-meta{display:flex;align-items:center;gap:6px;margin-top:3px;min-width:0;}
 .sc-dom{font-size:9.9px;font-weight:700;color:#A291AE;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0;}
 .sc-date{font-size:9.8px;font-weight:700;color:#B4A6C0;white-space:nowrap;font-variant-numeric:tabular-nums;margin-left:auto;}
@@ -2094,7 +2100,7 @@ var ui = {
   room:null, tab:{schedule:'today', ledger:'spend', sched:'list', pantry:'stock'}, month:'', filter:{fridge:'all', ledger:{pay:'all',major:'all',card:'all',method:'all'}},
   form:{schedule:false,ledger:false,loan:false,fridge:false,meds:false,pantry:false,filter:false,travel:false,travelcheck:false,planned:false,scrap:false,scrapcat:false},
   edit:{meds:null,pantry:null,filter:null,fridge:null,ledger:null,loan:null,planned:null,scrap:null}, budgetEdit:false, showDone:false, catsEdit:false, cardsEdit:false, plannedView:false,
-  scrapQ:'', scrapCat:'all', scrapAll:false, scrapMenu:null, scrapAddCat:'',
+  scrapQ:'', scrapCat:'all', scrapAll:false, scrapMenu:null, scrapAddCat:'', scrapOpen:null,
   pfill:null, hideNote:{}, formOpen:false, busy:false, loanLink:{}, schoolClosed:{}
 };
 
@@ -4683,13 +4689,36 @@ function scrapMiniCard(x){
     '</a></div>';
 }
 /* 목록 행 (전체 · 폴더 · 검색) */
+/* 메모 — 기본 3줄만 보이고, 길면 전체 보기/접기 */
+function scrapMemoHTML(x){
+  var memo = String(x.memo || '');
+  var open = !!ui.scrapOpen && ui.scrapOpen === x.id;
+  var long = open || /\n/.test(memo.trim()) || memo.trim().length > 60;
+  return '<div class="sc-mwrap">' +
+    '<div class="sc-m' + (open ? ' open' : '') + '" data-memo="' + esc(x.id) + '">' + esc(memo) + '</div>' +
+    '<button type="button" class="sc-mmore" data-act="scmemo" data-id="' + esc(x.id) + '" aria-expanded="' + (open ? 'true' : 'false') + '"' + (long ? '' : ' hidden') + '>' + (open ? '접기' : '전체 보기') + '</button>' +
+  '</div>';
+}
+/* 실제로 잘린 메모에만 버튼이 남도록 한 번 재 본다 */
+function scrapSyncMemoBtns(){
+  var list = document.getElementById('scList');
+  if(!list) return;
+  var ms = list.querySelectorAll('.sc-m'), i, el, btn;
+  for(i = 0; i < ms.length; i++){
+    el = ms[i];
+    btn = el.parentNode ? el.parentNode.querySelector('.sc-mmore') : null;
+    if(!btn) continue;
+    if(el.className.indexOf('open') >= 0){ btn.hidden = false; continue; }
+    btn.hidden = !(el.scrollHeight - el.clientHeight > 2);
+  }
+}
 function scrapCardHTML(x){
   var m = scrapCatMeta(x.cat), dom = scrapDomain(x.url), dt = scrapDate(x);
   return '<div class="scard" data-id="' + esc(x.id) + '">' +
     '<span class="sc-ico" style="background:' + m.bg + ';color:' + m.fg + '">' + esc(m.em || '📁') + '</span>' +
     '<div class="sc-main">' +
       '<div class="sc-t">' + esc(x.title || dom || '(제목 없음)') + '</div>' +
-      (x.memo ? '<div class="sc-m">' + esc(x.memo) + '</div>' : '') +
+      (x.memo ? scrapMemoHTML(x) : '') +
       '<div class="sc-meta"><span class="scbadge" style="background:' + m.bg + ';color:' + m.fg + '">' + esc(scrapLabel(m)) + '</span>' +
         (dom ? '<span class="sc-dom">' + esc(dom) + '</span>' : '') +
         (dt ? '<span class="sc-date">' + dt + ' 저장</span>' : '') + '</div>' +
@@ -4765,7 +4794,7 @@ function scrapForm(){
     '<label><span class="flbl sc-flbl">제목 <i>비우면 주소로 채워요</i></span><input name="title" maxlength="140" placeholder="예) 안 쓰는 안드로이드 폰으로 홈서버 만들기" value="' + esc(ed ? ed.title : '') + '"></label>' +
     '<label><span class="flbl">폴더</span><select name="cat">' + scrapCatOpts(def) + '</select></label>' +
     '<div class="sc-sug"' + (pre ? '' : ' hidden') + '>' + (pre ? '✍️ <b>' + esc(scrapLabel(scrapCatMeta(def))) + '</b> 폴더에 담아요 · 바꿔도 돼요' : '') + '</div>' +
-    '<label><span class="flbl">한줄 메모</span><input name="memo" maxlength="120" placeholder="나중에 볼 때 기억할 한 줄" value="' + esc(ed ? ed.memo : '') + '"></label>' +
+    '<label><span class="flbl sc-flbl">메모 <i>여러 줄·긴 정리글도 줄바꿈 그대로 저장돼요</i></span><textarea name="memo" rows="4" maxlength="4000" placeholder="나중에 볼 때 기억할 내용 — 줄바꿈해서 여러 줄로 적어도 돼요">' + esc(ed ? ed.memo : '') + '</textarea></label>' +
     '<div class="fbtns"><button type="button" class="btn b2" data-act="formcancel">취소</button><button type="submit" class="btn b1">저장</button></div>' +
     '</form>';
   return h;
@@ -4809,7 +4838,7 @@ document.addEventListener('input', function(e){
   if(t.getAttribute('data-inp') === 'scrapsearch'){
     ui.scrapQ = String(t.value || '');
     var view_ = document.getElementById('scView');
-    if(view_) view_.innerHTML = scrapViewHTML();
+    if(view_){ view_.innerHTML = scrapViewHTML(); scrapSyncMemoBtns(); }
     var sub = document.getElementById('shSub');
     if(sub) sub.textContent = subFor('scraps');
     var x = document.querySelector('#shBody .scsearch .scx');
@@ -4916,6 +4945,7 @@ function renderSheet(){
   body.innerHTML = bodyFor(ui.room);
   document.getElementById('shFoot').innerHTML = footFor(ui.room);
   body.scrollTop = sc;
+  if(ui.room === 'scraps') scrapSyncMemoBtns();
 }
 function hasFocusedInput(){
   var a = document.activeElement;
@@ -4937,7 +4967,7 @@ function openRoom(room, opts){
   if(room === 'ledger'){ monthKey(); ui.catsEdit = false; ui.cardsEdit = false; ui.plannedView = false; ui.tab.ledger = (opts && opts.tab === 'loan') ? 'loan' : 'spend'; }
   if(room === 'schedule'){ ui.tab.sched = (opts && opts.sched === 'school') ? 'school' : 'list'; }
   if(room === 'pantry'){ ui.tab.pantry = (opts && opts.tab === 'filter') ? 'filter' : 'stock'; }
-  if(room === 'scraps'){ ui.scrapQ = ''; ui.scrapCat = 'all'; ui.scrapAll = false; ui.scrapMenu = null; ui.scrapAddCat = ''; ui.form.scrap = false; ui.form.scrapcat = false; ui.edit.scrap = null; }
+  if(room === 'scraps'){ ui.scrapQ = ''; ui.scrapCat = 'all'; ui.scrapAll = false; ui.scrapMenu = null; ui.scrapAddCat = ''; ui.scrapOpen = null; ui.form.scrap = false; ui.form.scrapcat = false; ui.edit.scrap = null; }
   document.body.classList.add('open');
   var body = document.getElementById('shBody');
   body.innerHTML = '';
@@ -4948,7 +4978,7 @@ function closeRoom(){
   ui.room = null;
   ui.formOpen = false;
   ui.edit.meds = null; ui.edit.pantry = null; ui.edit.filter = null; ui.edit.fridge = null; ui.edit.ledger = null; ui.edit.loan = null; ui.edit.planned = null; ui.edit.scrap = null; ui.budgetEdit = false; ui.catsEdit = false; ui.cardsEdit = false; ui.plannedView = false;
-  ui.scrapQ = ''; ui.scrapCat = 'all'; ui.scrapAll = false; ui.scrapMenu = null; ui.scrapAddCat = '';
+  ui.scrapQ = ''; ui.scrapCat = 'all'; ui.scrapAll = false; ui.scrapMenu = null; ui.scrapAddCat = ''; ui.scrapOpen = null;
   ui.pfill = null;
   Object.keys(ui.form).forEach(function(k){ ui.form[k] = false; });
   document.body.classList.remove('open');
@@ -5023,6 +5053,19 @@ document.addEventListener('click', function(e){
     return;
   }
   if(act === 'scrapqclear'){ ui.scrapQ = ''; renderSheet(); return; }
+  if(act === 'scmemo'){
+    e.preventDefault(); e.stopPropagation();
+    var mmid = el.getAttribute('data-id') || '';
+    var mEl = null, mAll = document.querySelectorAll('#scList .sc-m');
+    for(var mi = 0; mi < mAll.length; mi++){ if(mAll[mi].getAttribute('data-memo') === mmid){ mEl = mAll[mi]; break; } }
+    if(!mEl) return;
+    var mOpen = mEl.className.indexOf('open') < 0;
+    mEl.className = 'sc-m' + (mOpen ? ' open' : '');
+    el.textContent = mOpen ? '접기' : '전체 보기';
+    el.setAttribute('aria-expanded', mOpen ? 'true' : 'false');
+    ui.scrapOpen = mOpen ? mmid : null;
+    return;
+  }
   if(act === 'scrapcatopen'){
     Object.keys(ui.form).forEach(function(k){ ui.form[k] = false; });
     ui.form.scrapcat = true; ui.formOpen = true; ui.scrapMenu = null;
