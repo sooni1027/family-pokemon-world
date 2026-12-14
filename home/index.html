@@ -1234,7 +1234,8 @@ var OLD_RULES = [
   [/간식|김밥|분식|과자/, 'food','snack'], [/외식|식당|식사|점심|저녁/, 'food','dining']
 ];
 var OLD_CAT_MAJOR = {food:'food', living:'living', kids:'edu', etc:'living'};
-var FRIDGE_PLACE = { fridge:'냉장', freezer:'냉동', room:'실온' };
+var FRIDGE_PLACE = { fridge:'냉장', freezer:'냉동', room:'상온' };
+var FRIDGE_CAT = { veg:'야채', fruit:'과일', meat:'육류', processed:'가공', drink:'음료', sauce:'소스', side:'반찬', etc:'기타' };
 var MED_USE = { fever:'해열제', cold:'감기약', oint:'연고', band:'밴드', etc:'기타' };
 var MED_AMT = { enough:{n:'충분',c:'q-good'}, some:{n:'보통',c:'q-mid'}, low:{n:'부족',c:'q-low'} };
 var TRIP_TAG = { trip:'나들이', event:'행사', travel:'여행' };
@@ -2106,10 +2107,13 @@ function subFor(room){
   }
   if(room === 'fridge'){
     var l = fridgeLive();
-    var c = {fridge:0,freezer:0,room:0};
-    l.forEach(function(x){ if(c[x.place] != null) c[x.place] += fqty(x); });
+    var c = {fridge:0,freezer:0,room:0,side:0,sauce:0};
+    l.forEach(function(x){
+      if(c[x.place] != null) c[x.place] += fqty(x);
+      if(x.cat === 'side' || x.cat === 'sauce') c[x.cat] += fqty(x);
+    });
     var opn = fsum(l.filter(fopened));
-    return '냉장 ' + c.fridge + ' · 냉동 ' + c.freezer + ' · 실온 ' + c.room + ' · 임박 ' + fsum(fridgeSoon()) + (opn ? ' · 개봉 ' + opn : '');
+    return '냉장 ' + c.fridge + ' · 냉동 ' + c.freezer + ' · 상온 ' + c.room + (c.side ? ' · 반찬 ' + c.side : '') + (c.sauce ? ' · 소스 ' + c.sauce : '') + ' · 임박 ' + fsum(fridgeSoon()) + (opn ? ' · 개봉 ' + opn : '');
   }
   if(room === 'meds'){
     return list('meds').length + '종 · 임박 ' + medsSoon().length + ' · 부족 ' + medsLow().length;
@@ -3354,6 +3358,9 @@ function fridgeForm(x, id){
   return '<form class="form" data-form="fridge"' + (id ? ' data-id="' + id + '"' : '') + '>' +
     (id ? '<div class="fnote">✎ ' + esc(x.name || '') + ' 고치는 중</div>' : '') +
     '<label><span class="flbl">품목</span><input name="name" maxlength="30" placeholder="예) 우유" value="' + esc(x.name||'') + '" required></label>' +
+    '<label><span class="flbl">분류</span><select name="cat">' +
+      Object.keys(FRIDGE_CAT).map(function(k){ return '<option value="' + k + '"' + ((x.cat || 'processed') === k ? ' selected' : '') + '>' + FRIDGE_CAT[k] + '</option>'; }).join('') +
+    '</select></label>' +
     '<div class="fl"><label><span class="flbl">보관 위치</span><select name="place">' +
       Object.keys(FRIDGE_PLACE).map(function(k){ return '<option value="' + k + '"' + ((x.place || 'fridge') === k ? ' selected' : '') + '>' + FRIDGE_PLACE[k] + '</option>'; }).join('') +
     '</select></label>' +
@@ -3378,17 +3385,21 @@ function fridgeBody(){
   var shown = live.filter(function(x){
       if(f === 'all') return true;
       if(f === 'open') return fopened(x);
+      if(f === 'side' || f === 'sauce') return x.cat === f;   // 반찬·소스는 분류(cat)로 골라 본다
       return x.place === f;
     })
     .sort(function(a,b){
       var oa = fopened(a) ? 0 : 1, ob = fopened(b) ? 0 : 1;
       return oa - ob || daysTo(a.exp) - daysTo(b.exp);
     });
-  var cnt = {all:fsum(live), open:fsum(live.filter(fopened)), fridge:0, freezer:0, room:0};
-  live.forEach(function(x){ if(cnt[x.place] != null) cnt[x.place] += fqty(x); });
+  var cnt = {all:fsum(live), open:fsum(live.filter(fopened)), fridge:0, freezer:0, room:0, side:0, sauce:0};
+  live.forEach(function(x){
+    if(cnt[x.place] != null) cnt[x.place] += fqty(x);
+    if(x.cat === 'side' || x.cat === 'sauce') cnt[x.cat] += fqty(x);
+  });
 
   var h = '<div class="chips">' +
-    [['all','전체'],['open','🥄 개봉 중'],['fridge','냉장'],['freezer','냉동'],['room','실온']].map(function(t){
+    [['all','전체'],['open','🥄 개봉 중'],['fridge','냉장'],['freezer','냉동'],['room','상온'],['side','반찬'],['sauce','소스']].map(function(t){
       return '<button type="button" class="fchip' + (f === t[0] ? ' on' : '') + '" data-act="filter" data-f="' + t[0] + '">' + t[1] + ' ' + (cnt[t[0]] || 0) + '</button>';
     }).join('') + '</div>';
 
@@ -3409,7 +3420,7 @@ function fridgeBody(){
         ddayBadge(x.exp) +
         '<div class="r-main"><div class="r-t">' + esc(x.name || '(이름 없음)') +
           '<span class="badge-qty">' + q + '개</span></div>' +
-        '<div class="r-s">' + (FRIDGE_PLACE[x.place] || '냉장') + (x.exp ? ' · ' + esc(x.exp) + '까지' : '') +
+        '<div class="r-s">' + (FRIDGE_PLACE[x.place] || '냉장') + (FRIDGE_CAT[x.cat] ? ' · ' + FRIDGE_CAT[x.cat] : '') + (x.exp ? ' · ' + esc(x.exp) + '까지' : '') +
         (x.sample ? ' · <span class="chip sample">예시</span>' : '') + '</div>' +
         '<div class="r-badges"><span class="chip ' + (op ? 'opn' : 'uns') + '">' + (op ? '🥄 개봉 중' : '📦 미개봉') + '</span>' +
           (op ? '<span class="chip amb">먼저 먹어요</span>' : '') + '</div>' +
@@ -3435,7 +3446,7 @@ function fridgeBody(){
       h += '<div class="list">';
       done.forEach(function(x){
         h += '<div class="item done"><span class="dday dN">먹음</span>' +
-          '<div class="r-main"><div class="r-t">' + esc(x.name) + '</div><div class="r-s">' + (FRIDGE_PLACE[x.place] || '냉장') + ' · ' + fqty(x) + '개</div></div>' +
+          '<div class="r-main"><div class="r-t">' + esc(x.name) + '</div><div class="r-s">' + (FRIDGE_PLACE[x.place] || '냉장') + (FRIDGE_CAT[x.cat] ? ' · ' + FRIDGE_CAT[x.cat] : '') + ' · ' + fqty(x) + '개</div></div>' +
           '<button type="button" class="mini" data-act="uneat" data-id="' + x.id + '">되돌리기</button>' +
           '<button type="button" class="ib del" data-act="del" data-coll="fridge" data-id="' + x.id + '" aria-label="삭제">✕</button>' +
         '</div>';
@@ -4841,7 +4852,7 @@ document.addEventListener('submit', function(e){
     fqv = Math.min(99, fqv);
     var fop = g('opened') === '1';
     put('fridge', fid, Object.assign({}, baseF, {
-      name:g('name'), place:g('place') || 'fridge', exp:g('exp'),
+      name:g('name'), place:g('place') || 'fridge', cat:g('cat') || 'processed', exp:g('exp'),
       qty:fqv, opened:fop, done:false
     }));
     ui.form.fridge = false; ui.formOpen = false; ui.edit.fridge = null;
