@@ -425,7 +425,7 @@
 </script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>진순님의 마이 홈</title>
-<meta name="theme-color" content="#FDF6E9">
+<meta name="theme-color" content="#111317">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
@@ -1411,9 +1411,154 @@ body.open #toast{bottom:104px;}
   .sooniro .sr-left{gap:7px;}
 }
 
+/* ======================================================================
+   🏠 마이 홈 랜딩(2026-12-29) — 피클 「나의 홈」 미니앱과 같은 4열 둥근 사각 타일 런처
+   · <body class="office-hidden"> 일 때: 이 런처가 보이고, 예전 집 그림 + 🐰 순이 비서실(.stage)은 숨는다.
+   · 토글은 한 곳 — body의 office-hidden 하나만 빼면 예전 마이 홈(집 그림 + 🐰 순이 비서실 + 낮/오후/밤 토글)으로 통째로 돌아간다.
+     토끼 방 그림(sooni-office-*.webp)·SVG·말풍선·토글·알림·JS는 하나도 지우지 않았어요.
+   · 방을 열면 나오는 시트(#sheetWrap)는 예전 밝은 그대로 — 아래 색 변수는 .launcher 안에서만 쓴다. */
+body.office-hidden{background:#111317;}
+body.office-hidden .stage{display:none !important;}
+.launcher{display:none;--l-bg:#111317;--l-tile:#1B1E25;--l-line:#2A2E38;--l-ink:#F3F5F8;--l-ink2:#9AA2B1;--l-icon:#C9D0DC;--l-dot:#5A6274;--l-press:#242933;
+  min-height:100vh;min-height:100dvh;background:var(--l-bg);color:var(--l-ink);
+  padding:calc(24px + env(safe-area-inset-top)) 20px calc(26px + env(safe-area-inset-bottom));
+  font-family:"Pretendard","Noto Sans CJK KR",sans-serif;letter-spacing:-.012em;
+  background-image:radial-gradient(120% 60% at 50% 0%, #161A21 0%, #111317 58%);
+}
+body.office-hidden .launcher{display:block;}
+.lwrap{width:100%;max-width:560px;margin:0 auto;}
+.lhead{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;padding:0 2px;}
+.ldate{margin:0;min-height:20px;font-size:14.5px;font-weight:500;line-height:1.35;letter-spacing:.005em;color:var(--l-ink2);font-variant-numeric:tabular-nums;}
+.ltitle{margin:4px 0 0;font-size:32px;font-weight:800;line-height:1.15;letter-spacing:-.035em;color:var(--l-ink);}
+.lbtns{display:flex;align-items:center;gap:9px;flex:0 0 auto;padding-top:6px;}
+.lbtn{position:relative;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:var(--l-tile);border:1px solid var(--l-line);color:var(--l-icon);
+  box-shadow:0 1px 2px rgba(0,0,0,.35),0 6px 16px rgba(0,0,0,.22);transition:transform .13s ease-out,background-color .13s ease-out;}
+.lbtn svg{display:block;width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;}
+.lbtn:active{transform:scale(.94);background:var(--l-press);}
+.lbtn.spin svg{animation:lspin .8s linear infinite;}
+@keyframes lspin{to{transform:rotate(360deg)}}
+.lbadge{position:absolute;top:-3px;right:-3px;min-width:19px;height:19px;padding:0 5px;border-radius:999px;background:#F0506E;color:#fff;
+  border:2px solid var(--l-bg);display:grid;place-items:center;font-size:10.5px;font-weight:800;letter-spacing:0;line-height:1;}
+.lbadge[hidden]{display:none;}
+.lsumline{margin:14px 2px 0;display:flex;align-items:flex-start;gap:8px;font-size:13px;font-weight:500;line-height:1.55;letter-spacing:-.02em;color:var(--l-ink2);}
+.lsumline .lsdot{width:5px;height:5px;border-radius:50%;background:#3DD68C;margin-top:8px;flex:0 0 auto;box-shadow:0 0 0 3px rgba(61,214,140,.14);}
+.lsumline .ltxt{min-width:0;}
+.lsumline b{font-weight:700;color:var(--l-ink);}
+.lsumline b.hot{color:#FF7C8E;}
+.lsumline b.warm{color:#F1B35E;}
+.lsumline b.good{color:#5BD3A5;}
+.lsumline .sep{color:#4C5364;margin:0 4px;}
+.lsync{margin:8px 2px 0;display:flex;align-items:center;gap:6px;font-size:11.5px;font-weight:600;color:#F1B35E;}
+.lsync[hidden]{display:none;}
+.lsecs{display:flex;flex-direction:column;gap:30px;padding:28px 0 8px;}
+.lsec h2{margin:0 2px 13px;display:flex;align-items:center;gap:5px;font-size:16px;font-weight:700;line-height:1.25;letter-spacing:-.025em;color:var(--l-ink);}
+.lsec h2::after{content:"";width:4px;height:4px;border-radius:50%;background:var(--l-dot);transform:translateY(-5px);}
+.lgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));column-gap:10px;row-gap:18px;}
+.lapp{display:flex;flex-direction:column;align-items:center;min-width:0;background:none;border:0;padding:0;color:inherit;outline:none;
+  -webkit-user-select:none;user-select:none;-webkit-touch-callout:none;touch-action:manipulation;}
+.ltile{position:relative;width:100%;aspect-ratio:1/1;display:flex;align-items:center;justify-content:center;background:var(--l-tile);border:1px solid var(--l-line);border-radius:24%;
+  box-shadow:0 1px 2px rgba(0,0,0,.35),0 6px 18px rgba(0,0,0,.22);transition:transform .13s ease-out,background-color .13s ease-out,box-shadow .13s ease-out;}
+.lic{display:block;width:34px;height:34px;fill:none;stroke:var(--l-icon);stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;}
+.lname{margin-top:8px;max-width:100%;font-size:clamp(10.5px,3.05vw,13px);font-weight:500;line-height:1.3;letter-spacing:-.035em;color:var(--l-ink);white-space:nowrap;text-align:center;}
+.lapp:active .ltile{transform:scale(.94);background:var(--l-press);box-shadow:none;}
+.lapp:focus-visible .ltile{outline:2px solid var(--l-icon);outline-offset:2px;}
+.ltile .lbadge{top:-5px;right:-5px;}
+.lhint{margin:26px 0 0;padding:0 4px;text-align:center;font-size:11.5px;font-weight:500;line-height:1.55;color:#6B7384;letter-spacing:-.015em;}
+.lhint b{font-weight:700;color:#A9B1C0;}
+@media (min-width:701px){
+  .launcher{padding-top:44px;}
+  .lwrap{max-width:520px;}
+  .lic{width:42px;height:42px;}
+  .lname{font-size:14px;}
+  .lsec h2{font-size:17px;}
+}
+@media (prefers-reduced-motion: reduce){ .ltile,.lbtn{transition:none} .lbtn.spin svg{animation:none} }
+
 </style>
 </head>
-<body>
+<!-- 🏠 랜딩·🐰 토글(2026-12-29) — 아래 body의 office-hidden을 빼면 예전 마이 홈(집 그림 + 순이 비서실)으로 그대로 돌아가요 -->
+<body class="office-hidden">
+<!-- 🏠 마이 홈 랜딩 — 피클 「나의 홈」처럼 4열 둥근 사각 타일. 칸마다 기존 방 열기(data-act="open")를 그대로 부른다 -->
+<div class="launcher" id="launcher">
+  <div class="lwrap">
+    <header class="lhead">
+      <div>
+        <p class="ldate" id="lDate">12월 29일 화요일</p>
+        <h1 class="ltitle">마이 홈</h1>
+      </div>
+      <div class="lbtns">
+        <button type="button" class="lbtn" data-act="open" data-room="alerts" aria-label="알림 열기">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9.4a6 6 0 0 1 12 0c0 4.2 1.6 5.8 1.6 5.8H4.4S6 13.6 6 9.4Z"/><path d="M9.8 18.6a2.3 2.3 0 0 0 4.4 0"/></svg>
+          <span class="lbadge" id="lAlertCnt" hidden></span>
+        </button>
+        <button type="button" class="lbtn" id="lRefresh" data-act="refresh" aria-label="새로고침">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11a8 8 0 0 0-14.3-4.9L4 8"/><path d="M4 4v4h4"/><path d="M4 13a8 8 0 0 0 14.3 4.9L20 16"/><path d="M20 20v-4h-4"/></svg>
+        </button>
+      </div>
+    </header>
+    <div class="lsumline"><span class="lsdot" aria-hidden="true"></span><span class="ltxt" id="lSum">불러오는 중…</span></div>
+    <div class="lsync" id="lSync" hidden></div>
+
+    <main class="lsecs">
+      <section class="lsec" aria-labelledby="lsec-life">
+        <h2 id="lsec-life">살림</h2>
+        <div class="lgrid">
+          <button type="button" class="lapp" data-act="open" data-room="schedule" aria-label="일정 열기">
+            <span class="ltile">
+              <svg class="lic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="4.5" width="17" height="16.5" rx="2.5"/><path d="M8 2.5v4M16 2.5v4M3.5 9.5h17"/><path d="M8 13.5h.01M12 13.5h.01M16 13.5h.01M8 17.2h.01M12 17.2h.01"/></svg>
+              <span class="lbadge" id="lCnt-schedule" hidden></span>
+            </span>
+            <span class="lname">일정</span>
+          </button>
+          <button type="button" class="lapp" data-act="open" data-room="fridge" aria-label="냉장고 열기">
+            <span class="ltile">
+              <svg class="lic" viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="2.8" width="12" height="18.4" rx="2.2"/><path d="M6 10h12"/><path d="M15.2 6.2v2.2"/><path d="M15.2 12.4v3.2"/></svg>
+              <span class="lbadge" id="lCnt-fridge" hidden></span>
+            </span>
+            <span class="lname">냉장고</span>
+          </button>
+          <button type="button" class="lapp" data-act="open" data-room="ledger" aria-label="가계부 열기">
+            <span class="ltile">
+              <svg class="lic" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1"/><path d="M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4"/></svg>
+            </span>
+            <span class="lname">가계부</span>
+          </button>
+          <button type="button" class="lapp" data-act="open" data-room="pantry" aria-label="창고 · 필터 열기">
+            <span class="ltile">
+              <svg class="lic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 8.2 12 4l8.5 4.2v9.6a1.2 1.2 0 0 1-1.2 1.2H4.7a1.2 1.2 0 0 1-1.2-1.2z"/><path d="M3.5 8.2 12 12.4l8.5-4.2M12 12.4V19"/></svg>
+              <span class="lbadge" id="lCnt-pantry" hidden></span>
+            </span>
+            <span class="lname">창고·필터</span>
+          </button>
+          <button type="button" class="lapp" data-act="open" data-room="meds" aria-label="구급상자 열기">
+            <span class="ltile">
+              <svg class="lic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.2" y="7" width="17.6" height="12.5" rx="2.8"/><path d="M9 7V5.6A1.6 1.6 0 0 1 10.6 4h2.8A1.6 1.6 0 0 1 15 5.6V7"/><path d="M12 10.8v4.4M9.8 13h4.4"/></svg>
+              <span class="lbadge" id="lCnt-meds" hidden></span>
+            </span>
+            <span class="lname">구급상자</span>
+          </button>
+          <button type="button" class="lapp" data-act="open" data-room="travel" aria-label="여행 · 나들이 열기">
+            <span class="ltile">
+              <svg class="lic" viewBox="0 0 24 24" aria-hidden="true"><rect x="4.5" y="7.5" width="15" height="12" rx="2.6"/><path d="M9 7.5V5.4A1.4 1.4 0 0 1 10.4 4h3.2A1.4 1.4 0 0 1 15 5.4v2.1"/><path d="M9.5 11v4M14.5 11v4"/></svg>
+              <span class="lbadge" id="lCnt-travel" hidden></span>
+            </span>
+            <span class="lname">여행·나들이</span>
+          </button>
+          <button type="button" class="lapp" data-act="open" data-room="scraps" aria-label="스크랩함 열기">
+            <span class="ltile">
+              <svg class="lic" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3.8h10a1.4 1.4 0 0 1 1.4 1.4v15L12 16.6l-6.4 3.6v-15A1.4 1.4 0 0 1 7 3.8Z"/></svg>
+            </span>
+            <span class="lname">스크랩함</span>
+          </button>
+        </div>
+      </section>
+    </main>
+
+    <p class="lhint">영수증·음식 사진은 <b>순이에게 톡</b>으로 보내면 알아서 정리해 둬요</p>
+  </div>
+</div>
+
+<!-- ↓ 예전 마이 홈(집 그림 + 🐰 순이 비서실). 지금은 office-hidden으로 숨겨 둔 것뿐, 하나도 지우지 않았어요 -->
 <div class="stage">
   <div class="head">
     <div class="brand">
@@ -1809,6 +1954,11 @@ function req(method, u, body){
 function setSync(kind, n){
   var chip = document.getElementById('syncChip');
   var txt = document.getElementById('syncTxt');
+  var lsync = document.getElementById('lSync');   /* 🏠 새 랜딩의 저장/오프라인 표시 */
+  if(lsync){
+    if(kind === 'ok' && !n) lsync.hidden = true;
+    else { lsync.hidden = false; lsync.textContent = (kind === 'off' ? '오프라인 · ' : '저장 중 · ') + (n||PENDING.length) + '건 대기'; }
+  }
   if(!chip) return;
   if(kind === 'ok' && !n){ chip.hidden = true; return; }
   chip.hidden = false;
@@ -2150,6 +2300,8 @@ function renderClock(){
   var hh = h % 12; if(hh === 0) hh = 12;
   var el = document.getElementById('clock');
   if(el) el.textContent = (d.getMonth()+1)+'월 '+d.getDate()+'일 · '+WD[d.getDay()]+'요일 · '+ap+' '+hh+':'+p2(d.getMinutes());
+  var ld = document.getElementById('lDate');   /* 🏠 새 랜딩 상단 날짜 */
+  if(ld) ld.textContent = (d.getMonth()+1)+'월 '+d.getDate()+'일 '+WD[d.getDay()]+'요일';
 }
 function summaryParts(){
   var parts = [];
@@ -2182,6 +2334,23 @@ function setPin(room, html, n){
   if(st) st.innerHTML = html;
   var c = document.getElementById('cnt-'+room);
   if(c){ c.textContent = n > 99 ? '99+' : n; c.hidden = !(n > 0); }
+  var lc = document.getElementById('lCnt-'+room);   /* 🏠 새 랜딩 타일 배지 */
+  if(lc){ lc.textContent = n > 99 ? '99+' : n; lc.hidden = !(n > 0); }
+}
+/* 🏠 새 랜딩(4열 타일) — 상단 요약과 알림 벨 배지 */
+function renderLauncher(){
+  var s = document.getElementById('lSum');
+  if(s){
+    var sh = summaryParts().join('<span class="sep">·</span>');
+    if(s.innerHTML !== sh) s.innerHTML = sh;
+  }
+  var a = document.getElementById('lAlertCnt');
+  if(a){
+    var n = sooniAlertCount();
+    var t = n > 99 ? '99+' : String(n);
+    if(a.textContent !== t) a.textContent = t;
+    a.hidden = !(n > 0);
+  }
 }
 function renderPins(){
   /* schedule */
@@ -4559,6 +4728,7 @@ function renderAll(){
   renderSummary();
   renderPins();
   renderScrapBar();
+  renderLauncher();
   renderSooni();
   if(ui.formOpen || hasFocusedInput()) return;   /* 입력 중에는 시트를 건드리지 않는다 */
   renderSheet();
@@ -4618,6 +4788,18 @@ document.addEventListener('click', function(e){
     e.preventDefault();
     var ltab = el.getAttribute('data-ltab');
     openRoom(el.getAttribute('data-room'), ltab ? {tab:ltab} : null);
+    return;
+  }
+  if(act === 'refresh'){   /* 🏠 새 랜딩 상단 새로고침 */
+    e.preventDefault();
+    if(el.classList.contains('spin')) return;
+    el.classList.add('spin');
+    var doneRefresh = function(ok){
+      el.classList.remove('spin');
+      toast(ok === false ? '지금은 불러오지 못했어요' : '최신 내용으로 새로고침했어요');
+      renderAll();
+    };
+    flush().then(pull).then(doneRefresh, function(){ doneRefresh(false); });
     return;
   }
   if(act === 'mode'){ e.preventDefault(); cycleSooniMode(); return; }
