@@ -28343,20 +28343,31 @@ body.cd-off .tray-feed{display:none!important}
 })();
 </script>
 <script>
-/* 📸 사진첩 탭: 가족 로그인이 끝나면 Firebase RTDB /config/photoAlbumUrl 에서 주소를 읽어 data-photo-url 에 채우고 버튼을 보인다.
+/* 📸 사진첩 탭: 가족 로그인이 끝나면 Firebase RTDB /config/ 에서 이 화면의 사진첩 주소를 읽어 data-photo-url 에 채우고 버튼을 보인다.
+   · 은우는 photoAlbumUrlEunwoo.json, 승우는 photoAlbumUrlSeungwoo.json 을 먼저 읽고 없으면 공용 photoAlbumUrl.json 으로 폴백
    · 주소는 공개 HTML에 넣지 않는다 — 로그인 스크립트가 RTDB 요청에 인증 토큰을 붙여 준다
    · http(s):// 주소일 때만 노출 · 클릭하면 같은 크롬 탭에서 열고 뒤로가기로 대시보드에 돌아온다 */
 (function(){
   var b=document.getElementById('photoAlbumBtn');if(!b)return;
-  var DB='https://family-pokemon-default-rtdb.firebaseio.com/config/photoAlbumUrl.json';
+  var BASE='https://family-pokemon-default-rtdb.firebaseio.com/config/';
+  var p=(window.location&&window.location.pathname)||'';
+  var own=p.indexOf('/seungwoo')>=0?'photoAlbumUrlSeungwoo':(p.indexOf('/eunwoo')>=0?'photoAlbumUrlEunwoo':'');
+  var KEYS=own?[own,'photoAlbumUrl']:['photoAlbumUrl'];
   function ok(u){return typeof u==='string'&&/^https?:\/\/[^\s"'<>]+$/.test(u);}
-  function show(u){if(!ok(u))return;b.setAttribute('data-photo-url',u);b.hidden=false;}
+  function show(u){if(!ok(u))return false;b.setAttribute('data-photo-url',u);b.hidden=false;return true;}
   b.addEventListener('click',function(){var u=b.getAttribute('data-photo-url');if(ok(u))window.location.href=u;});
+  function next(i){
+    if(i>=KEYS.length)return;
+    try{
+      fetch(BASE+KEYS[i]+'.json',{cache:'no-store'})
+        .then(function(r){return r&&r.ok?r.json():null;})
+        .then(function(u){if(!show(u))next(i+1);})
+        .catch(function(){next(i+1);});
+    }catch(e){next(i+1);}
+  }
   function load(){
     if(b.getAttribute('data-photo-url'))return;
-    try{
-      fetch(DB,{cache:'no-store'}).then(function(r){return r&&r.ok?r.json():null;}).then(function(u){show(u);}).catch(function(){});
-    }catch(e){}
+    next(0);
   }
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',load);else load();
   document.addEventListener('visibilitychange',function(){if(!document.hidden)load();});
