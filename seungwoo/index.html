@@ -6950,7 +6950,7 @@ body.cd-off .tray-feed{display:none!important}
 <!-- 🚗 자동차 탭 숨김(2026-12-27) — 다시 보이려면 아래 자동차 버튼의 hidden 하나만 지우면 된다 -->
 <button class="tab" data-tab="car" aria-pressed="false" hidden><span class="ico">🚗</span>자동차</button>
     <button class="tab" data-tab="story" aria-pressed="false"><span class="ico">📚</span>책장<b class="tab-ready toy-tabdot" id="toyTabDot" hidden aria-label="교환 신청이 왔어요">🤝</b></button>
-<!-- 📸 시놀로지 사진첩 탭 숨김(2027-01-01) — 남편분께 주소·계정 받으면 data-photo-url 채우고 hidden 하나만 지우면 된다 -->
+<!-- 📸 사진첩 탭(2027-01-01) — 로그인하면 Firebase RTDB /config/photoAlbumUrl 의 주소를 읽어 data-photo-url 에 채우고 hidden 을 푼다 (공개 HTML 에 주소 없음) -->
 <button class="tab" id="photoAlbumBtn" data-photo-url="" type="button" hidden><span class="ico">📸</span>사진첩</button>
   </nav>
   <div class="topbar-right">
@@ -28343,8 +28343,24 @@ body.cd-off .tray-feed{display:none!important}
 })();
 </script>
 <script>
-/* 📸 사진첩 탭: data-photo-url 이 채워졌을 때만 같은 크롬 탭에서 열기 — 뒤로가기로 대시보드에 돌아온다 */
-(function(){var b=document.getElementById('photoAlbumBtn');if(!b)return;b.addEventListener('click',function(){var u=b.getAttribute('data-photo-url');if(u)window.location.href=u;});})();
+/* 📸 사진첩 탭: 가족 로그인이 끝나면 Firebase RTDB /config/photoAlbumUrl 에서 주소를 읽어 data-photo-url 에 채우고 버튼을 보인다.
+   · 주소는 공개 HTML에 넣지 않는다 — 로그인 스크립트가 RTDB 요청에 인증 토큰을 붙여 준다
+   · http(s):// 주소일 때만 노출 · 클릭하면 같은 크롬 탭에서 열고 뒤로가기로 대시보드에 돌아온다 */
+(function(){
+  var b=document.getElementById('photoAlbumBtn');if(!b)return;
+  var DB='https://family-pokemon-default-rtdb.firebaseio.com/config/photoAlbumUrl.json';
+  function ok(u){return typeof u==='string'&&/^https?:\/\/[^\s"'<>]+$/.test(u);}
+  function show(u){if(!ok(u))return;b.setAttribute('data-photo-url',u);b.hidden=false;}
+  b.addEventListener('click',function(){var u=b.getAttribute('data-photo-url');if(ok(u))window.location.href=u;});
+  function load(){
+    if(b.getAttribute('data-photo-url'))return;
+    try{
+      fetch(DB,{cache:'no-store'}).then(function(r){return r&&r.ok?r.json():null;}).then(function(u){show(u);}).catch(function(){});
+    }catch(e){}
+  }
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',load);else load();
+  document.addEventListener('visibilitychange',function(){if(!document.hidden)load();});
+})();
 </script>
 </body>
 </html>
