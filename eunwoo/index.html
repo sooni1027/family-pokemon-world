@@ -6949,6 +6949,8 @@ body.cd-off .tray-feed{display:none!important}
 <!-- 🚗 자동차 탭 숨김(2026-12-27) — 다시 보이려면 아래 자동차 버튼의 hidden 하나만 지우면 된다 -->
 <button class="tab" data-tab="car" aria-pressed="false" hidden><span class="ico">🚗</span>자동차</button>
     <button class="tab" data-tab="story" aria-pressed="false"><span class="ico">📚</span>책장<b class="tab-ready toy-tabdot" id="toyTabDot" hidden aria-label="교환 신청이 왔어요">🤝</b></button>
+<!-- 📸 시놀로지 사진첩 탭 숨김(2027-01-01) — 남편분께 주소·계정 받으면 data-photo-url 채우고 hidden 하나만 지우면 된다 -->
+<button class="tab" id="photoAlbumBtn" data-photo-url="" type="button" hidden><span class="ico">📸</span>사진첩</button>
   </nav>
   <div class="topbar-right">
     <span class="batt" id="batteryBadge" hidden title="배터리"><span class="batt-ico" id="battIco" aria-hidden="true">🔋</span><span class="batt-lv" id="battLv">--%</span></span>
@@ -28338,6 +28340,10 @@ body.cd-off .tray-feed{display:none!important}
   else setTimeout(sv1Boot, 0);
 
 })();
+</script>
+<script>
+/* 📸 사진첩 탭: data-photo-url 이 채워졌을 때만 같은 크롬 탭에서 열기 — 뒤로가기로 대시보드에 돌아온다 */
+(function(){var b=document.getElementById('photoAlbumBtn');if(!b)return;b.addEventListener('click',function(){var u=b.getAttribute('data-photo-url');if(u)window.location.href=u;});})();
 </script>
 </body>
 </html>
