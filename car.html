@@ -1,16 +1,20 @@
 <!DOCTYPE html>
 <html lang="ko"><head><meta charset="utf-8">
-<script id="fb-auth-inline-v1" data-default-email="kids@family.local">
-/* 가족 포켓몬 월드 — Firebase 이메일/비밀번호 인증 (자체 포함 스크립트)
+<script id="fb-auth-inline-v2" data-default-email="kids@family.local">
+/* 가족 포켓몬 월드 — Firebase 이메일/비밀번호 인증 (자체 포함 스크립트, v2 2027-01-01)
    · Firebase Auth REST(signInWithPassword / securetoken refresh)로 로그인
    · 세션은 localStorage 'fb_auth_session_v1' 에 {idToken, refreshToken, expiresAt, email, uid}
    · Firebase RTDB(family-pokemon-default-rtdb.firebaseio.com) 요청에 ?auth=<idToken> 자동 첨부
    · 401 이면 로그인 모달을 닫을 수 없게 띄우고, 로그인 성공 뒤 페이지를 다시 연다
-   · 전환 기간(규칙 잠금 전)에는 로그인하지 않아도 페이지가 그려지며, '나중에'로 닫을 수 있다 */
+   · v2: 토큰 갱신(refreshSession)이 일시적인 네트워크 오류·타임아웃·5xx 로 실패하면
+     세션(refreshToken)을 지우지 않고 그 요청만 조용히 실패시켜 다음 요청에서 다시 시도한다.
+     세션을 지우고 잠금 모달을 띄우는 것은 securetoken 이 명확한 영구 인증 실패
+     (HTTP 400/403 + INVALID_REFRESH_TOKEN·TOKEN_EXPIRED·USER_DISABLED·USER_NOT_FOUND·
+     INVALID_GRANT_TYPE·PROJECT_NUMBER_MISMATCH)를 돌려줬을 때뿐이다 */
 (function () {
   'use strict';
-  if (window.__fbAuthV1) return;
-  window.__fbAuthV1 = true;
+  if (window.__fbAuthV2) return;
+  window.__fbAuthV2 = true;
 
   var API_KEY = 'AIzaSyDmwcbAZW0FdoQOUb7_lYrsT62po35Vr3E';
   var RTDB_PREFIX = 'https://family-pokemon-default-rtdb.firebaseio.com/';
@@ -33,7 +37,7 @@
       var raw = window.localStorage ? window.localStorage.getItem(LS_KEY) : null;
       if (raw) {
         var s = JSON.parse(raw);
-        if (s && typeof s === 'object' && s.idToken) return s;
+        if (s && typeof s === 'object' && (s.idToken || s.refreshToken)) return s;
       }
     } catch (e) {}
     return mem;
@@ -56,9 +60,32 @@
   }
 
   /* ================= Firebase Auth REST ================= */
+  /* securetoken 이 '이 refreshToken 은 다시는 못 쓴다'고 분명히 말한 경우에만 영구 실패로 본다.
+     그 밖의 실패(네트워크 끊김·타임아웃·5xx·빈 응답·기타 4xx)는 일시 실패로 보고 세션을 지키지 않는다. */
+  var PERMANENT_REFRESH_CODES = [
+    'INVALID_REFRESH_TOKEN', 'TOKEN_EXPIRED', 'USER_DISABLED',
+    'USER_NOT_FOUND', 'INVALID_GRANT_TYPE', 'PROJECT_NUMBER_MISMATCH'
+  ];
+  function isPermanentRefreshFailure(status, text) {
+    if (status !== 400 && status !== 403) return false;
+    var s = String(text || '').toUpperCase();
+    if (!s) return false;
+    for (var i = 0; i < PERMANENT_REFRESH_CODES.length; i++) {
+      if (s.indexOf(PERMANENT_REFRESH_CODES[i]) >= 0) return true;
+    }
+    return false;
+  }
+  function refreshFailure(code, status, permanent) {
+    var e = new Error(code);
+    e.code = code;
+    e.status = status || 0;
+    if (permanent) e.permanent = true;
+    return e;
+  }
+
   function refreshSession(s) {
-    if (!nativeFetch) return Promise.reject(new Error('no-fetch'));
-    if (!s || !s.refreshToken) return Promise.reject(new Error('no-refresh-token'));
+    if (!nativeFetch) return Promise.reject(refreshFailure('no-fetch', 0, false));
+    if (!s || !s.refreshToken) return Promise.reject(refreshFailure('no-refresh-token', 0, false));
     if (refreshPromise) return refreshPromise;
     refreshPromise = nativeFetch('https://securetoken.googleapis.com/v1/token?key=' + API_KEY, {
       method: 'POST',
@@ -66,10 +93,19 @@
       body: 'grant_type=refresh_token&refresh_token=' + encodeURIComponent(s.refreshToken),
       cache: 'no-store'
     }).then(function (r) {
-      if (!r.ok) throw new Error('refresh-http-' + r.status);
-      return r.json();
-    }).then(function (j) {
-      if (!j || !j.id_token) throw new Error('refresh-empty');
+      return r.text().then(function (txt) {
+        return { ok: r.ok, status: r.status, text: txt || '' };
+      }, function () {
+        return { ok: r.ok, status: r.status, text: '' };
+      });
+    }).then(function (res) {
+      if (!res.ok) {
+        throw refreshFailure('refresh-http-' + res.status, res.status,
+          isPermanentRefreshFailure(res.status, res.text));
+      }
+      var j = null;
+      try { j = JSON.parse(res.text); } catch (e) { j = null; }
+      if (!j || !j.id_token) throw refreshFailure('refresh-empty', res.status, false);
       var next = {
         idToken: j.id_token,
         refreshToken: j.refresh_token || s.refreshToken,
@@ -92,8 +128,14 @@
     if (!force && s.idToken && left > REFRESH_MARGIN) return Promise.resolve(s.idToken);
     return refreshSession(s).then(function (ns) {
       return ns.idToken;
-    }, function () {
-      return (!force && left > 0) ? s.idToken : null;
+    }, function (err) {
+      /* 영구 인증 실패: 세션을 비우고 로그인을 받게 한다 (null → rtdbFetch 가 잠금 모달) */
+      if (err && err.permanent === true) return null;
+      /* 일시 실패: 아직 만료 전인 기존 토큰이 있으면 그걸로 계속 보낸다 */
+      if (s.idToken && left > 0) return s.idToken;
+      /* 일시 실패 + 이미 만료: null 을 돌려 토큰 없는 요청을 보내거나 세션을 지우게 두지 않고
+         이번 요청만 실패시킨다. 다음 폴링에서 refreshToken 으로 다시 시도한다. */
+      throw (err || refreshFailure('refresh-temporary', 0, false));
     });
   }
 
@@ -213,8 +255,11 @@
               if (res2 && res2.status === 401) return handle401(res2);
               return res2;
             });
-          }, function () {
-            return handle401(res);
+          }, function (err) {
+            /* 영구 인증 실패(refreshToken 무효 등)일 때만 세션을 지우고 잠금 모달을 띄운다.
+               일시 실패면 세션을 그대로 두고 조용히 실패시켜 다음 폴링에서 다시 시도한다. */
+            if (err && err.permanent === true) return handle401(res);
+            return Promise.reject(err || refreshFailure('refresh-temporary', 0, false));
           });
         });
       });
